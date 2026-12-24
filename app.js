@@ -109,10 +109,8 @@ async function loadConfigs(){
     if(mix.exists() && mix.data().targets){
       mixTargets = mix.data().targets;
     }else{
-      // mặc định chia đều
-      const eq = Math.round((100/PILLAR_KEYS.length)*10)/10;
-      mixTargets = {};
-      PILLAR_KEYS.forEach(p=> mixTargets[p] = eq);
+      // Mặc định theo tỷ trọng Content Pillars trên Notion (tổng 97%)
+      mixTargets = { ...DEFAULT_MIX };
     }
     renderMix();
   }catch(err){ console.warn("loadConfigs", err); }
@@ -306,7 +304,10 @@ async function generateQuickBrief(item){
   const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
   const prompt = `Bạn là content strategist cho 2weet World.
 ${masterContext()}
-
+Lưu ý bắt buộc khi viết Quick Brief:
+- Hooks và CTA phải đúng giọng 2W: ấm áp, thật thà, CTA mềm; không giục mua, không xưng "em", không dùng từ teen ("gạu gọ", "chời ơi"...).
+- Không tả bánh hời hợt kiểu "rất ngon, ngọt thanh, béo ngậy"; hãy gợi texture, âm thanh khi cắn, ánh sáng tự nhiên.
+- Không dùng claim "healthy / ít đường / free-from".
 Từ cảm hứng đã lưu dưới đây, tạo một "Quick Brief" ngắn gọn để người dùng dán sang Notion làm tiếp. Không viết kịch bản quá dài.
 Trả về JSON tiếng Việt:
 {
@@ -717,7 +718,19 @@ $("saveTargets").onclick = async ()=>{
     renderMix();
   }catch(err){ $("mixMsg").textContent = "Lỗi: " + err.message; }
 };
-
+$("loadNotionMix").onclick = async ()=>{
+  mixTargets = { ...DEFAULT_MIX };
+  renderMix();
+  document.querySelectorAll("#mixTargetInputs input").forEach(inp=>{
+    inp.value = mixTargets[inp.dataset.pillar] ?? 0;
+  });
+  try{
+    await setDoc(doc(db,"config","mix_target"), {targets: mixTargets, updated: Date.now()});
+    $("mixMsg").textContent = "Đã nạp và lưu tỷ trọng Notion (tổng 97%). Bạn có thể cộng thêm 3% vào 1 pillar nếu muốn đủ 100%.";
+  }catch(err){
+    $("mixMsg").textContent = "Đã nạp 97% vào form, chưa lưu Firestore được: " + err.message;
+  }
+};
 $("resetEqual").onclick = ()=>{
   const eq = Math.round((100/PILLAR_KEYS.length)*10)/10;
   PILLAR_KEYS.forEach(p=> mixTargets[p]=eq);
@@ -741,7 +754,8 @@ $("runCompass").onclick = async ()=>{
 
     const prompt = `Bạn là content strategist cho 2weet World.
 ${masterContext()}
-
+Gợi ý hướng tìm cảm hứng không được đi ngược Brand Values: không gợi ý nội dung "healthy / free-from / ít đường", không gợi ý kiểu hard-sell hay tạo khan hiếm giả.
+Lưu ý bắt buộc: Không dùng các từ "healthy", "ít đường", "guilt-free", "free-from" trong summary/vibe/apply vì 2W đã bỏ các claim này từ 13/12. Nếu bài gốc có nhắc tới, ghi chú rõ đó là claim không áp dụng cho 2W.
 Kho cảm hứng hiện có ${total} bài. So sánh tỷ lệ thực tế và mục tiêu từng Pillar:
 ${mixSummary}
 ${seed ? `Ưu tiên bối cảnh/dịp sắp tới: ${seed}` : ""}
