@@ -5,10 +5,6 @@ import {getFirestore,collection,doc,addDoc,updateDoc,deleteDoc,onSnapshot,query,
 import {getAI,getGenerativeModel,GoogleAIBackend} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-ai.js";
 import {firebaseConfig,RECAPTCHA_KEY,MY_EMAIL,MODEL} from "./config.js";
 
-/* =========================================================
-   1. HẰNG SỐ & DANH MỤC CHUẨN THEO NOTION CỦA 2W
-   ========================================================= */
-
 const PILLARS = {
   "Product & Sensory":"#5b9a68",
   "BTS / Craft / R&D":"#96684a",
@@ -20,7 +16,6 @@ const PILLARS = {
 };
 const PILLAR_KEYS = Object.keys(PILLARS);
 
-// Tỷ trọng lấy đúng bảng Content Pillars trên Notion (tổng 97%)
 const DEFAULT_MIX = {
   "Product & Sensory": 35,
   "BTS / Craft / R&D": 20,
@@ -75,10 +70,6 @@ const HOOK_TYPES = [
   "Câu chuyện"
 ];
 
-/* =========================================================
-   2. KHỞI TẠO FIREBASE & TRẠNG THÁI
-   ========================================================= */
-
 const app = initializeApp(firebaseConfig);
 initializeAppCheck(app,{
   provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),
@@ -97,10 +88,6 @@ let editingId = null;
 let contentMasterText = "";
 let mixTargets = {};
 let currentBriefItem = null;
-
-/* =========================================================
-   3. TIỆN ÍCH CHUNG
-   ========================================================= */
 
 function escapeHtml(s){
   return String(s||"").replace(/[&<>"']/g, m=>({
@@ -151,10 +138,7 @@ function masterContext(){
     : `Thương hiệu: 2weet World – tiệm cookies thủ công mẻ nhỏ ở Quận 6, TP.HCM. Bột ủ lạnh 18h, nướng tối đa 18 cái/ngày. Cookie mềm, ngọt dịu, không ngấy. Phong cách gần gũi, chân thật, nâng niu. Không dùng claim "healthy", "ít đường", "free-from", "guilt-free".`;
 }
 
-/* =========================================================
-   4. TAB & BỘ LỌC
-   ========================================================= */
-
+/* ---------- TABS & FILTERS ---------- */
 document.querySelectorAll(".tab").forEach(btn=>{
   btn.onclick = ()=>{
     document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
@@ -177,10 +161,7 @@ $("resetFilters").onclick = ()=>{
   render();
 };
 
-/* =========================================================
-   5. ĐĂNG NHẬP & CẤU HÌNH
-   ========================================================= */
-
+/* ---------- AUTH & CONFIGS ---------- */
 $("login").onclick = ()=> signInWithPopup(auth,new GoogleAuthProvider());
 $("logout").onclick = ()=> signOut(auth);
 
@@ -238,25 +219,16 @@ $("saveMaster").onclick = async ()=>{
   }
 };
 
-/* =========================================================
-   6. FORM LƯU CẢM HỨNG
-   ========================================================= */
-
+/* ---------- FORM LƯU CẢM HỨNG ---------- */
 $("img").onchange = async ()=>{
   const file = $("img").files[0];
   const prev = $("imgPreview");
-  if(!file){
-    prev.style.display = "none";
-    prev.src = "";
-    return;
-  }
+  if(!file){ prev.style.display = "none"; prev.src = ""; return; }
   try{
     const dataUrl = await compressImage(file);
     prev.src = dataUrl;
     prev.style.display = "block";
-  }catch(e){
-    prev.style.display = "none";
-  }
+  }catch(e){ prev.style.display = "none"; }
 };
 
 $("cancelEdit").onclick = ()=>{
@@ -336,10 +308,7 @@ $("form").onsubmit = async (e)=>{
   $("save").disabled = false;
 };
 
-/* =========================================================
-   7. AI: PHÂN LOẠI CẢM HỨNG
-   ========================================================= */
-
+/* ---------- AI PHÂN LOẠI ---------- */
 async function classifyItem(data, thumb){
   const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
 
@@ -355,7 +324,7 @@ Phân tích bài tham khảo người dùng lưu dưới đây (dựa trên capt
   "goal": "Chọn 1 trong: ${GOALS.join(" | ")}",
   "goal_reason": "1 câu ngắn vì sao thuộc mục tiêu này",
   "format": "Chọn 1 trong: ${FORMATS.join(" | ")}",
-  "visual_vibe": "Mô tả ngắn phong cách trình bày/thị giác: màu sắc, bố cục, ánh sáng, đạo cụ, kiểu ảnh (1-2 câu) để người dùng dễ hình dung"
+  "visual_vibe": "Mô tả ngắn phong cách trình bày/thị giác: màu sắc, bố cục, ánh sáng, đạo cụ, kiểu ảnh (1-2 câu)"
 }
 
 Caption / nội dung:
@@ -385,7 +354,9 @@ ${data.url || "(Không có)"}`;
   return parsed;
 }
 
-async function reclassify(item){
+async function reclassify(item, btn){
+  const oldText = btn ? btn.textContent : "";
+  if(btn){ btn.disabled = true; btn.textContent = "⏳ Đang phân tích..."; }
   $("msg").textContent = "AI đang phân tích lại...";
   try{
     const aiData = await classifyItem({
@@ -397,13 +368,12 @@ async function reclassify(item){
     $("msg").textContent = "Đã phân tích lại.";
   }catch(err){
     $("msg").textContent = "Không phân tích lại được: " + err.message;
+  }finally{
+    if(btn){ btn.disabled = false; btn.textContent = oldText; }
   }
 }
 
-/* =========================================================
-   8. AI: QUICK BRIEF (FOUNDATION BRIEF THEO FORM NOTION)
-   ========================================================= */
-
+/* ---------- AI QUICK BRIEF ---------- */
 async function generateQuickBrief(item){
   const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
 
@@ -413,24 +383,24 @@ Lưu ý bắt buộc khi viết Quick Brief:
 - Giọng 2W ấm áp, thật thà, CTA mềm; không giục mua, không xưng "em", không dùng từ teen.
 - Không tả bánh hời hợt kiểu "rất ngon, ngọt thanh, béo ngậy"; hãy gợi texture, âm thanh khi cắn, ánh sáng tự nhiên.
 - Không dùng claim "healthy / ít đường / free-from".
-- Không viết kịch bản từng slide hay timeline chi tiết; chỉ đưa nền tảng để người dùng tự phát triển trong Notion.
+- Không viết kịch bản từng slide hay timeline chi tiết.
 
 Từ cảm hứng dưới đây, tạo một "Foundation Quick Brief" theo ĐÚNG cấu trúc template Notion của 2W. Trả về JSON tiếng Việt:
 {
   "muc_tieu": {
     "who": "Viết cho ai, đang ở awareness level nào (1 câu)",
     "goal": "CTA dẫn khách đi đâu: mua ngay / nhắn tin / lưu lại / theo dõi",
-    "objection": "Chọn 1 objection thường gặp phù hợp nhất mà bài này giải quyết (vd: shop xa/ship mắc, sợ không ngon, sợ đẹp mà dở, sợ ngọt gắt/ngấy, combo đắt/shop mới, chờ lâu...)",
+    "objection": "Chọn 1 objection thường gặp phù hợp nhất mà bài này giải quyết",
     "luan_diem": "1 niềm tin duy nhất cần cài vào đầu khách sau khi xem hết bài"
   },
   "angle": "Chọn đúng 1 trong: ${ANGLES.join(" | ")}",
   "cong_thuc": "Chọn đúng 1 trong: ${FORMULAS.join(" | ")}",
   "nguyen_lieu": {
-    "tep_kh": "Tệp KH 20/80 liên quan (vd: Minh Anh 27t văn phòng thèm ngọt 14-16h / Gia Hân 21t Gen Z mua lẻ chụp ảnh / người mua quà)",
+    "tep_kh": "Tệp KH 20/80 liên quan",
     "noi_dau": "Nỗi đau (bề mặt -> cảm xúc -> hệ quả sâu)",
     "uoc_mo": "Ước mơ (bề mặt -> cảm xúc -> tương lai)",
     "ly_le": "Lý lẽ / chi tiết story bổ trợ",
-    "luan_diem_cung_co": "Bằng chứng củng cố (số liệu, testimonial, câu chuyện, lời từ chối nhỏ đã giải quyết)",
+    "luan_diem_cung_co": "Bằng chứng củng cố",
     "san_pham": "Sản phẩm/tính năng liên quan (bánh lẻ 29k, Duo 55k, Signature 99k, ủ lạnh 18h, mẻ nhỏ 18 cái/ngày, lời nhắn viết tay...)",
     "tone": "Tone of voice ngắn gọn phù hợp bài này"
   },
@@ -446,7 +416,7 @@ Từ cảm hứng dưới đây, tạo một "Foundation Quick Brief" theo ĐÚN
 }
 
 Yêu cầu thêm:
-- Trong "hooks", đưa ra 3 hook với 3 loại KHÁC NHAU (ưu tiên các loại hợp nhất với bài này).
+- Trong "hooks", đưa ra 3 hook với 3 loại KHÁC NHAU.
 - Objection và sản phẩm phải khớp với dữ liệu 2W ở trên, không bịa giá/số liệu cũ.
 
 Cảm hứng đầu vào:
@@ -471,7 +441,6 @@ Cảm hứng đầu vào:
   if(!Array.isArray(parsed.hooks)) parsed.hooks = [];
   if(!Array.isArray(parsed.checklist)) parsed.checklist = [];
 
-  // Chuẩn hoá hooks: nếu AI trả string thì bọc lại
   parsed.hooks = parsed.hooks.map(h=>{
     if(typeof h === "string") return { type: "Câu hỏi", text: h };
     return { type: h.type || "Câu chuyện", text: h.text || "" };
@@ -480,18 +449,14 @@ Cảm hứng đầu vào:
   return parsed;
 }
 
-/* =========================================================
-   9. XUẤT BRIEF SANG MARKDOWN (CHO NOTION)
-   ========================================================= */
-
 function isNewBrief(b){
   return b && (b.muc_tieu || b.nguyen_lieu);
 }
 
+/* ---------- XUẤT MARKDOWN ĐẦY ĐỦ ---------- */
 function briefToMarkdown(item, b){
   if(!b) return "";
 
-  // Fallback cho brief cũ (schema cũ: insight, angle_2w, visual_cue, hooks dạng string)
   if(!isNewBrief(b)){
     const lines = [];
     lines.push(`# Quick Brief – ${item.summary || "Cảm hứng 2W"}`);
@@ -522,7 +487,6 @@ function briefToMarkdown(item, b){
     return lines.join("\n");
   }
 
-  // Brief mới theo form Notion
   const L = [];
   L.push(`# Quick Brief – ${item.summary || "Cảm hứng 2W"}`);
   L.push(`**Pillar:** ${item.pillar || "—"} | **Mục tiêu:** ${item.goal || "—"} | **Format:** ${item.format || "—"}`);
@@ -543,8 +507,8 @@ function briefToMarkdown(item, b){
 
   L.push(`## 3. Sơ chế nguyên liệu`);
   L.push(`- **Tệp KH 20/80 liên quan:** ${b.nguyen_lieu?.tep_kh || "—"}`);
-  L.push(`- **Nỗi đau (bề mặt → cảm xúc → hệ quả sâu):** ${b.nguyen_lieu?.noi_dau || "—"}`);
-  L.push(`- **Ước mơ (bề mặt → cảm xúc → tương lai):** ${b.nguyen_lieu?.uoc_mo || "—"}`);
+  L.push(`- **Nỗi đau:** ${b.nguyen_lieu?.noi_dau || "—"}`);
+  L.push(`- **Ước mơ:** ${b.nguyen_lieu?.uoc_mo || "—"}`);
   L.push(`- **Lý lẽ / chi tiết story bổ trợ:** ${b.nguyen_lieu?.ly_le || "—"}`);
   L.push(`- **Luận điểm củng cố:** ${b.nguyen_lieu?.luan_diem_cung_co || "—"}`);
   L.push(`- **Sản phẩm/tính năng liên quan:** ${b.nguyen_lieu?.san_pham || "—"}`);
@@ -558,11 +522,8 @@ function briefToMarkdown(item, b){
   L.push(`## 5. Gợi ý Hook theo loại`);
   if(Array.isArray(b.hooks) && b.hooks.length){
     b.hooks.forEach((h, idx)=>{
-      if(typeof h === "string"){
-        L.push(`${idx+1}. ${h}`);
-      }else{
-        L.push(`${idx+1}. **[${h.type || "Hook"}]** ${h.text || ""}`);
-      }
+      if(typeof h === "string") L.push(`${idx+1}. ${h}`);
+      else L.push(`${idx+1}. **[${h.type || "Hook"}]** ${h.text || ""}`);
     });
   }else{
     L.push("—");
@@ -587,64 +548,121 @@ function briefToMarkdown(item, b){
   return L.join("\n");
 }
 
-/* =========================================================
-   10. HIỂN THỊ MODAL BRIEF
-   ========================================================= */
+/* ---------- XUẤT RAW INPUT (KHÔNG TRÙNG HEADING NOTION) ---------- */
+function briefToRawInput(item, b){
+  if(!b) return "";
 
+  if(!isNewBrief(b)){
+    return [
+      "[NGUYÊN LIỆU AI]",
+      `Tóm tắt: ${item.summary || "—"}`,
+      `Insight: ${b.insight || "—"}`,
+      `Góc 2W: ${b.angle_2w || "—"}`,
+      `Visual: ${b.visual_cue || "—"}`,
+      "Hook:",
+      ...(b.hooks || []).map((h,i)=>{
+        const text = typeof h === "string" ? h : (h.text || "");
+        const type = typeof h === "string" ? "" : (h.type ? `[${h.type}] ` : "");
+        return `- Hook ${i+1}: ${type}${text}`;
+      }),
+      `CTA: ${b.cta || "—"}`,
+      "Checklist:",
+      ...(b.checklist || []).map(c => `- ${c}`)
+    ].join("\n");
+  }
+
+  const L = [];
+  L.push("=== NGUYÊN LIỆU AI (dán vào toggle, không trùng heading Notion) ===");
+  L.push("");
+  L.push("[MỤC TIÊU]");
+  L.push(`Who: ${b.muc_tieu?.who || "—"}`);
+  L.push(`Goal: ${b.muc_tieu?.goal || "—"}`);
+  L.push(`Objection giải quyết: ${b.muc_tieu?.objection || "—"}`);
+  L.push(`Luận điểm duy nhất: ${b.muc_tieu?.luan_diem || "—"}`);
+  L.push("");
+  L.push("[ANGLE & CÔNG THỨC]");
+  L.push(`Angle: ${b.angle || "—"}`);
+  L.push(`Công thức: ${b.cong_thuc || "—"}`);
+  L.push("");
+  L.push("[NGUYÊN LIỆU]");
+  L.push(`Tệp KH 20/80: ${b.nguyen_lieu?.tep_kh || "—"}`);
+  L.push(`Nỗi đau: ${b.nguyen_lieu?.noi_dau || "—"}`);
+  L.push(`Ước mơ: ${b.nguyen_lieu?.uoc_mo || "—"}`);
+  L.push(`Lý lẽ / story: ${b.nguyen_lieu?.ly_le || "—"}`);
+  L.push(`Luận điểm củng cố: ${b.nguyen_lieu?.luan_diem_cung_co || "—"}`);
+  L.push(`Sản phẩm/tính năng: ${b.nguyen_lieu?.san_pham || "—"}`);
+  L.push(`Tone of voice: ${b.nguyen_lieu?.tone || "—"}`);
+  L.push("");
+  L.push("[VISUAL CUE]");
+  L.push(b.visual_cue || "—");
+  L.push("");
+  L.push("[HOOK GỢI Ý]");
+  (b.hooks || []).forEach((h,i)=>{
+    L.push(`- Hook ${i+1} [${h.type || "Hook"}]: ${h.text || ""}`);
+  });
+  L.push("");
+  L.push(`[CTA] ${b.cta || "—"}`);
+  L.push("");
+  L.push("[CHECKLIST TƯ LIỆU]");
+  (b.checklist || []).forEach(c => L.push(`- ${c}`));
+  if(item.note){
+    L.push("");
+    L.push(`[GHI CHÚ CÁ NHÂN] ${item.note}`);
+  }
+  return L.join("\n");
+}
+
+/* ---------- MODAL BRIEF ---------- */
 function openBriefModal(item, brief){
   currentBriefItem = item;
   $("briefTitle").textContent = "Quick Brief – " + (item.summary || "Cảm hứng");
   const body = $("briefBody");
   body.replaceChildren();
 
-  // Với brief mới, hiển thị Markdown gọn để nhìn giống Notion
-  if(isNewBrief(brief)){
-    const pre = document.createElement("div");
-    pre.className = "mono";
-    pre.style.maxHeight = "60vh";
-    pre.style.overflow = "auto";
-    pre.textContent = briefToMarkdown(item, brief);
-    body.append(pre);
-  }else{
-    // Fallback render cho brief cũ
-    const sections = [
-      ["Insight", brief.insight],
-      ["Góc kể cho 2W", brief.angle_2w],
-      ["Cách trình bày (Visual Cue)", brief.visual_cue]
-    ];
-    for(const [title, val] of sections){
-      const div = document.createElement("div");
-      div.className = "brief-section";
-      div.innerHTML = `<h4>${escapeHtml(title)}</h4><div>${escapeHtml(val || "—")}</div>`;
-      body.append(div);
-    }
+  const pre = document.createElement("div");
+  pre.className = "mono";
+  pre.style.maxHeight = "60vh";
+  pre.style.overflow = "auto";
+  pre.textContent = briefToMarkdown(item, brief);
+  body.append(pre);
 
-    const hooksDiv = document.createElement("div");
-    hooksDiv.className = "brief-section";
-    hooksDiv.innerHTML = `<h4>3 Hook gợi ý</h4><ul>${
-      (brief.hooks || []).map(h=>{
-        const text = typeof h === "string" ? h : (h.text || "");
-        const type = typeof h === "string" ? "" : (h.type ? `[${h.type}] ` : "");
-        return `<li>${escapeHtml(type + text)}</li>`;
-      }).join("")
-    }</ul>`;
-    body.append(hooksDiv);
-
-    const ctaDiv = document.createElement("div");
-    ctaDiv.className = "brief-section";
-    ctaDiv.innerHTML = `<h4>CTA</h4><div>${escapeHtml(brief.cta || "—")}</div>`;
-    body.append(ctaDiv);
-
-    const checkDiv = document.createElement("div");
-    checkDiv.className = "brief-section";
-    checkDiv.innerHTML = `<h4>Checklist tư liệu</h4><ul>${
-      (brief.checklist || []).map(c=>`<li>☐ ${escapeHtml(c)}</li>`).join("")
-    }</ul>`;
-    body.append(checkDiv);
+  // Nút copy raw (không trùng heading)
+  let rawBtn = $("copyRawInput");
+  if(!rawBtn){
+    rawBtn = document.createElement("button");
+    rawBtn.id = "copyRawInput";
+    rawBtn.className = "ghost";
+    rawBtn.textContent = "Copy nguyên liệu (không tiêu đề)";
+    $("copyBriefMd").after(rawBtn);
   }
+  rawBtn.onclick = async ()=>{
+    if(!currentBriefItem || !currentBriefItem.quick_brief) return;
+    const raw = briefToRawInput(currentBriefItem, currentBriefItem.quick_brief);
+    try{
+      await navigator.clipboard.writeText(raw);
+      $("briefCopyMsg").textContent = "Đã copy nguyên liệu. Dán vào toggle/Notes trong template Notion.";
+    }catch(e){
+      $("briefCopyMsg").textContent = "Không copy tự động được.";
+    }
+  };
+
+  // Nút tạo lại brief trong modal
+  let regenBtn = $("regenBriefBtn");
+  if(!regenBtn){
+    regenBtn = document.createElement("button");
+    regenBtn.id = "regenBriefBtn";
+    regenBtn.className = "ghost";
+    regenBtn.textContent = "Tạo lại Brief";
+    $("copyRawInput").after(regenBtn);
+  }
+  regenBtn.onclick = ()=>{
+    const target = currentBriefItem;
+    $("briefDlg").close();
+    createOrOpenBrief(target, true, null);
+  };
 
   $("briefCopyMsg").textContent = "";
-  $("briefDlg").showModal();
+  if(!$("briefDlg").open) $("briefDlg").showModal();
 }
 
 $("briefClose").onclick = ()=> $("briefDlg").close();
@@ -654,19 +672,22 @@ $("copyBriefMd").onclick = async ()=>{
   const md = briefToMarkdown(currentBriefItem, currentBriefItem.quick_brief);
   try{
     await navigator.clipboard.writeText(md);
-    $("briefCopyMsg").textContent = "Đã copy Markdown, dán vào Notion được.";
+    $("briefCopyMsg").textContent = "Đã copy Markdown đầy đủ.";
   }catch(e){
     $("briefCopyMsg").textContent = "Không copy tự động được.";
   }
 };
 
-async function createOrOpenBrief(item){
-  if(item.quick_brief){
+async function createOrOpenBrief(item, forceRegenerate = false, btn = null){
+  if(item.quick_brief && !forceRegenerate){
     openBriefModal(item, item.quick_brief);
     return;
   }
 
-  $("msg").textContent = "AI đang tạo Quick Brief...";
+  const oldText = btn ? btn.textContent : "";
+  if(btn){ btn.disabled = true; btn.textContent = "⏳ AI đang viết Brief..."; }
+  $("msg").textContent = forceRegenerate ? "AI đang tạo lại Quick Brief..." : "AI đang tạo Quick Brief...";
+
   try{
     const brief = await generateQuickBrief(item);
     await updateDoc(doc(itemsCol, item.id), { quick_brief: brief });
@@ -675,13 +696,12 @@ async function createOrOpenBrief(item){
     $("msg").textContent = "Đã tạo Quick Brief.";
   }catch(err){
     $("msg").textContent = "Không tạo được Quick Brief: " + err.message;
+  }finally{
+    if(btn){ btn.disabled = false; btn.textContent = oldText; }
   }
 }
 
-/* =========================================================
-   11. RENDER KHO CẢM HỨNG
-   ========================================================= */
-
+/* ---------- RENDER KHO ---------- */
 function updateStats(){
   const total = allItems.length;
   const withBrief = allItems.filter(i=>i.quick_brief).length;
@@ -804,7 +824,6 @@ function render(){
       card.append(a);
     }
 
-    // Sửa nhanh Pillar / Mục tiêu
     const quickEdit = document.createElement("div");
     quickEdit.className = "row";
     quickEdit.style.marginTop = "4px";
@@ -838,22 +857,28 @@ function render(){
     const briefBtn = document.createElement("button");
     briefBtn.className = "main small";
     briefBtn.textContent = item.quick_brief ? "Xem Brief" : "Tạo Quick Brief";
-    briefBtn.onclick = ()=> createOrOpenBrief(item);
+    briefBtn.onclick = (e)=> createOrOpenBrief(item, false, e.currentTarget);
     actions.append(briefBtn);
 
     if(item.quick_brief){
-      const copyBtn = document.createElement("button");
-      copyBtn.className = "ghost small";
-      copyBtn.textContent = "Copy Brief";
-      copyBtn.onclick = async ()=>{
+      const regenBtn = document.createElement("button");
+      regenBtn.className = "ghost small";
+      regenBtn.textContent = "Tạo lại Brief";
+      regenBtn.onclick = (e)=> createOrOpenBrief(item, true, e.currentTarget);
+      actions.append(regenBtn);
+
+      const rawBtn = document.createElement("button");
+      rawBtn.className = "ghost small";
+      rawBtn.textContent = "Copy nguyên liệu";
+      rawBtn.onclick = async ()=>{
         try{
-          await navigator.clipboard.writeText(briefToMarkdown(item, item.quick_brief));
-          $("msg").textContent = "Đã copy Quick Brief dạng Markdown.";
+          await navigator.clipboard.writeText(briefToRawInput(item, item.quick_brief));
+          $("msg").textContent = "Đã copy nguyên liệu (không tiêu đề).";
         }catch(e){
           $("msg").textContent = "Không copy được.";
         }
       };
-      actions.append(copyBtn);
+      actions.append(rawBtn);
     }
 
     const notionBtn = document.createElement("button");
@@ -867,7 +892,7 @@ function render(){
     const reBtn = document.createElement("button");
     reBtn.className = "ghost small";
     reBtn.textContent = "Phân tích lại AI";
-    reBtn.onclick = ()=> reclassify(item);
+    reBtn.onclick = (e)=> reclassify(item, e.currentTarget);
     actions.append(reBtn);
 
     const editBtn = document.createElement("button");
@@ -902,10 +927,7 @@ function render(){
   }
 }
 
-/* =========================================================
-   12. CONTENT MIX
-   ========================================================= */
-
+/* ---------- CONTENT MIX ---------- */
 function computeMix(){
   const counts = {};
   PILLAR_KEYS.forEach(p=> counts[p] = 0);
@@ -1034,9 +1056,9 @@ $("loadNotionMix").onclick = async ()=>{
       targets: mixTargets,
       updated: Date.now()
     });
-    $("mixMsg").textContent = "Đã nạp và lưu tỷ trọng Notion (tổng 97%). Bạn có thể cộng thêm 3% vào 1 pillar nếu muốn đủ 100%.";
+    $("mixMsg").textContent = "Đã nạp và lưu tỷ trọng Notion (tổng 97%).";
   }catch(err){
-    $("mixMsg").textContent = "Đã nạp 97% vào form, chưa lưu Firestore được: " + err.message;
+    $("mixMsg").textContent = "Chưa lưu Firestore được: " + err.message;
   }
 };
 
@@ -1047,10 +1069,7 @@ $("resetEqual").onclick = ()=>{
   $("mixMsg").textContent = "Đã chia đều (chưa lưu, bấm Lưu mục tiêu để áp dụng).";
 };
 
-/* =========================================================
-   13. IDEATION COMPASS
-   ========================================================= */
-
+/* ---------- IDEATION COMPASS ---------- */
 $("runCompass").onclick = async ()=>{
   if(!allItems.length){
     $("compassMsg").textContent = "Kho đang trống, chưa phân tích được.";
@@ -1084,7 +1103,7 @@ Hãy chẩn đoán khoảng trống và gợi ý hướng đi tìm cảm hứng 
     {
       "missing_pillar": "Tên pillar đang thiếu",
       "what_to_look_for": "Nên tìm loại bài/ý tưởng gì",
-      "visual_format": "Định dạng/visual nên lưu (vd: carousel hậu trường, reel quay cận nguyên liệu...)",
+      "visual_format": "Định dạng/visual nên lưu",
       "search_keywords": ["3-5 từ khóa tìm trên Pinterest/IG/TikTok"]
     }
   ],
@@ -1159,10 +1178,6 @@ function renderCompass(data){
   };
   box.append(copyBtn);
 }
-
-/* =========================================================
-   14. SERVICE WORKER
-   ========================================================= */
 
 if("serviceWorker" in navigator){
   navigator.serviceWorker.register("./sw.js").catch(()=>{});
