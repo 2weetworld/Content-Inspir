@@ -876,31 +876,28 @@ async function createOrOpenBrief(item, forceRegenerate = false, btn = null){
 
 async function fetchTrendsRSSXml(geo = "VN"){
   const rssUrl = `https://trends.google.com/trending/rss?geo=${encodeURIComponent(geo)}`;
-  const proxies = [
+  const sources = [
+    // 1. File do GitHub Actions tải sẵn (cùng trang web nên không bị CORS)
+    `./trends/${encodeURIComponent(geo)}.xml?t=${Date.now()}`,
+    // 2. Dự phòng: proxy miễn phí (có thể chập chờn)
     `https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`,
-    `https://corsproxy.io/?${encodeURIComponent(rssUrl)}`
+    `https://api.cors.lol/?url=${encodeURIComponent(rssUrl)}`,
+    `https://corsproxy.io/?url=${encodeURIComponent(rssUrl)}`
   ];
 
-  // Thử trực tiếp trước
-  try{
-    const res = await fetch(rssUrl);
-    if(res.ok){
-      const txt = await res.text();
-      if(txt.includes("<rss")) return txt;
-    }
-  }catch(e){ /* bỏ qua, thử proxy */ }
-
-  for(const proxyUrl of proxies){
+  for(const url of sources){
     try{
-      const res = await fetch(proxyUrl);
+      // Bỏ qua nguồn nào quá 8 giây không trả lời
+      const res = await fetch(url, { cache:"no-store", signal:AbortSignal.timeout(8000) });
       if(res.ok){
         const txt = await res.text();
         if(txt.includes("<rss")) return txt;
       }
-    }catch(e){ console.warn("Proxy lỗi:", proxyUrl, e.message); }
+      console.warn("Nguồn không dùng được:", url, res.status);
+    }catch(e){ console.warn("Nguồn lỗi:", url, e.message); }
   }
 
-  throw new Error("Không tải được Google Trends RSS. Có thể mạng/proxy đang bị chặn tạm thời.");
+  throw new Error("Không tải được Google Trends RSS từ file có sẵn lẫn các proxy.");
 }
 
 function parseTrendsRSS(xmlText){
