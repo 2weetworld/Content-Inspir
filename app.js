@@ -3,7 +3,7 @@ import {initializeAppCheck,ReCaptchaEnterpriseProvider} from "https://www.gstati
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import {getFirestore,collection,doc,addDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,setDoc,getDoc} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 import {getAI,getGenerativeModel,GoogleAIBackend} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-ai.js";
-import {firebaseConfig,RECAPTCHA_KEY,MY_EMAIL,MODEL,BRAND_NAME,INDUSTRY_CONTEXT} from "./config.js";
+import {firebaseConfig,RECAPTCHA_KEY,MY_EMAIL,MODEL} from "./config.js";
 
 const PILLARS = {
   "Product & Sensory":"#5b9a68",
@@ -14,649 +14,452 @@ const PILLARS = {
   "Education / Guide / Objection Handling":"#4a85bd",
   "Promotion / Loyalty / Customer Care":"#cb5148"
 };
-
-const GOALS = {
-  "Reach / Awareness":"Thu hút người mới biết đến 2W",
-  "Interest / Engagement":"Khiến người xem tương tác, lưu, bình luận",
-  "Trust / Credibility":"Chứng minh chất lượng, quy trình, câu chuyện thật",
-  "Purchase / Conversion":"Thúc đẩy đặt hàng, mua thử, chốt đơn",
-  "Retention":"Giữ khách quay lại, tạo thói quen",
-  "Advocacy":"Khuyến khích khách kể lại, review, giới thiệu"
-};
-
-const STATUS = ["Mới lưu","Sẽ làm","Đã làm"];
+const PILLAR_KEYS = Object.keys(PILLARS);
+const GOALS = [
+  "Reach / Awareness",
+  "Interest / Engagement",
+  "Trust / Credibility",
+  "Purchase / Conversion",
+  "Retention",
+  "Advocacy"
+];
 
 const app = initializeApp(firebaseConfig);
 initializeAppCheck(app,{
   provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),
   isTokenAutoRefreshEnabled:true
 });
-
 const auth = getAuth(app);
 const db = getFirestore(app);
 const itemsCol = collection(db,"items");
-const trendsDoc = doc(db,"trends","latest");
-
 const ai = getAI(app,{backend:new GoogleAIBackend()});
 const jsonConfig = {responseMimeType:"application/json"};
 
 const $ = id => document.getElementById(id);
 let allItems = [];
 let editingId = null;
+let contentMasterText = "";
+let mixTargets = {};
+let currentBriefItem = null;
 
-// ---------- SHARE TARGET ----------
-const q = new URLSearchParams(location.search);
-const shared = [q.get("url"),q.get("text"),q.get("title")].filter(Boolean).join("\n");
-const sharedLink = shared.match(/https?:\/\/\S+/)?.[0] || "";
-if(sharedLink || shared){
-  $("url").value = sharedLink;
-  $("text").value = shared.replace(sharedLink,"").trim();
-}
+// ---------- TABS ----------
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    $("tab-vault").hidden = btn.dataset.tab !== "vault";
+    $("tab-mix").hidden = btn.dataset.tab !== "mix";
+    $("tab-settings").hidden = btn.dataset.tab !== "settings";
+    if(btn.dataset.tab === "mix") renderMix();
+  };
+});
 
-// ---------- FILL SELECTS ----------
+// ---------- FILL FILTERS ----------
 function fillSelect(el, options){
-  if(!el) return;
   el.replaceChildren();
-  for(const [value,label] of options){
-    el.add(new Option(label,value));
-  }
+  for(const [v,l] of options) el.add(new Option(l,v));
 }
-
-fillSelect($("fp"), [
-  ["","Tất cả Pillar"],
-  ...Object.keys(PILLARS).map(p=>[p,p])
-]);
-
-fillSelect($("fg"), [
-  ["","Tất cả mục tiêu"],
-  ...Object.keys(GOALS).map(g=>[g,g])
-]);
-
-fillSelect($("fs"), [
-  ["","Tất cả trạng thái"],
-  ["review","Xem lại hôm nay (3 bài cũ nhất chưa làm)"],
-  ...STATUS.map(s=>[s,s])
-]);
-
-$("fp").onchange = $("fg").onchange = $("fs").onchange = render;
+fillSelect($("fp"), [["","Tất cả Pillar"], ...PILLAR_KEYS.map(p=>[p,p])]);
+fillSelect($("fg"), [["","Tất cả Mục tiêu"], ...GOALS.map(g=>[g,g])]);
+$("fp").onchange = $("fg").onchange = $("fn").onchange = render;
 $("search").oninput = render;
-$("resetFilters").onclick = () => {
-  $("fp").value = ""; $("fg").value = ""; $("fs").value = ""; $("search").value = "";
-  render();
+$("resetFilters").onclick = ()=>{
+  $("fp").value=""; $("fg").value=""; $("fn").value=""; $("search").value=""; render();
 };
 
 // ---------- AUTH ----------
-$("login").onclick = () => signInWithPopup(auth,new GoogleAuthProvider());
-$("logout").onclick = () => signOut(auth);
-
-onAuthStateChanged(auth, user => {
+$("login").onclick = ()=> signInWithPopup(auth,new GoogleAuthProvider());
+$("logout").onclick = ()=> signOut(auth);
+onAuthStateChanged(auth, user=>{
   const ok = user?.email === MY_EMAIL;
   $("app").hidden = !ok;
   $("login").hidden = ok;
   $("logout").hidden = !ok;
-
   if(ok){
-    onSnapshot(
-      query(itemsCol, orderBy("created","desc")),
-      snapshot => {
-        allItems = snapshot.docs.map(d => ({id:d.id, ...d.data()}));
-        render();
-        updateStats();
-      },
-      err => { $("msg").textContent = "Không tải được dữ liệu: " + err.message; }
-    );
-    loadLatestTrends();
+    onSnapshot(query(itemsCol,orderBy("created","desc")), snap=>{
+      allItems = snap.docs.map(d=>({id:d.id,...d.data()}));
+      render();
+      updateStats();
+      renderMix();
+    }, err=> $("msg").textContent = "Không tải được: " + err.message);
+    loadConfigs();
   }
 });
 
-// ---------- HELPERS ----------
-function safeJsonParse(text){
-  const cleaned = String(text || "").trim()
-    .replace(/^```json\s*/i,"")
-    .replace(/^```\s*/i,"")
-    .replace(/```$/,"")
-    .trim();
-  return JSON.parse(cleaned);
+// ---------- CONFIGS ----------
+async function loadConfigs(){
+  try{
+    const master = await getDoc(doc(db,"config","content_master"));
+    if(master.exists()) {
+      contentMasterText = master.data().text || "";
+      $("contentMaster").value = contentMasterText;
+    }
+    const mix = await getDoc(doc(db,"config","mix_target"));
+    if(mix.exists() && mix.data().targets){
+      mixTargets = mix.data().targets;
+    }else{
+      // mặc định chia đều
+      const eq = Math.round((100/PILLAR_KEYS.length)*10)/10;
+      mixTargets = {};
+      PILLAR_KEYS.forEach(p=> mixTargets[p] = eq);
+    }
+    renderMix();
+  }catch(err){ console.warn("loadConfigs", err); }
 }
 
-async function fileToBase64(file){
+$("saveMaster").onclick = async ()=>{
+  $("masterMsg").textContent = "Đang lưu...";
+  try{
+    contentMasterText = $("contentMaster").value.trim();
+    await setDoc(doc(db,"config","content_master"), {text:contentMasterText, updated:Date.now()});
+    $("masterMsg").textContent = "Đã lưu Content Master.";
+  }catch(err){ $("masterMsg").textContent = "Lỗi: " + err.message; }
+};
+
+// ---------- HELPERS ----------
+function safeJson(text){
+  const s = String(text||"").trim().replace(/^```json\s*/i,"").replace(/^```\s*/i,"").replace(/```$/,"").trim();
+  return JSON.parse(s);
+}
+
+// Nén ảnh thành thumbnail base64 (~40-80KB)
+function compressImage(file, maxDim=560, quality=0.72){
   return new Promise((resolve,reject)=>{
+    const img = new Image();
     const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result).split(",")[1]);
+    reader.onload = ()=>{
+      img.onload = ()=>{
+        let {width:w, height:h} = img;
+        if(w > h && w > maxDim){ h = Math.round(h * maxDim / w); w = maxDim; }
+        else if(h >= w && h > maxDim){ w = Math.round(w * maxDim / h); h = maxDim; }
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img,0,0,w,h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
 }
 
-// ---------- LẤY CAPTION TỪ LINK (dùng r.jina.ai) ----------
-async function fetchViaJina(targetUrl){
-  const res = await fetch("https://r.jina.ai/" + targetUrl, {
-    headers: { "Accept": "text/plain" }
-  });
-  if(!res.ok) throw new Error("Jina HTTP " + res.status);
-  return await res.text();
-}
-
-function extractCaptionFromJinaMarkdown(raw){
-  let body = String(raw || "");
-
-  // 1. Chỉ lấy phần sau "Markdown Content:" nếu có
-  const mIdx = body.indexOf("Markdown Content:");
-  if(mIdx !== -1) body = body.slice(mIdx + "Markdown Content:".length);
-
-  // 2. Bỏ ảnh markdown: ![alt](url)
-  body = body.replace(/!\[[^\]]*\]\([^)]+\)/g, " ");
-
-  // 3. Chuyển link markdown [text](url) -> text
-  body = body.replace(/\[([^\]]+)\]\([^)]+\)/g, " $1 ");
-
-  // 4. Bỏ phần header profile trước chữ "View profile"
-  const vpIdx = body.search(/View profile/i);
-  if(vpIdx !== -1){
-    body = body.slice(vpIdx + "View profile".length);
-  }
-
-  // 5. Bỏ các cụm rác của Instagram embed
-  body = body
-    .replace(/Log in to Instagram/gi, " ")
-    .replace(/View on Instagram/gi, " ")
-    .replace(/Instagram post shared by @\S+/gi, " ")
-    .replace(/\b\d[\d,\.]*\s*followers?\b/gi, " ")
-    .replace(/\b\d[\d,\.]*\s*following\b/gi, " ")
-    .replace(/\b\d[\d,\.]*\s*posts?\b/gi, " ")
-    .replace(/\bCaption\b\s*:?/i, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  // 6. Nếu đầu chuỗi còn dính @username hoặc username đứng riêng thì cắt nhẹ
-  const userMatch = raw.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
-  if(userMatch && userMatch[1]){
-    const uname = userMatch[1].replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-    body = body.replace(new RegExp("^@?" + uname + "\\s+","i"), "").trim();
-  }
-
-  return body.slice(0, 1200);
-}
-
-async function fetchCaptionFromUrl(rawUrl){
-  const url = rawUrl.trim();
-  if(!/^https?:\/\//i.test(url)) throw new Error("Link không hợp lệ");
-
-  const host = new URL(url).hostname.replace(/^www\./,"");
-
-  // TikTok oEmbed
-  if(host.includes("tiktok.com")){
-    try{
-      const r = await fetch("https://www.tiktok.com/oembed?url=" + encodeURIComponent(url));
-      if(r.ok){
-        const j = await r.json();
-        const txt = [j.title, j.author_name ? "Tác giả: " + j.author_name : ""].filter(Boolean).join("\n");
-        if(txt) return txt.slice(0,1200);
-      }
-    }catch(e){}
-  }
-
-  // Instagram: đổi sang trang /embed/captioned/ rồi đọc qua Jina
-  if(host.includes("instagram.com")){
-    const m = url.match(/instagram\.com\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/);
-    if(m){
-      const embedUrl = `https://www.instagram.com/p/${m[1]}/embed/captioned/`;
-      const md = await fetchViaJina(embedUrl);
-      const cap = extractCaptionFromJinaMarkdown(md);
-      if(cap && cap.length > 3) return cap;
-    }
-  }
-
-  // Threads / Pinterest / web khác: đọc trực tiếp qua Jina
-  const md = await fetchViaJina(url);
-  const cap = extractCaptionFromJinaMarkdown(md);
-  if(cap && cap.length > 3) return cap;
-
-  throw new Error("Không lấy được caption tự động. Hãy copy caption và dán vào ô nội dung.");
-}
-
-let lastAutoUrl = "";
-async function doFetchCaption(){
-  const url = $("url").value.trim();
-  if(!url){ $("msg").textContent = "Dán link trước đã."; return ""; }
-  $("fetchCap").disabled = true;
-  $("msg").textContent = "Đang lấy caption từ link...";
+$("img").onchange = async ()=>{
+  const file = $("img").files[0];
+  const prev = $("imgPreview");
+  if(!file){ prev.style.display="none"; prev.src=""; return; }
   try{
-    const caption = await fetchCaptionFromUrl(url);
-    if(caption){
-      const current = $("text").value.trim();
-      if(!current) $("text").value = caption;
-      else if(!current.includes(caption.slice(0,30))) $("text").value = current + "\n\n" + caption;
-      $("msg").textContent = "Đã điền caption từ link.";
-      $("fetchCap").disabled = false;
-      return caption;
-    }
-  }catch(err){
-    $("msg").textContent = "Không lấy được caption tự động. Bạn copy caption dán vào ô nội dung nhé.";
-  }
-  $("fetchCap").disabled = false;
-  return "";
+    const dataUrl = await compressImage(file);
+    prev.src = dataUrl;
+    prev.style.display = "block";
+  }catch(e){ prev.style.display="none"; }
+};
+
+function masterContext(){
+  return contentMasterText
+    ? `Content Master của thương hiệu 2weet World:\n${contentMasterText}`
+    : `Thương hiệu: 2weet World – tiệm cookies thủ công, phong cách gần gũi, chân thật, chú trọng nguyên liệu và trải nghiệm thưởng thức.`;
 }
 
-if($("fetchCap")) $("fetchCap").onclick = doFetchCaption;
-
-if($("url")){
-  $("url").addEventListener("paste", () => setTimeout(() => {
-    const url = $("url").value.trim();
-    if(!url || url === lastAutoUrl) return;
-    if(/^https?:\/\/(www\.)?(instagram\.com|tiktok\.com|threads\.net|pinterest\.com)/i.test(url)){
-      lastAutoUrl = url;
-      doFetchCaption();
-    }
-  }, 300));
-}
-
-// ---------- AI CLASSIFY 1 BÀI ----------
-async function classifyItem(data, file){
+// ---------- AI CLASSIFY (tự chạy sau khi lưu) ----------
+async function classifyItem(data, thumb){
   const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
+  const prompt = `Bạn là content strategist cho 2weet World.
+${masterContext()}
 
-  const prompt = `Bạn là content strategist cho ${BRAND_NAME}.
-Bối cảnh thương hiệu: ${INDUSTRY_CONTEXT}
-
-Nhiệm vụ: Phân tích bài tham khảo người dùng lưu dưới đây, CHỈ dựa trên nội dung chữ và ảnh (nếu có).
-Trả về JSON tiếng Việt với cấu trúc:
+Phân tích bài tham khảo người dùng lưu dưới đây (dựa trên caption và ảnh nếu có). Trả về JSON tiếng Việt:
 {
-  "summary": "Ý chính / thông điệp cốt lõi của bài trong 1 câu ngắn",
-  "goal": "Chọn 1 trong: ${Object.keys(GOALS).join(" | ")}",
-  "goal_explain": "Giải thích ngắn vì sao bài này thuộc mục tiêu đó",
-  "pillar": "Chọn 1 trong: ${Object.keys(PILLARS).join(" | ")}",
-  "format": "Ảnh đơn | Carousel | Video ngắn/Reel/TikTok | Story | Chữ/Blog/Thread | Khác",
-  "apply": "Cách ${BRAND_NAME} có thể áp dụng ý tưởng này (cụ thể, không sao chép nguyên văn)",
-  "hook_idea": "Gợi ý 1 câu mở đầu / hook ngắn",
-  "tags": ["2-4 từ khóa ngắn"]
+  "summary": "Tóm tắt ý chính 1 câu ngắn",
+  "pillar": "Chọn 1 trong: ${PILLAR_KEYS.join(" | ")}",
+  "pillar_reason": "1 câu ngắn vì sao xếp vào pillar này",
+  "goal": "Chọn 1 trong: ${GOALS.join(" | ")}",
+  "goal_reason": "1 câu ngắn vì sao thuộc mục tiêu này",
+  "format": "Ảnh đơn | Carousel | Video ngắn / Reel / TikTok | Story | Chữ / Blog / Thread | Khác",
+  "visual_vibe": "Mô tả ngắn phong cách trình bày/thị giác: màu sắc, bố cục, ánh sáng, đạo cụ, kiểu ảnh (1-2 câu) để người dùng dễ hình dung"
 }
 
-Nội dung bài:
-${data.text || "(Không có caption, chỉ có link/ảnh)"}
+Caption / nội dung:
+${data.text || "(Không có caption, chỉ có ảnh/link)"}
 
-Ghi chú người dùng lưu:
+Ghi chú:
 ${data.note || "(Không có)"}
 
 Link:
 ${data.url || "(Không có)"}`;
 
   const parts = [prompt];
-  if(file){
-    const base64 = await fileToBase64(file);
-    parts.push({ inlineData:{ data:base64, mimeType:file.type } });
+  if(thumb){
+    const base64 = thumb.split(",")[1];
+    parts.push({ inlineData:{ data:base64, mimeType:"image/jpeg" } });
   }
-
-  const result = await model.generateContent(parts);
-  const parsed = safeJsonParse(result.response.text());
-
+  const res = await model.generateContent(parts);
+  const parsed = safeJson(res.response.text());
   if(!PILLARS[parsed.pillar]) parsed.pillar = "";
-  if(!GOALS[parsed.goal]) parsed.goal = "";
-  if(!Array.isArray(parsed.tags)) parsed.tags = [];
-
+  if(!GOALS.includes(parsed.goal)) parsed.goal = "";
   return parsed;
 }
 
-// ---------- SUBMIT FORM ----------
-$("form").onsubmit = async (e) => {
+// ---------- SUBMIT ----------
+$("form").onsubmit = async (e)=>{
   e.preventDefault();
-
-  let url = $("url").value.trim();
-  let text = $("text").value.trim();
-  let note = $("note").value.trim();
+  const url = $("url").value.trim();
+  const text = $("text").value.trim();
+  const note = $("note").value.trim();
   const file = $("img").files[0] || null;
+  const manualPillar = $("manualPillar").value;
+  const manualGoal = $("manualGoal").value;
 
-  if(!url && !text && !file){
-    $("msg").textContent = "Dán link, nội dung hoặc chọn ảnh trước.";
+  if(!url && !text && !note && !file){
+    $("msg").textContent = "Dán link, caption, ghi chú hoặc chọn ảnh trước.";
     return;
   }
 
   $("save").disabled = true;
-  $("msg").textContent = "Đang xử lý...";
+  $("msg").textContent = "Đang lưu...";
 
-  // Nếu chỉ có link mà chưa có caption -> tự lấy caption trước khi lưu
-  if(url && !text && !file){
-    try{
-      $("msg").textContent = "Đang tự lấy caption từ link...";
-      const fetched = await fetchCaptionFromUrl(url);
-      if(fetched){
-        text = fetched;
-        $("text").value = text;
-      }
-    }catch(err){
-      // không lấy được thì vẫn lưu link
-    }
+  let thumb = "";
+  if(file){
+    try{ thumb = await compressImage(file); }catch(err){ console.warn(err); }
   }
 
-  const data = { url, text, note };
+  const payload = { url, text, note };
+  if(thumb) payload.thumb = thumb;
+  if(manualPillar) payload.pillar = manualPillar;
+  if(manualGoal) payload.goal = manualGoal;
 
   try{
     let ref;
     if(editingId){
       ref = doc(itemsCol, editingId);
-      await updateDoc(ref, data);
+      await updateDoc(ref, payload);
     }else{
       ref = await addDoc(itemsCol, {
-        ...data,
-        status: STATUS[0],
-        created: Date.now()
+        ...payload,
+        created: Date.now(),
+        sent_to_notion: false
       });
     }
-
     editingId = null;
     e.target.reset();
-    if(location.search) history.replaceState(null,"",location.pathname);
+    $("imgPreview").style.display = "none";
+    $("cancelEdit").hidden = true;
+    $("formTitle").textContent = "Thêm cảm hứng";
 
-    if(data.text || file){
-      $("msg").textContent = "Đã lưu, AI đang phân tích...";
+    if(text || thumb){
+      $("msg").textContent = "Đã lưu. AI đang phân tích...";
       try{
-        const aiData = await classifyItem(data, file);
-        await updateDoc(ref, aiData);
+        const aiData = await classifyItem({url,text,note}, thumb);
+        const update = { ...aiData };
+        // Tôn trọng lựa chọn tay nếu có
+        if(manualPillar) update.pillar = manualPillar;
+        if(manualGoal) update.goal = manualGoal;
+        await updateDoc(ref, update);
         $("msg").textContent = "Đã lưu và phân loại xong.";
       }catch(err){
         $("msg").textContent = "Đã lưu nhưng AI chưa phân loại được: " + err.message;
       }
     }else{
-      $("msg").textContent = "Đã lưu link. Nếu muốn AI phân tích, hãy bấm 'Phân tích lại AI' sau khi thêm caption/ảnh.";
+      $("msg").textContent = "Đã lưu. Thêm caption/ảnh rồi bấm 'Phân tích lại AI' nếu muốn.";
     }
-
-    setTimeout(() => {
-      $("list")?.scrollIntoView({behavior:"smooth", block:"start"});
-    }, 250);
-
   }catch(err){
     $("msg").textContent = "Chưa lưu được: " + err.message;
   }
-
   $("save").disabled = false;
 };
 
-// ---------- RE-CLASSIFY 1 BÀI ----------
-async function reclassifyItem(item){
-  $("msg").textContent = "AI đang phân tích lại bài...";
-  try{
-    let text = item.text || "";
-    if(!text && item.url){
-      try{
-        text = await fetchCaptionFromUrl(item.url);
-        if(text) await updateDoc(doc(itemsCol,item.id), { text });
-      }catch(e){}
-    }
-    const aiData = await classifyItem({
-      url: item.url || "",
-      text,
-      note: item.note || ""
-    }, null);
+$("cancelEdit").onclick = ()=>{
+  editingId = null;
+  $("form").reset();
+  $("imgPreview").style.display = "none";
+  $("formTitle").textContent = "Thêm cảm hứng";
+  $("cancelEdit").hidden = true;
+  $("msg").textContent = "";
+};
 
+// ---------- RE-CLASSIFY ----------
+async function reclassify(item){
+  $("msg").textContent = "AI đang phân tích lại...";
+  try{
+    const aiData = await classifyItem({url:item.url||"", text:item.text||"", note:item.note||""}, item.thumb||"");
     await updateDoc(doc(itemsCol,item.id), aiData);
-    $("msg").textContent = "Đã phân tích lại xong.";
+    $("msg").textContent = "Đã phân tích lại.";
   }catch(err){
     $("msg").textContent = "Không phân tích lại được: " + err.message;
   }
 }
 
-// ---------- TREND RADAR ----------
-async function analyzeTrends(){
-  const seed = $("trendSeed").value.trim();
-  $("analyzeTrends").disabled = true;
-  $("trendMsg").textContent = "AI đang quét xu hướng...";
+// ---------- QUICK BRIEF ----------
+async function generateQuickBrief(item){
+  const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
+  const prompt = `Bạn là content strategist cho 2weet World.
+${masterContext()}
 
-  try{
-    const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
-
-    const recent = allItems.slice(0,40).map(i => ({
-      summary: i.summary || (i.text ? i.text.slice(0,160) : ""),
-      pillar: i.pillar || "",
-      goal: i.goal || "",
-      note: i.note || "",
-      tags: i.tags || []
-    })).filter(x => x.summary || x.note);
-
-    const prompt = `Bạn là chuyên gia trend & content strategy cho ${BRAND_NAME}.
-Bối cảnh ngành: ${INDUSTRY_CONTEXT}
-
-Nhiệm vụ: Phân tích xu hướng nội dung hiện tại trên Instagram (Reels/Carousel), TikTok, Threads, Pinterest phù hợp với ngành của ${BRAND_NAME}.
-${seed ? `Từ khóa / góc ngành muốn ưu tiên: ${seed}` : ""}
-
-Dữ liệu bài người dùng đã lưu gần đây:
-${JSON.stringify(recent)}
-
-Trả về JSON tiếng Việt đúng cấu trúc:
+Từ cảm hứng đã lưu dưới đây, tạo một "Quick Brief" ngắn gọn để người dùng dán sang Notion làm tiếp. Không viết kịch bản quá dài.
+Trả về JSON tiếng Việt:
 {
-  "headline": "Nhận định tổng quát 1-2 câu về xu hướng đáng chú ý nhất",
-  "trends": [
-    {
-      "title": "Tên xu hướng ngắn gọn",
-      "description": "Xu hướng này là gì và đang diễn ra thế nào (1-2 câu)",
-      "relevance": 0-100,
-      "pillar": "Chọn 1 trong: ${Object.keys(PILLARS).join(" | ")}",
-      "content_angle": "Cách ${BRAND_NAME} có thể khai thác xu hướng này",
-      "sample_hook": "Gợi ý câu mở đầu / hook",
-      "suggested_sources": ["2-4 nguồn/tài khoản/hashtag nên tham khảo thêm"]
-    }
-  ],
-  "extra_inspiration_sources": [
-    {
-      "name": "Tên nguồn / tài khoản / trang",
-      "platform": "Instagram | TikTok | Threads | Pinterest | Web",
-      "why": "Vì sao phù hợp với 2W"
-    }
-  ]
-}`;
-
-    const result = await model.generateContent(prompt);
-    const parsed = safeJsonParse(result.response.text());
-
-    if(!Array.isArray(parsed.trends)) parsed.trends = [];
-    parsed.trends.sort((a,b) => (Number(b.relevance)||0) - (Number(a.relevance)||0));
-
-    await setDoc(trendsDoc, { ...parsed, seed, updated:Date.now() });
-    renderTrends(parsed);
-    $("trendMsg").textContent = "Đã cập nhật xu hướng.";
-  }catch(err){
-    $("trendMsg").textContent = "Lỗi phân tích xu hướng: " + err.message;
-  }
-
-  $("analyzeTrends").disabled = false;
+  "insight": "Vì sao bài này hiệu quả / tâm lý khán giả (1-2 câu)",
+  "angle_2w": "Góc kể phù hợp cho 2W (1 câu)",
+  "visual_cue": "Cách trình bày dễ hình dung: bố cục, tông màu, đạo cụ, ánh sáng, kiểu overlay (2-3 câu)",
+  "hooks": ["3 câu hook ngắn khác kiểu: tò mò / nỗi đau / kể chuyện"],
+  "cta": "CTA gợi ý phù hợp",
+  "checklist": ["4-6 gạch đầu dòng tư liệu/hành động cần chuẩn bị để quay/chụp/viết"]
 }
 
-async function loadLatestTrends(){
-  try{
-    const snap = await getDoc(trendsDoc);
-    if(snap.exists()){
-      renderTrends(snap.data());
-      $("trendMsg").textContent = "Đã tải báo cáo gần nhất.";
-    }else{
-      $("trendMsg").textContent = "Chưa có báo cáo trend. Bấm 'Quét & phân tích xu hướng' để bắt đầu.";
-    }
-  }catch(err){
-    $("trendMsg").textContent = "Không tải được báo cáo trend: " + err.message;
+Cảm hứng:
+- Tóm tắt: ${item.summary || ""}
+- Pillar: ${item.pillar || ""}
+- Visual vibe: ${item.visual_vibe || ""}
+- Caption gốc: ${(item.text || "").slice(0,900)}
+- Ghi chú: ${item.note || ""}`;
+
+  const parts = [prompt];
+  if(item.thumb){
+    parts.push({ inlineData:{ data:item.thumb.split(",")[1], mimeType:"image/jpeg" } });
   }
+  const res = await model.generateContent(parts);
+  const parsed = safeJson(res.response.text());
+  if(!Array.isArray(parsed.hooks)) parsed.hooks = [];
+  if(!Array.isArray(parsed.checklist)) parsed.checklist = [];
+  return parsed;
 }
 
-function renderTrends(data){
-  const list = $("trendList");
-  const headline = $("trendHeadline");
-  const sourcesBox = $("extraSources");
-  if(!list) return;
+function briefToMarkdown(item, b){
+  const lines = [];
+  lines.push(`# Quick Brief – ${item.summary || "Cảm hứng 2W"}`);
+  lines.push(`**Pillar:** ${item.pillar || "—"}  |  **Mục tiêu:** ${item.goal || "—"}`);
+  lines.push("");
+  lines.push(`## Insight`);
+  lines.push(b.insight || "—");
+  lines.push("");
+  lines.push(`## Góc kể cho 2W`);
+  lines.push(b.angle_2w || "—");
+  lines.push("");
+  lines.push(`## Cách trình bày (Visual Cue)`);
+  lines.push(b.visual_cue || "—");
+  lines.push("");
+  lines.push(`## 3 Hook gợi ý`);
+  (b.hooks||[]).forEach((h,i)=> lines.push(`${i+1}. ${h}`));
+  lines.push("");
+  lines.push(`## CTA`);
+  lines.push(b.cta || "—");
+  lines.push("");
+  lines.push(`## Checklist tư liệu cần chuẩn bị`);
+  (b.checklist||[]).forEach(c=> lines.push(`- [ ] ${c}`));
+  lines.push("");
+  if(item.url) lines.push(`**Link gốc:** ${item.url}`);
+  return lines.join("\n");
+}
 
-  list.replaceChildren();
-  if(sourcesBox) sourcesBox.replaceChildren();
-  if(headline) headline.textContent = data?.headline || "";
+function openBriefModal(item, brief){
+  currentBriefItem = item;
+  $("briefTitle").textContent = "Quick Brief – " + (item.summary || "Cảm hứng");
+  const body = $("briefBody");
+  body.replaceChildren();
 
-  const trends = Array.isArray(data?.trends) ? data.trends : [];
-  if(!trends.length){
+  const sections = [
+    ["Insight", brief.insight],
+    ["Góc kể cho 2W", brief.angle_2w],
+    ["Cách trình bày (Visual Cue)", brief.visual_cue],
+  ];
+  for(const [title, val] of sections){
     const div = document.createElement("div");
-    div.className = "empty";
-    div.textContent = "Chưa có xu hướng nào trong báo cáo này.";
-    list.append(div);
+    div.className = "brief-section";
+    div.innerHTML = `<h4>${title}</h4><div>${escapeHtml(val || "—")}</div>`;
+    body.append(div);
   }
 
-  for(const t of trends){
-    const card = document.createElement("article");
-    card.className = "trend-card";
-    card.style.setProperty("--c", PILLARS[t.pillar] || "var(--line)");
+  const hooksDiv = document.createElement("div");
+  hooksDiv.className = "brief-section";
+  hooksDiv.innerHTML = `<h4>3 Hook gợi ý</h4><ul>${(brief.hooks||[]).map(h=>`<li>${escapeHtml(h)}</li>`).join("")}</ul>`;
+  body.append(hooksDiv);
 
-    const score = Math.max(0, Math.min(100, Number(t.relevance) || 0));
+  const ctaDiv = document.createElement("div");
+  ctaDiv.className = "brief-section";
+  ctaDiv.innerHTML = `<h4>CTA</h4><div>${escapeHtml(brief.cta || "—")}</div>`;
+  body.append(ctaDiv);
 
-    const title = document.createElement("h3");
-    title.textContent = t.title || "Xu hướng";
-    card.append(title);
+  const checkDiv = document.createElement("div");
+  checkDiv.className = "brief-section";
+  checkDiv.innerHTML = `<h4>Checklist tư liệu</h4><ul>${(brief.checklist||[]).map(c=>`<li>☐ ${escapeHtml(c)}</li>`).join("")}</ul>`;
+  body.append(checkDiv);
 
-    const scoreRow = document.createElement("div");
-    scoreRow.className = "score";
-    scoreRow.innerHTML = `<span>Độ phù hợp: ${score}%</span><div class="bar"><i style="width:${score}%"></i></div>`;
-    card.append(scoreRow);
-
-    if(t.pillar){
-      const badge = document.createElement("span");
-      badge.className = "badge";
-      badge.textContent = t.pillar;
-      card.append(badge);
-    }
-
-    const desc = document.createElement("p");
-    desc.textContent = t.description || "";
-    card.append(desc);
-
-    if(t.content_angle){
-      const p = document.createElement("p");
-      p.innerHTML = `<strong>Góc cho 2W:</strong> `;
-      p.append(document.createTextNode(t.content_angle));
-      card.append(p);
-    }
-
-    if(t.sample_hook){
-      const p = document.createElement("p");
-      p.innerHTML = `<strong>Hook gợi ý:</strong> `;
-      p.append(document.createTextNode(t.sample_hook));
-      card.append(p);
-    }
-
-    if(Array.isArray(t.suggested_sources) && t.suggested_sources.length){
-      const chips = document.createElement("div");
-      chips.className = "chips";
-      for(const s of t.suggested_sources){
-        const chip = document.createElement("span");
-        chip.className = "chip";
-        chip.textContent = s;
-        chips.append(chip);
-      }
-      card.append(chips);
-    }
-
-    const actions = document.createElement("div");
-    actions.className = "item-actions";
-    const saveBtn = document.createElement("button");
-    saveBtn.className = "main";
-    saveBtn.textContent = "+ Lưu trend này vào kho";
-    saveBtn.onclick = () => saveTrendAsItem(t);
-    actions.append(saveBtn);
-    card.append(actions);
-
-    list.append(card);
-  }
-
-  const extra = Array.isArray(data?.extra_inspiration_sources) ? data.extra_inspiration_sources : [];
-  if(extra.length && sourcesBox){
-    const h = document.createElement("h3");
-    h.textContent = "Nguồn cảm hứng gợi ý thêm";
-    sourcesBox.append(h);
-
-    const wrap = document.createElement("div");
-    wrap.className = "chips";
-    for(const src of extra){
-      const chip = document.createElement("span");
-      chip.className = "chip";
-      chip.textContent = `${src.name} (${src.platform}) – ${src.why}`;
-      wrap.append(chip);
-    }
-    sourcesBox.append(wrap);
-  }
+  $("briefCopyMsg").textContent = "";
+  $("briefDlg").showModal();
 }
 
-async function saveTrendAsItem(trend){
-  $("trendMsg").textContent = "Đang lưu trend vào kho cảm hứng...";
+function escapeHtml(s){
+  return String(s||"").replace(/[&<>"']/g, m=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+$("briefClose").onclick = ()=> $("briefDlg").close();
+$("copyBriefMd").onclick = async ()=>{
+  if(!currentBriefItem || !currentBriefItem.quick_brief) return;
+  const md = briefToMarkdown(currentBriefItem, currentBriefItem.quick_brief);
   try{
-    await addDoc(itemsCol, {
-      url: Array.isArray(trend.suggested_sources) ? trend.suggested_sources.join(", ") : "",
-      text: `${trend.title}\n${trend.description || ""}\n${trend.content_angle || ""}`,
-      note: `Từ Trend Radar. Hook: ${trend.sample_hook || ""}`,
-      status: STATUS[0],
-      created: Date.now(),
-      summary: trend.title || "",
-      goal: "Interest / Engagement",
-      goal_explain: "Trend đang có độ phù hợp cao với ngành.",
-      pillar: PILLARS[trend.pillar] ? trend.pillar : "",
-      format: "Theo trend",
-      apply: trend.content_angle || "",
-      hook_idea: trend.sample_hook || "",
-      tags: ["trend"]
-    });
-    $("trendMsg").textContent = "Đã lưu trend vào kho cảm hứng.";
+    await navigator.clipboard.writeText(md);
+    $("briefCopyMsg").textContent = "Đã copy Markdown, dán vào Notion được.";
+  }catch(e){
+    $("briefCopyMsg").textContent = "Không copy tự động được.";
+  }
+};
+
+async function createOrOpenBrief(item){
+  if(item.quick_brief){
+    openBriefModal(item, item.quick_brief);
+    return;
+  }
+  $("msg").textContent = "AI đang tạo Quick Brief...";
+  try{
+    const brief = await generateQuickBrief(item);
+    await updateDoc(doc(itemsCol,item.id), { quick_brief: brief });
+    // cập nhật local ngay
+    item.quick_brief = brief;
+    openBriefModal(item, brief);
+    $("msg").textContent = "Đã tạo Quick Brief.";
   }catch(err){
-    $("trendMsg").textContent = "Không lưu được trend: " + err.message;
+    $("msg").textContent = "Không tạo được Quick Brief: " + err.message;
   }
 }
 
-if($("analyzeTrends")) $("analyzeTrends").onclick = analyzeTrends;
-if($("loadTrends")) $("loadTrends").onclick = loadLatestTrends;
-
-// ---------- RENDER KHO CẢM HỨNG ----------
+// ---------- RENDER VAULT ----------
 function updateStats(){
   const total = allItems.length;
-  const fresh = allItems.filter(i => i.status === STATUS[0]).length;
-  const willDo = allItems.filter(i => i.status === STATUS[1]).length;
-  const done = allItems.filter(i => i.status === STATUS[2]).length;
-
-  if($("stats")){
-    $("stats").innerHTML = `
-      <span class="stat">Tổng: ${total}</span>
-      <span class="stat">Mới lưu: ${fresh}</span>
-      <span class="stat">Sẽ làm: ${willDo}</span>
-      <span class="stat">Đã làm: ${done}</span>
-    `;
-  }
+  const withBrief = allItems.filter(i=>i.quick_brief).length;
+  const sent = allItems.filter(i=>i.sent_to_notion).length;
+  $("stats").innerHTML = `
+    <span class="stat">Tổng: ${total}</span>
+    <span class="stat">Có Brief: ${withBrief}</span>
+    <span class="stat">Đã đưa Notion: ${sent}</span>
+  `;
 }
 
 function render(){
-  const pillar = $("fp").value;
-  const goal = $("fg").value;
-  const statusFilter = $("fs").value;
-  const keyword = $("search").value.trim().toLowerCase();
+  const p = $("fp").value;
+  const g = $("fg").value;
+  const n = $("fn").value;
+  const kw = $("search").value.trim().toLowerCase();
 
-  let list = allItems.filter(item => {
-    if(pillar && item.pillar !== pillar) return false;
-    if(goal && item.goal !== goal) return false;
-    if(statusFilter && statusFilter !== "review" && item.status !== statusFilter) return false;
-
-    if(keyword){
-      const hay = [
-        item.summary, item.note, item.apply, item.text,
-        item.pillar, item.goal, item.format, item.url,
-        ...(Array.isArray(item.tags) ? item.tags : [])
-      ].join(" ").toLowerCase();
-      if(!hay.includes(keyword)) return false;
+  let list = allItems.filter(item=>{
+    if(p && item.pillar !== p) return false;
+    if(g && item.goal !== g) return false;
+    if(n === "yes" && !item.sent_to_notion) return false;
+    if(n === "no" && item.sent_to_notion) return false;
+    if(kw){
+      const hay = [item.summary,item.visual_vibe,item.note,item.text,item.pillar,item.goal,item.url,item.pillar_reason,item.goal_reason].join(" ").toLowerCase();
+      if(!hay.includes(kw)) return false;
     }
     return true;
   });
 
-  if(statusFilter === "review"){
-    list = allItems
-      .filter(i => i.status === STATUS[0])
-      .sort((a,b) => (a.created||0) - (b.created||0))
-      .slice(0,3);
-  }
-
   const box = $("list");
   box.replaceChildren();
-
   if(!list.length){
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = statusFilter === "review"
-      ? "Không còn bài nào ở trạng thái 'Mới lưu' để xem lại."
-      : "Chưa có bài nào phù hợp bộ lọc. Thử lưu thêm hoặc xoá lọc.";
-    box.append(empty);
+    const div = document.createElement("div");
+    div.className = "empty";
+    div.textContent = "Chưa có cảm hứng nào phù hợp. Thử thêm mới hoặc xoá lọc.";
+    box.append(div);
     return;
   }
 
@@ -665,139 +468,142 @@ function render(){
     card.className = "item-card";
     card.style.setProperty("--c", PILLARS[item.pillar] || "var(--line)");
 
+    if(item.thumb){
+      const img = document.createElement("img");
+      img.className = "thumb";
+      img.src = item.thumb;
+      img.alt = "thumbnail";
+      card.append(img);
+    }
+
     const title = document.createElement("strong");
-    const shortUrl = item.url
-      ? item.url.replace(/^https?:\/\/(www\.)?/,"").slice(0,60)
-      : "";
-    title.textContent =
-      item.summary ||
-      item.note ||
-      (item.text ? item.text.slice(0,90) : shortUrl || "Chưa phân loại");
+    title.className = "title";
+    title.textContent = item.summary || item.note || (item.text ? item.text.slice(0,90) : (item.url || "Chưa có nội dung"));
     card.append(title);
 
-    if(item.url){
-      const urlP = document.createElement("p");
-      urlP.className = "muted";
-      urlP.style.wordBreak = "break-all";
-      urlP.textContent = item.url;
-      card.append(urlP);
+    if(item.visual_vibe){
+      const v = document.createElement("div");
+      v.className = "vibe";
+      v.innerHTML = `<strong>Trình bày:</strong> `;
+      v.append(document.createTextNode(item.visual_vibe));
+      card.append(v);
     }
 
     const badges = document.createElement("div");
     badges.className = "chips";
-    if(item.pillar){
-      const b = document.createElement("span");
-      b.className = "badge";
-      b.textContent = item.pillar;
-      badges.append(b);
-    }
-    if(item.goal){
-      const b = document.createElement("span");
-      b.className = "badge";
-      b.textContent = item.goal;
-      badges.append(b);
-    }
-    if(item.format){
-      const b = document.createElement("span");
-      b.className = "badge";
-      b.textContent = item.format;
-      badges.append(b);
-    }
+    if(item.pillar){ const b=document.createElement("span"); b.className="badge"; b.style.borderColor=PILLARS[item.pillar]; b.textContent=item.pillar; badges.append(b); }
+    if(item.goal){ const b=document.createElement("span"); b.className="badge"; b.textContent=item.goal; badges.append(b); }
+    if(item.format){ const b=document.createElement("span"); b.className="badge"; b.textContent=item.format; badges.append(b); }
     card.append(badges);
 
-    if(item.goal_explain || item.goal){
-      const p = document.createElement("p");
-      p.textContent = `Mục tiêu: ${item.goal_explain || item.goal}`;
-      card.append(p);
-    }
-
-    if(item.apply){
-      const p = document.createElement("p");
-      p.innerHTML = `<strong>Áp dụng cho 2W:</strong> `;
-      p.append(document.createTextNode(item.apply));
-      card.append(p);
-    }
-
-    if(item.hook_idea){
-      const p = document.createElement("p");
-      p.innerHTML = `<strong>Hook:</strong> `;
-      p.append(document.createTextNode(item.hook_idea));
-      card.append(p);
+    if(item.pillar_reason || item.goal_reason){
+      const r = document.createElement("div");
+      r.className = "reason";
+      r.textContent = [item.pillar_reason ? "Pillar: "+item.pillar_reason : "", item.goal_reason ? "Mục tiêu: "+item.goal_reason : ""].filter(Boolean).join(" · ");
+      card.append(r);
     }
 
     if(item.note){
-      const p = document.createElement("p");
-      p.innerHTML = `<strong>Lưu vì:</strong> `;
-      p.append(document.createTextNode(item.note));
-      card.append(p);
+      const pnote = document.createElement("div");
+      pnote.className = "muted";
+      pnote.innerHTML = `<strong>Lưu vì:</strong> `;
+      pnote.append(document.createTextNode(item.note));
+      card.append(pnote);
     }
 
     if(item.url && /^https?:\/\//.test(item.url)){
-      const p = document.createElement("p");
       const a = document.createElement("a");
-      a.href = item.url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.className = "source-link";
-      a.textContent = "Mở bài gốc";
-      p.append(a);
-      card.append(p);
+      a.href = item.url; a.target = "_blank"; a.rel = "noopener";
+      a.className = "muted";
+      a.textContent = "Mở link gốc ↗";
+      card.append(a);
     }
+
+    // Inline đổi pillar / goal
+    const quickEdit = document.createElement("div");
+    quickEdit.className = "row";
+    quickEdit.style.marginTop = "4px";
+
+    const selP = document.createElement("select");
+    selP.className = "small";
+    selP.add(new Option("Đổi Pillar...", ""));
+    PILLAR_KEYS.forEach(pk=> selP.add(new Option(pk, pk)));
+    selP.value = item.pillar || "";
+    selP.onchange = async ()=>{
+      if(!selP.value) return;
+      await updateDoc(doc(itemsCol,item.id), { pillar: selP.value, manual_override: true });
+    };
+    quickEdit.append(selP);
+
+    const selG = document.createElement("select");
+    selG.className = "small";
+    selG.add(new Option("Đổi Mục tiêu...", ""));
+    GOALS.forEach(gk=> selG.add(new Option(gk, gk)));
+    selG.value = item.goal || "";
+    selG.onchange = async ()=>{
+      if(!selG.value) return;
+      await updateDoc(doc(itemsCol,item.id), { goal: selG.value, manual_override: true });
+    };
+    quickEdit.append(selG);
+    card.append(quickEdit);
 
     const actions = document.createElement("div");
     actions.className = "item-actions";
 
-    const statusSel = document.createElement("select");
-    fillSelect(statusSel, STATUS.map(s => [s,s]));
-    statusSel.value = item.status || STATUS[0];
-    statusSel.onchange = () => updateDoc(doc(itemsCol,item.id),{status:statusSel.value});
-    actions.append(statusSel);
+    const briefBtn = document.createElement("button");
+    briefBtn.className = "main small";
+    briefBtn.textContent = item.quick_brief ? "Xem Brief" : "Tạo Quick Brief";
+    briefBtn.onclick = ()=> createOrOpenBrief(item);
+    actions.append(briefBtn);
 
-    const copyBtn = document.createElement("button");
-    copyBtn.textContent = "Sao chép brief";
-    copyBtn.onclick = async () => {
-      const brief = [
-        `Ý chính: ${item.summary || ""}`,
-        `Pillar: ${item.pillar || ""}`,
-        `Mục tiêu: ${item.goal || ""} ${item.goal_explain ? "- " + item.goal_explain : ""}`,
-        `Format: ${item.format || ""}`,
-        `Áp dụng cho 2W: ${item.apply || ""}`,
-        item.hook_idea ? `Hook: ${item.hook_idea}` : "",
-        `Lưu vì: ${item.note || ""}`,
-        `Nguồn: ${item.url || ""}`
-      ].filter(Boolean).join("\n");
+    if(item.quick_brief){
+      const copyBtn = document.createElement("button");
+      copyBtn.className = "ghost small";
+      copyBtn.textContent = "Copy Brief";
+      copyBtn.onclick = async ()=>{
+        try{
+          await navigator.clipboard.writeText(briefToMarkdown(item, item.quick_brief));
+          $("msg").textContent = "Đã copy Quick Brief dạng Markdown.";
+        }catch(e){ $("msg").textContent = "Không copy được."; }
+      };
+      actions.append(copyBtn);
+    }
 
-      try{
-        await navigator.clipboard.writeText(brief);
-        $("msg").textContent = "Đã sao chép brief, dán vào kế hoạch nội dung được.";
-      }catch{
-        $("msg").textContent = "Không sao chép được tự động, hãy bôi đen và copy thủ công.";
-      }
-    };
-    actions.append(copyBtn);
+    const notionBtn = document.createElement("button");
+    notionBtn.className = "ghost small";
+    notionBtn.textContent = item.sent_to_notion ? "✓ Đã đưa Notion" : "Đánh dấu đã đưa Notion";
+    notionBtn.onclick = ()=> updateDoc(doc(itemsCol,item.id), { sent_to_notion: !item.sent_to_notion });
+    actions.append(notionBtn);
 
     const reBtn = document.createElement("button");
+    reBtn.className = "ghost small";
     reBtn.textContent = "Phân tích lại AI";
-    reBtn.onclick = () => reclassifyItem(item);
+    reBtn.onclick = ()=> reclassify(item);
     actions.append(reBtn);
 
     const editBtn = document.createElement("button");
+    editBtn.className = "ghost small";
     editBtn.textContent = "Sửa";
-    editBtn.onclick = () => {
+    editBtn.onclick = ()=>{
       editingId = item.id;
       $("url").value = item.url || "";
       $("text").value = item.text || "";
       $("note").value = item.note || "";
-      window.scrollTo({top: 0, behavior:"smooth"});
-      $("msg").textContent = "Đang sửa bài. Bấm 'Lưu bài' để cập nhật.";
+      $("manualPillar").value = item.pillar || "";
+      $("manualGoal").value = item.goal || "";
+      $("imgPreview").src = item.thumb || "";
+      $("imgPreview").style.display = item.thumb ? "block" : "none";
+      $("formTitle").textContent = "Sửa cảm hứng";
+      $("cancelEdit").hidden = false;
+      window.scrollTo({top:0, behavior:"smooth"});
     };
     actions.append(editBtn);
 
     const delBtn = document.createElement("button");
-    delBtn.className = "danger";
+    delBtn.className = "danger small";
     delBtn.textContent = "Xoá";
-    delBtn.onclick = async () => {
-      if(!confirm("Xoá bài này khỏi kho cảm hứng?")) return;
+    delBtn.onclick = async ()=>{
+      if(!confirm("Xoá cảm hứng này?")) return;
       await deleteDoc(doc(itemsCol,item.id));
     };
     actions.append(delBtn);
@@ -807,6 +613,201 @@ function render(){
   }
 }
 
+// ---------- CONTENT MIX ----------
+function computeMix(){
+  const counts = {};
+  PILLAR_KEYS.forEach(p=> counts[p]=0);
+  for(const i of allItems){ if(PILLARS[i.pillar]) counts[i.pillar]++; }
+  const total = allItems.length;
+  const actual = {};
+  PILLAR_KEYS.forEach(p=> actual[p] = total ? Math.round((counts[p]/total)*1000)/10 : 0);
+  return {counts, actual, total};
+}
+
+function renderMix(){
+  const {counts, actual, total} = computeMix();
+  const rows = $("mixRows");
+  rows.replaceChildren();
+
+  let sum = 0;
+  for(const p of PILLAR_KEYS){
+    const t = Number(mixTargets[p]) || 0;
+    sum += t;
+    const a = actual[p] || 0;
+    const diff = Math.round((a - t)*10)/10;
+
+    const row = document.createElement("div");
+    row.className = "bar-row";
+
+    const label = document.createElement("div");
+    label.innerHTML = `<strong>${p}</strong><div class="muted">${counts[p]}/${total} bài</div>`;
+
+    const track = document.createElement("div");
+    track.className = "bar-track";
+    const fill = document.createElement("div");
+    fill.className = "bar-actual";
+    fill.style.width = Math.min(100, a) + "%";
+    const targetMark = document.createElement("div");
+    targetMark.className = "bar-target";
+    targetMark.style.left = Math.min(100, t) + "%";
+    track.append(fill, targetMark);
+
+    const right = document.createElement("div");
+    const deltaCls = Math.abs(diff) > 10 ? "delta-warn" : "delta-ok";
+    right.innerHTML = `<span class="${deltaCls}">${a}% / ${t}%</span> <span class="muted">(${diff>0?"+":""}${diff})</span>`;
+
+    row.append(label, track, right);
+    rows.append(row);
+  }
+
+  $("mixSum").textContent = `Tổng mục tiêu: ${Math.round(sum*10)/10}% (nên ~100%)`;
+  renderTargetInputs();
+}
+
+function renderTargetInputs(){
+  // render inputs into a small form area if not present
+  let box = $("mixTargetInputs");
+  if(!box){
+    box = document.createElement("div");
+    box.id = "mixTargetInputs";
+    box.className = "grid-3";
+    box.style.marginTop = "14px";
+    $("mixRows").after(box);
+  }
+  box.replaceChildren();
+  for(const p of PILLAR_KEYS){
+    const lab = document.createElement("label");
+    lab.className = "field";
+    lab.textContent = p + " (%)";
+    const inp = document.createElement("input");
+    inp.type = "number";
+    inp.min = 0; inp.max = 100; inp.step = 1;
+    inp.value = mixTargets[p] ?? 0;
+    inp.dataset.pillar = p;
+    inp.oninput = ()=>{ mixTargets[p] = Number(inp.value)||0; updateSumOnly(); };
+    lab.append(inp);
+    box.append(lab);
+  }
+}
+function updateSumOnly(){
+  const sum = PILLAR_KEYS.reduce((s,p)=> s + (Number(mixTargets[p])||0), 0);
+  $("mixSum").textContent = `Tổng mục tiêu: ${Math.round(sum*10)/10}% (nên ~100%)`;
+}
+
+$("saveTargets").onclick = async ()=>{
+  $("mixMsg").textContent = "Đang lưu...";
+  try{
+    // đọc lại từ inputs
+    document.querySelectorAll("#mixTargetInputs input").forEach(inp=>{
+      mixTargets[inp.dataset.pillar] = Number(inp.value)||0;
+    });
+    await setDoc(doc(db,"config","mix_target"), {targets: mixTargets, updated: Date.now()});
+    $("mixMsg").textContent = "Đã lưu mục tiêu.";
+    renderMix();
+  }catch(err){ $("mixMsg").textContent = "Lỗi: " + err.message; }
+};
+
+$("resetEqual").onclick = ()=>{
+  const eq = Math.round((100/PILLAR_KEYS.length)*10)/10;
+  PILLAR_KEYS.forEach(p=> mixTargets[p]=eq);
+  renderMix();
+  $("mixMsg").textContent = "Đã chia đều (chưa lưu, bấm Lưu mục tiêu để áp dụng).";
+};
+
+// ---------- IDEATION COMPASS ----------
+$("runCompass").onclick = async ()=>{
+  if(!allItems.length){
+    $("compassMsg").textContent = "Kho đang trống, chưa phân tích được.";
+    return;
+  }
+  $("runCompass").disabled = true;
+  $("compassMsg").textContent = "AI đang phân tích khoảng trống...";
+  try{
+    const {counts, actual, total} = computeMix();
+    const seed = $("compassSeed").value.trim();
+    const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
+    const mixSummary = PILLAR_KEYS.map(p=>`${p}: thực tế ${actual[p]}% (${counts[p]} bài), mục tiêu ${mixTargets[p]||0}%`).join("\n");
+
+    const prompt = `Bạn là content strategist cho 2weet World.
+${masterContext()}
+
+Kho cảm hứng hiện có ${total} bài. So sánh tỷ lệ thực tế và mục tiêu từng Pillar:
+${mixSummary}
+${seed ? `Ưu tiên bối cảnh/dịp sắp tới: ${seed}` : ""}
+
+Hãy chẩn đoán khoảng trống và gợi ý hướng đi tìm cảm hứng cụ thể để lấp đầy. Trả JSON tiếng Việt:
+{
+  "diagnosis": "1-2 câu nhận xét đang thừa/thiếu pillar nào và hệ quả",
+  "actions": [
+    {
+      "missing_pillar": "Tên pillar đang thiếu",
+      "what_to_look_for": "Nên tìm loại bài/ý tưởng gì",
+      "visual_format": "Định dạng/visual nên lưu (vd: carousel hậu trường, reel quay cận nguyên liệu...)",
+      "search_keywords": ["3-5 từ khóa tìm trên Pinterest/IG/TikTok"]
+    }
+  ],
+  "quick_tips": ["2-3 mẹo ngắn để bắt cảm hứng đúng gu 2W"]
+}`;
+
+    const res = await model.generateContent(prompt);
+    const data = safeJson(res.response.text());
+    renderCompass(data);
+    $("compassMsg").textContent = "Đã có gợi ý.";
+  }catch(err){
+    $("compassMsg").textContent = "Lỗi: " + err.message;
+  }
+  $("runCompass").disabled = false;
+};
+
+function renderCompass(data){
+  const box = $("compassResult");
+  box.replaceChildren();
+  if(!data){ return; }
+
+  if(data.diagnosis){
+    const p = document.createElement("p");
+    p.innerHTML = `<strong>Chẩn đoán:</strong> `;
+    p.append(document.createTextNode(data.diagnosis));
+    box.append(p);
+  }
+
+  if(Array.isArray(data.actions)){
+    for(const act of data.actions){
+      const card = document.createElement("div");
+      card.className = "vibe";
+      card.style.margin = "8px 0";
+      card.innerHTML = `
+        <strong>Thiếu: ${escapeHtml(act.missing_pillar||"")}</strong><br>
+        • Tìm gì: ${escapeHtml(act.what_to_look_for||"")}<br>
+        • Visual/format: ${escapeHtml(act.visual_format||"")}<br>
+        • Từ khóa: ${(act.search_keywords||[]).map(k=>`<span class="badge">${escapeHtml(k)}</span>`).join(" ")}
+      `;
+      box.append(card);
+    }
+  }
+
+  if(Array.isArray(data.quick_tips) && data.quick_tips.length){
+    const ul = document.createElement("ul");
+    data.quick_tips.forEach(t=>{ const li=document.createElement("li"); li.textContent=t; ul.append(li); });
+    box.append(ul);
+  }
+
+  const copyBtn = document.createElement("button");
+  copyBtn.className = "main small";
+  copyBtn.textContent = "Copy gợi ý";
+  copyBtn.onclick = async ()=>{
+    const text = [
+      data.diagnosis || "",
+      "",
+      ...(data.actions||[]).map(a=>`- ${a.missing_pillar}: ${a.what_to_look_for} | ${a.visual_format} | Keywords: ${(a.search_keywords||[]).join(", ")}`),
+      "",
+      ...(data.quick_tips||[]).map(t=>`• ${t}`)
+    ].join("\n");
+    try{ await navigator.clipboard.writeText(text); $("compassMsg").textContent="Đã copy gợi ý."; }catch(e){}
+  };
+  box.append(copyBtn);
+}
+
 if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
 }
