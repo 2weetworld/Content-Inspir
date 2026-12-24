@@ -919,7 +919,7 @@ function parseTrendsRSS(xmlText){
 
     const newsTitles = [];
     const newsUrls = [];
-    for(const child of Array.from(item.children)){
+    for(const child of Array.from(item.getElementsByTagName("*"))){
       const local = child.localName || child.nodeName;
       if(local === "news_item_title") newsTitles.push(child.textContent.trim());
       if(local === "news_item_url") newsUrls.push(child.textContent.trim());
