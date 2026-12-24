@@ -1,29 +1,19 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kho cảm hứng 2W</title><link rel="manifest" href="manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f1f5ea;--card:#fff;--ink:#3b1f2b;--line:#d8dfcc;--hi:#f2c94c}
-@media(prefers-color-scheme:dark){:root{--bg:#22161c;--card:#31212a;--ink:#f4ecef;--line:#54404b;color-scheme:dark}}
-body{margin:0 auto;max-width:960px;padding:16px;background:var(--bg);color:var(--ink);font:15px/1.55 'Be Vietnam Pro',sans-serif}
-h1{font-family:'Baloo 2',sans-serif;margin:0 0 12px}
-input,textarea,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;box-sizing:border-box}
-form{display:grid;gap:8px}button{cursor:pointer}.main{background:var(--hi);color:#3b1f2b;border:0;font-weight:600}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 12px}
-#list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
-article{background:var(--card);border-radius:14px;padding:14px;border-top:6px solid var(--c);overflow-wrap:anywhere}
-article p{margin:6px 0}article div{display:flex;gap:6px;flex-wrap:wrap}
-</style></head><body>
 <h1>Kho cảm hứng 2W</h1>
 <button id="login" class="main" hidden>Đăng nhập Google</button>
 <main id="app" hidden>
-<form id="form">
-<input id="url" placeholder="Link bài">
-<textarea id="text" rows="3" placeholder="Caption hoặc nội dung bài (AI đọc phần này)"></textarea>
-<label>Ảnh chụp màn hình <input id="img" type="file" accept="image/*"></label>
-<input id="note" placeholder="Mình lưu vì...">
-<button class="main" id="save">Lưu bài</button><span id="msg" role="status"></span>
-</form>
-<nav><select id="fp"></select><select id="fs"></select></nav>
-<section id="list"></section>
-</main><script type="module" src="app.js"></script></body></html>
+
+  <!-- TREND RADAR -->
+  <section id="trends" style="margin-bottom:24px">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <h2 style="font-family:'Baloo 2',sans-serif;margin:0">Trend Radar</h2>
+      <button id="analyzeTrends" class="main" style="padding:6px 14px">Phân tích trend</button>
+      <span id="trendMsg" role="status"></span>
+    </div>
+    <div id="trendList" style="display:grid;gap:10px;margin-top:12px"></div>
+  </section>
+
+  <!-- FORM LƯU BÀI (giữ nguyên) -->
+  <form id="form"> ... </form>
+  <nav> ... </nav>
+  <section id="list"></section>
+</main>
