@@ -74,7 +74,6 @@ const HOOK_TYPES = [
   "Câu chuyện"
 ];
 
-// Danh sách model dự phòng (đã bỏ hoàn toàn 1.5)
 const MODEL_CANDIDATES = [...new Set([
   MODEL,
   "gemini-4-hydrogen",
@@ -104,6 +103,7 @@ let editingId = null;
 let contentMasterText = "";
 let mixTargets = {};
 let currentBriefItem = null;
+let realtimeTrendsData = []; // Lưu danh sách trend thực tế từ Google Trends
 
 /* =========================================================
    3. TIỆN ÍCH: TOAST, ESCAPE, JSON, ẢNH
@@ -871,7 +871,179 @@ async function createOrOpenBrief(item, forceRegenerate = false, btn = null){
 }
 
 /* =========================================================
-   10B. TREND RADAR (ĐÃ THÊM LẠI)
+   10A. GOOGLE TRENDS RSS THỰC TẾ (MIỄN PHÍ)
+   ========================================================= */
+
+async function fetchTrendsRSSXml(geo = "VN"){
+  const rssUrl = `https://trends.google.com/trending/rss?geo=${encodeURIComponent(geo)}`;
+  const proxies = [
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`,
+    `https://corsproxy.io/?${encodeURIComponent(rssUrl)}`
+  ];
+
+  // Thử trực tiếp trước
+  try{
+    const res = await fetch(rssUrl);
+    if(res.ok){
+      const txt = await res.text();
+      if(txt.includes("<rss")) return txt;
+    }
+  }catch(e){ /* bỏ qua, thử proxy */ }
+
+  for(const proxyUrl of proxies){
+    try{
+      const res = await fetch(proxyUrl);
+      if(res.ok){
+        const txt = await res.text();
+        if(txt.includes("<rss")) return txt;
+      }
+    }catch(e){ console.warn("Proxy lỗi:", proxyUrl, e.message); }
+  }
+
+  throw new Error("Không tải được Google Trends RSS. Có thể mạng/proxy đang bị chặn tạm thời.");
+}
+
+function parseTrendsRSS(xmlText){
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(xmlText, "text/xml");
+  const items = Array.from(doc.getElementsByTagName("item"));
+
+  return items.map(item=>{
+    const title = item.getElementsByTagName("title")?.[0]?.textContent?.trim() || "";
+    let traffic = "";
+    let pubDate = "";
+
+    // ht:approx_traffic thường có namespace
+    for(const child of Array.from(item.children)){
+      const local = child.localName || child.nodeName;
+      if(local === "approx_traffic") traffic = child.textContent.trim();
+      if(local === "pubDate") pubDate = child.textContent.trim();
+    }
+
+    const newsTitles = [];
+    const newsUrls = [];
+    for(const child of Array.from(item.children)){
+      const local = child.localName || child.nodeName;
+      if(local === "news_item_title") newsTitles.push(child.textContent.trim());
+      if(local === "news_item_url") newsUrls.push(child.textContent.trim());
+    }
+
+    return { title, traffic, pubDate, newsTitles, newsUrls };
+  }).filter(x => x.title);
+}
+
+async function loadRealtimeTrends(){
+  const geo = $("trendGeo").value || "VN";
+  $("fetchRealtimeTrends").disabled = true;
+  $("realtimeMsg").textContent = "Đang tải Google Trends thực tế...";
+  showToast("⏳ Đang tải Google Trends...", false, 0);
+
+  try{
+    const xml = await fetchTrendsRSSXml(geo);
+    realtimeTrendsData = parseTrendsRSS(xml);
+    renderRealtimeTrends();
+    $("realtimeMsg").textContent = `Đã tải ${realtimeTrendsData.length} chủ đề đang trend tại ${geo}. Bấm vào từng thẻ để thêm vào ô từ khóa.`;
+    showToast(`✅ Đã tải ${realtimeTrendsData.length} trend thực tế (${geo}).`);
+    if(realtimeTrendsData.length){
+      $("useRealtimeForAI").hidden = false;
+    }
+  }catch(err){
+    $("realtimeMsg").textContent = "Lỗi tải trend thực tế: " + err.message;
+    showToast("❌ Lỗi tải trend thực tế: " + err.message, true, 8000);
+  }
+
+  $("fetchRealtimeTrends").disabled = false;
+}
+
+function addSeedText(txt){
+  const cur = $("trendSeed").value.trim();
+  if(!txt) return;
+  if(cur.toLowerCase().includes(txt.toLowerCase())) return;
+  $("trendSeed").value = cur ? cur + ", " + txt : txt;
+}
+
+function renderRealtimeTrends(){
+  const box = $("realtimeList");
+  box.replaceChildren();
+
+  if(!realtimeTrendsData.length){
+    const div = document.createElement("div");
+    div.className = "empty";
+    div.textContent = "Chưa có dữ liệu trend thực tế.";
+    box.append(div);
+    return;
+  }
+
+  realtimeTrendsData.forEach((t, idx)=>{
+    const card = document.createElement("div");
+    card.className = "realtime-item";
+
+    const top = document.createElement("div");
+    top.className = "row";
+    top.style.justifyContent = "space-between";
+
+    const title = document.createElement("strong");
+    title.textContent = `${idx+1}. ${t.title}`;
+    top.append(title);
+
+    if(t.traffic){
+      const b = document.createElement("span");
+      b.className = "badge";
+      b.textContent = t.traffic;
+      top.append(b);
+    }
+    card.append(top);
+
+    if(t.newsTitles && t.newsTitles.length){
+      const news = document.createElement("div");
+      news.className = "muted";
+      news.textContent = "Tin liên quan: " + t.newsTitles.slice(0,2).join(" • ");
+      card.append(news);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "row";
+    actions.style.marginTop = "4px";
+
+    const addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "ghost small";
+    addBtn.textContent = "+ Thêm vào từ khóa";
+    addBtn.onclick = ()=>{
+      addSeedText(t.title);
+      showToast(`Đã thêm "${t.title}" vào ô từ khóa.`);
+    };
+    actions.append(addBtn);
+
+    if(t.newsUrls && t.newsUrls[0]){
+      const a = document.createElement("a");
+      a.href = t.newsUrls[0];
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.className = "muted";
+      a.textContent = "Đọc tin ↗";
+      actions.append(a);
+    }
+
+    card.append(actions);
+    box.append(card);
+  });
+}
+
+if($("fetchRealtimeTrends")) $("fetchRealtimeTrends").onclick = loadRealtimeTrends;
+
+if($("useRealtimeForAI")){
+  $("useRealtimeForAI").onclick = ()=>{
+    if(!realtimeTrendsData.length) return;
+    const allTitles = realtimeTrendsData.map(t=>t.title).join(", ");
+    addSeedText(allTitles);
+    showToast("Đã đưa toàn bộ trend thực tế vào ô từ khóa. Bấm 'Quét xu hướng' để AI phân tích.");
+    $("analyzeTrends").scrollIntoView({behavior:"smooth", block:"center"});
+  };
+}
+
+/* =========================================================
+   10B. TREND RADAR AI (KẾT HỢP TREND THỰC TẾ)
    ========================================================= */
 
 async function analyzeTrends(){
@@ -891,19 +1063,35 @@ async function analyzeTrends(){
       tags: i.tags || []
     })).filter(x => x.summary || x.note);
 
+    const realtimeSummary = realtimeTrendsData.length
+      ? realtimeTrendsData.slice(0,15).map(t => ({
+          topic: t.title,
+          traffic: t.traffic || "",
+          sample_news: (t.newsTitles || []).slice(0,1)
+        }))
+      : [];
+
     const prompt = `Bạn là chuyên gia trend & content strategy cho 2weet World.
 ${masterContext()}
 Hôm nay là: ${today}.
 
-Nhiệm vụ: Phân tích xu hướng nội dung hiện tại trên Instagram (Reels/Carousel), TikTok, Threads, Pinterest phù hợp với ngành của 2weet World.
-${seed ? `Từ khóa / góc ngành người dùng muốn ưu tiên quét thêm: ${seed}` : ""}
+Nhiệm vụ: Phân tích xu hướng nội dung phù hợp với ngành cookies thủ công của 2weet World.
+${seed ? `Từ khóa / góc ngành / dịp người dùng muốn ưu tiên: ${seed}` : ""}
 
-Dữ liệu các bài người dùng đã lưu gần đây (chỉ để hiểu gu và mối quan tâm):
+Dữ liệu 1 – Các bài người dùng đã lưu gần đây (gu cá nhân của họ):
 ${JSON.stringify(recent)}
+
+Dữ liệu 2 – Các chủ đề đang TREND THỰC TẾ ngoài cộng đồng hôm nay (Google Trends):
+${realtimeSummary.length ? JSON.stringify(realtimeSummary) : "(Chưa có dữ liệu trend thực tế)"}
+
+Yêu cầu kết nối cộng đồng:
+- Nếu có Dữ liệu 2, hãy ưu tiên xem trend thực tế nào có thể bắt nhịp một cách tự nhiên với 2weet World (cookies, quà tặng, nghi thức tự thưởng, cuối năm, thời tiết, tâm trạng giới trẻ/văn phòng...) và chỉ rõ cách chuyển hóa để không bị gượng ép.
+- Trend nào hoàn toàn không liên quan thì bỏ qua hoặc chỉ lấy tinh thần.
+- Không bịa số liệu; nếu không chắc về một xu hướng cụ thể thì ghi rõ là gợi ý định hướng.
 
 Trả về JSON tiếng Việt đúng cấu trúc:
 {
-  "headline": "Nhận định tổng quát 1-2 câu về xu hướng đáng chú ý nhất lúc này",
+  "headline": "Nhận định tổng quát 1-2 câu về xu hướng đáng chú ý nhất (kết hợp gu cá nhân + trend cộng đồng)",
   "trends": [
     {
       "title": "Tên xu hướng ngắn gọn",
@@ -911,6 +1099,7 @@ Trả về JSON tiếng Việt đúng cấu trúc:
       "relevance": 0-100,
       "lifecycle": "Đang lên (Emerging) | Đang nóng (Peak) | Đã bão hòa (Late)",
       "seasonal_timing": "Thời điểm nên bung / mùa vụ phù hợp (vd: Tết, 8/3, cuối tuần, mùa cưới...) hoặc 'Quanh năm'",
+      "community_bridge": "Cầu nối với cộng đồng / trend thực tế (nếu có), hoặc 'Từ gu nội tại của 2W'",
       "pillar": "Chọn 1 trong: ${PILLAR_KEYS.join(" | ")}",
       "content_angle": "Cách 2weet World có thể khai thác xu hướng này (ý tưởng cụ thể)",
       "sample_hook": "Gợi ý câu mở đầu / hook",
@@ -926,11 +1115,9 @@ Trả về JSON tiếng Việt đúng cấu trúc:
   ]
 }
 
-Yêu cầu:
-- Sắp xếp "trends" theo relevance giảm dần (ưu tiên cao nhất lên đầu).
-- Chỉ đưa ra xu hướng có căn cứ hợp lý theo bối cảnh ngành; không bịa số liệu.
-- Không gợi ý các claim "healthy / free-from / ít đường".
-- Đề xuất nguồn cảm hứng cụ thể, dễ tìm.`;
+Yêu cầu thêm:
+- Sắp xếp "trends" theo relevance giảm dần.
+- Không gợi ý các claim "healthy / free-from / ít đường".`;
 
     const raw = await callGemini(prompt, "", true);
     const parsed = safeJson(raw);
@@ -941,6 +1128,7 @@ Yêu cầu:
     await setDoc(doc(db,"config","trend_radar_latest"), {
       ...parsed,
       seed,
+      used_realtime_count: realtimeTrendsData.length,
       updated: Date.now()
     });
 
@@ -960,7 +1148,7 @@ async function loadLatestTrends(){
     const snap = await getDoc(doc(db,"config","trend_radar_latest"));
     if(snap.exists()){
       renderTrends(snap.data());
-      $("trendMsg").textContent = "Đã tải báo cáo gần nhất.";
+      $("trendMsg").textContent = "Đã tải báo cáo đã lưu gần nhất.";
     }else{
       $("trendMsg").textContent = "Chưa có báo cáo trend. Bấm 'Quét xu hướng' để bắt đầu.";
     }
@@ -1033,6 +1221,14 @@ function renderTrends(data){
       badges.append(b);
     }
     card.append(badges);
+
+    if(t.community_bridge){
+      const cb = document.createElement("div");
+      cb.className = "vibe";
+      cb.innerHTML = `<strong>Cầu nối cộng đồng:</strong> `;
+      cb.append(document.createTextNode(t.community_bridge));
+      card.append(cb);
+    }
 
     if(t.description){
       const desc = document.createElement("p");
@@ -1107,7 +1303,7 @@ async function saveTrendToVault(trend){
       url: Array.isArray(trend.suggested_sources) ? trend.suggested_sources.join(", ") : "",
       text: `${trend.title || ""}\n${trend.description || ""}\n${trend.content_angle || ""}`,
       note: `Từ Trend Radar. Thời điểm: ${trend.seasonal_timing || "—"}. Hook: ${trend.sample_hook || ""}`,
-      status: STATUS ? STATUS[0] : "Mới lưu",
+      status: "Mới lưu",
       created: Date.now(),
       sent_to_notion: false,
       summary: trend.title || "",
