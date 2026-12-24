@@ -173,7 +173,127 @@ ${data.url || "(Không có)"}`;
 
   return parsed;
 }
+// ---------- AUTO FETCH CAPTION FROM URL ----------
+async function fetchTextViaReader(targetUrl){
+  // Dùng r.jina.ai để đọc nội dung trang công khai (không cần CORS)
+  const res = await fetch("https://r.jina.ai/http://" + targetUrl.replace(/^https?:\/\//,""));
+  if(!res.ok) throw new Error("Reader HTTP " + res.status);
+  return await res.text();
+}
 
+function extractMetaFromHtml(html){
+  const ogDesc = html.match(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']/i)?.[1]
+    || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:description["']/i)?.[1];
+  const ogTitle = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i)?.[1];
+  const desc = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i)?.[1];
+  return [ogDesc, desc, ogTitle].filter(Boolean).join("\n").trim();
+}
+
+function decodeHtmlEntities(str){
+  const txt = document.createElement("textarea");
+  txt.innerHTML = str;
+  return txt.value;
+}
+
+async function fetchCaptionFromUrl(rawUrl){
+  const url = rawUrl.trim();
+  if(!/^https?:\/\//i.test(url)) throw new Error("Link không hợp lệ");
+
+  const u = new URL(url);
+  const host = u.hostname.replace(/^www\./,"");
+
+  // 1) TikTok oEmbed (ổn định, có CORS)
+  if(host.includes("tiktok.com")){
+    const oembed = "https://www.tiktok.com/oembed?url=" + encodeURIComponent(url);
+    const r = await fetch(oembed);
+    if(r.ok){
+      const j = await r.json();
+      return [j.title, j.author_name ? "Tác giả: " + j.author_name : ""].filter(Boolean).join("\n");
+    }
+  }
+
+  // 2) Instagram: thử bản embed/captioned
+  if(host.includes("instagram.com")){
+    const m = url.match(/instagram\.com\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/);
+    if(m){
+      const code = m[1];
+      const embedUrl = `https://www.instagram.com/p/${code}/embed/captioned/`;
+      // Thử reader
+      try{
+        const text = await fetchTextViaReader(embedUrl);
+        // r.jina.ai trả markdown/text; tìm đoạn Caption
+        const clean = text
+          .replace(/\s+/g," ")
+          .replace(/^.*?Caption\s*/i,"")
+          .replace(/View on Instagram.*$/i,"")
+          .trim();
+        if(clean && clean.length > 8 && !/^(Instagram|Log in)/i.test(clean)){
+          return clean.slice(0, 1200);
+        }
+      }catch(e){/* thử tiếp */}
+
+      // Thử CORS proxy lấy HTML embed rồi đọc Caption
+      try{
+        const proxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(embedUrl);
+        const r = await fetch(proxy);
+        if(r.ok){
+          const html = await r.text();
+          const capMatch = html.match(/class=["'][^"']*Caption[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
+          if(capMatch){
+            const plain = decodeHtmlEntities(capMatch[1].replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim());
+            if(plain) return plain.slice(0,1200);
+          }
+          const meta = extractMetaFromHtml(html);
+          if(meta) return decodeHtmlEntities(meta);
+        }
+      }catch(e){/* thử tiếp */}
+    }
+  }
+
+  // 3) Threads / Pinterest / web thường: đọc og:description qua reader
+  try{
+    const readerText = await fetchTextViaReader(url);
+    // r.jina.ai thường có dòng "Description:" hoặc trả nội dung bài
+    const descLine = readerText.match(/Description:\s*(.+)/i)?.[1];
+    if(descLine) return descLine.trim().slice(0,1200);
+    // fallback: lấy đoạn đầu có nghĩa
+    const compact = readerText.replace(/\s+/g," ").trim();
+    if(compact.length > 20) return compact.slice(0,1200);
+  }catch(e){/* ignore */}
+
+  // 4) Thử proxy lấy meta HTML
+  try{
+    const proxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
+    const r = await fetch(proxy);
+    if(r.ok){
+      const html = await r.text();
+      const meta = extractMetaFromHtml(html);
+      if(meta) return decodeHtmlEntities(meta).slice(0,1200);
+    }
+  }catch(e){/* ignore */}
+
+  throw new Error("Không lấy được caption tự động. Hãy copy caption và dán vào ô nội dung.");
+}
+
+$("fetchCap").onclick = async () => {
+  const url = $("url").value.trim();
+  if(!url){ $("msg").textContent = "Dán link trước đã."; return; }
+  $("fetchCap").disabled = true;
+  $("msg").textContent = "Đang lấy caption từ link...";
+  try{
+    const caption = await fetchCaptionFromUrl(url);
+    if(caption){
+      const current = $("text").value.trim();
+      $("text").value = current ? current + "\n\n" + caption : caption;
+      $("msg").textContent = "Đã lấy caption từ link. Kiểm tra lại rồi bấm Lưu bài.";
+    }else{
+      $("msg").textContent = "Không tìm thấy caption.";
+    }
+  }catch(err){
+    $("msg").textContent = err.message;
+  }
+  $("fetchCap").disabled = false;
+};
 // ---------- SUBMIT FORM ----------
 $("form").onsubmit = async (e) => {
   e.preventDefault();
