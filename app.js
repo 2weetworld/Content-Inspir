@@ -74,7 +74,7 @@ const HOOK_TYPES = [
   "Câu chuyện"
 ];
 
-// Danh sách model dự phòng: nếu MODEL trong config lỗi sẽ tự thử các model này
+// Danh sách model dự phòng (đã bỏ hoàn toàn 1.5)
 const MODEL_CANDIDATES = [...new Set([
   MODEL,
   "gemini-4-hydrogen",
@@ -147,7 +147,6 @@ function safeJson(text){
     .replace(/```$/,"")
     .trim();
 
-  // Nếu AI có viết chữ thừa trước/sau JSON, cắt khối { ... } đầu tiên
   const first = s.indexOf("{");
   const last = s.lastIndexOf("}");
   if(first !== -1 && last !== -1 && last > first){
@@ -209,7 +208,6 @@ async function callGemini(prompt, thumbDataUrl = "", expectJson = true){
   let lastErr = null;
 
   for(const modelName of MODEL_CANDIDATES){
-    // Lần 1: có ảnh (nếu có)
     if(thumbDataUrl){
       try{
         const model = getGenerativeModel(ai,{
@@ -225,7 +223,6 @@ async function callGemini(prompt, thumbDataUrl = "", expectJson = true){
       }
     }
 
-    // Lần 2: không ảnh (hoặc bài không có ảnh)
     try{
       const model = getGenerativeModel(ai,{
         model: modelName,
@@ -493,51 +490,71 @@ async function reclassify(item, btn){
 }
 
 /* =========================================================
-   8. AI QUICK BRIEF (NỀN TẢNG THEO FORM NOTION)
+   8. AI QUICK BRIEF (ĐÃ ÁP DỤNG GÓP Ý CLAUDE)
    ========================================================= */
 
 async function generateQuickBrief(item){
+  const today = new Date().toLocaleDateString("vi-VN");
+
   const prompt = `Bạn là content strategist cho 2weet World.
 ${masterContext()}
-Lưu ý bắt buộc khi viết Quick Brief:
-- Giọng 2W ấm áp, thật thà, CTA mềm; không giục mua, không xưng "em", không dùng từ teen.
-- Không tả bánh hời hợt kiểu "rất ngon, ngọt thanh, béo ngậy"; hãy gợi texture, âm thanh khi cắn, ánh sáng tự nhiên.
-- Không dùng claim "healthy / ít đường / free-from".
-- Không viết kịch bản từng slide hay timeline chi tiết.
+Hôm nay là: ${today}.
 
-Từ cảm hứng dưới đây, tạo một "Foundation Quick Brief" theo ĐÚNG cấu trúc template Notion của 2W. Trả về JSON tiếng Việt:
+NGUYÊN TẮC BẮT BUỘC:
+1. KHÔNG BỊA CHI TIẾT KHÔNG CÓ TRONG NGUỒN.
+   - Nếu đầu vào chỉ có tiêu đề/link mà không có ảnh, caption hay ghi chú mô tả bối cảnh, thì visual_cue phải ghi rõ "[Gợi ý AI - chưa có từ nguồn]" và KHÔNG khẳng định đó là của nguồn.
+   - Mọi chi tiết không lấy từ caption/ảnh/ghi chú phải gắn nhãn [Gợi ý AI]; chi tiết lấy từ nguồn gắn [Từ nguồn].
+2. CÔNG THỨC & BẰNG CHỨNG:
+   - Nếu chọn công thức có bước "Social Proof" (vd: Story → Problem → Solution → Social Proof → Action) mà không có bằng chứng thật trong nguồn/ghi chú, phải ghi cảnh báo vào "formula_warning" và gợi ý cách bổ sung hoặc đổi công thức không cần Social Proof.
+3. GIỌNG VĂN:
+   - Giàu hình ảnh nhưng KHÔNG SẾN. Mỗi từ cảm xúc/ẩn dụ (khoảng lặng, vỗ về, dịu dàng, bình yên...) chỉ được dùng tối đa 1 lần trong toàn bộ brief.
+   - Ưu tiên chi tiết cụ thể: âm thanh khi bẻ bánh, texture mềm ẩm, nhiệt độ, mùi bơ cháy nhẹ...
+   - Không dùng claim "healthy / ít đường / free-from / guilt-free". Không xưng "em". Không giục mua.
+4. CHECKLIST TƯ LIỆU:
+   - Chỉ gồm tư liệu/đạo cụ/góc chụp/hình ảnh cần chuẩn bị.
+   - TUYỆT ĐỐI không đưa việc vận hành (kiểm tra giờ đặt, chốt đơn, đăng bài, nhắn khách...) vào checklist.
+5. CTA THEO PILLAR:
+   - Nếu Pillar là Lifestyle / Ritual / Aesthetic hoặc Brand World & POV: CTA ưu tiên lưu bài, share, xem bio, lưu lại cho dịp sau — KHÔNG chốt đơn trực tiếp. Nếu vẫn muốn chốt đơn thì ghi rõ trong "cta_note" rằng đây là chủ đích bán hàng.
+   - Nếu Pillar là Product/Promotion/Purchase: CTA mềm kiểu nhắn tin đặt trước / xem menu.
+6. THỜI ĐIỂM:
+   - Nếu bài gắn dịp lễ/sự kiện mà ngày đó đã qua hoặc quá gần so với hôm nay, ghi cảnh báo vào "timing_note".
+
+Trả về JSON tiếng Việt:
 {
   "muc_tieu": {
-    "who": "Viết cho ai, đang ở awareness level nào (1 câu)",
-    "goal": "CTA dẫn khách đi đâu: mua ngay / nhắn tin / lưu lại / theo dõi",
-    "objection": "Chọn 1 objection thường gặp phù hợp nhất mà bài này giải quyết",
-    "luan_diem": "1 niềm tin duy nhất cần cài vào đầu khách sau khi xem hết bài"
+    "who": "Viết cho ai, awareness level nào (1 câu)",
+    "goal": "CTA dẫn khách đi đâu: mua / nhắn tin / lưu lại / theo dõi",
+    "objection": "1 objection thường gặp phù hợp nhất mà bài này giải quyết",
+    "luan_diem": "1 niềm tin duy nhất cần cài vào đầu khách"
   },
   "angle": "Chọn đúng 1 trong: ${ANGLES.join(" | ")}",
   "cong_thuc": "Chọn đúng 1 trong: ${FORMULAS.join(" | ")}",
+  "formula_warning": "Cảnh báo nếu công thức thiếu bước/bằng chứng (vd thiếu Social Proof), hoặc để trống nếu ổn",
   "nguyen_lieu": {
     "tep_kh": "Tệp KH 20/80 liên quan",
     "noi_dau": "Nỗi đau (bề mặt -> cảm xúc -> hệ quả sâu)",
     "uoc_mo": "Ước mơ (bề mặt -> cảm xúc -> tương lai)",
     "ly_le": "Lý lẽ / chi tiết story bổ trợ",
-    "luan_diem_cung_co": "Bằng chứng củng cố",
-    "san_pham": "Sản phẩm/tính năng liên quan (bánh lẻ 29k, Duo 55k, Signature 99k, ủ lạnh 18h, mẻ nhỏ 18 cái/ngày, lời nhắn viết tay...)",
+    "luan_diem_cung_co": "Bằng chứng củng cố (chỉ ghi nếu có thật từ nguồn/ghi chú; nếu không có ghi 'Chưa có bằng chứng trong nguồn')",
+    "san_pham": "Sản phẩm/tính năng liên quan (bánh lẻ 29k, Duo 55k, Signature 99k, ủ lạnh 18h, mẻ nhỏ 18 cái/ngày, lời nhắn viết tay)",
     "tone": "Tone of voice ngắn gọn phù hợp bài này"
   },
-  "visual_cue": "Cách trình bày dễ hình dung: bố cục, tông màu, ánh sáng, đạo cụ, kiểu chữ (2-3 câu)",
+  "visual_cue": "Cách trình bày; ghi rõ [Từ nguồn] hay [Gợi ý AI] cho từng ý",
   "hooks": [
     {
       "type": "Chọn 1 trong: ${HOOK_TYPES.join(" | ")}",
       "text": "Câu hook cụ thể"
     }
   ],
-  "cta": "CTA mềm đúng giọng 2W (không giục mua)",
-  "checklist": ["3-5 gạch đầu dòng tư liệu/hình ảnh cần chuẩn bị"]
+  "cta": "CTA mềm đúng giọng 2W và khớp Pillar/Goal",
+  "cta_note": "Ghi chú nếu CTA là chủ đích bán hàng dù Pillar lifestyle, hoặc để trống",
+  "checklist": ["Chỉ tư liệu/đạo cụ/góc chụp - không có việc vận hành"],
+  "timing_note": "Cảnh báo mùa vụ/ngày đăng nếu có, hoặc để trống"
 }
 
 Yêu cầu thêm:
-- Trong "hooks", đưa ra 3 hook với 3 loại KHÁC NHAU.
-- Objection và sản phẩm phải khớp với dữ liệu 2W ở trên, không bịa giá/số liệu cũ.
+- 3 hook phải khác loại nhau.
+- Không bịa giá/số liệu ngoài dữ liệu 2W ở trên.
 
 Cảm hứng đầu vào:
 - Tóm tắt: ${item.summary || ""}
@@ -545,6 +562,7 @@ Cảm hứng đầu vào:
 - Pillar: ${item.pillar || ""}
 - Mục tiêu: ${item.goal || ""}
 - Visual vibe: ${item.visual_vibe || ""}
+- Có ảnh thumbnail: ${item.thumb ? "Có" : "Không"}
 - Caption gốc: ${(item.text || "").slice(0,900)}
 - Ghi chú: ${item.note || ""}`;
 
@@ -555,6 +573,10 @@ Cảm hứng đầu vào:
   if(!parsed.nguyen_lieu) parsed.nguyen_lieu = {};
   if(!Array.isArray(parsed.hooks)) parsed.hooks = [];
   if(!Array.isArray(parsed.checklist)) parsed.checklist = [];
+
+  parsed.formula_warning = parsed.formula_warning || "";
+  parsed.cta_note = parsed.cta_note || "";
+  parsed.timing_note = parsed.timing_note || "";
 
   parsed.hooks = parsed.hooks.map(h=>{
     if(typeof h === "string") return { type: "Câu hỏi", text: h };
@@ -610,6 +632,10 @@ function briefToMarkdown(item, b){
   L.push(`**Pillar:** ${item.pillar || "—"} | **Mục tiêu:** ${item.goal || "—"} | **Format:** ${item.format || "—"}`);
   if(item.url) L.push(`**Nguồn:** ${item.url}`);
   L.push("");
+
+  if(b.timing_note) L.push(`> ⚠️ **Thời điểm:** ${b.timing_note}\n`);
+  if(b.formula_warning) L.push(`> ⚠️ **Công thức:** ${b.formula_warning}\n`);
+  if(b.cta_note) L.push(`> 📝 **Ghi chú CTA:** ${b.cta_note}\n`);
 
   L.push(`## 1. Mục tiêu`);
   L.push(`- **Who:** ${b.muc_tieu?.who || "—"}`);
@@ -688,19 +714,37 @@ function briefToRawInput(item, b){
     ].join("\n");
   }
 
+  const firstHook = (b.hooks && b.hooks[0])
+    ? `[${b.hooks[0].type || "Hook"}] ${b.hooks[0].text || ""}`
+    : "—";
+
   const L = [];
-  L.push("=== NGUYÊN LIỆU AI (dán vào toggle, không trùng heading Notion) ===");
+  L.push("=== THUỘC TÍNH NOTION (copy nhanh) ===");
+  L.push(`Pillar: ${item.pillar || "—"}`);
+  L.push(`Purpose / Goal: ${item.goal || b.muc_tieu?.goal || "—"}`);
+  L.push(`Hook chọn (gợi ý 1): ${firstHook}`);
+  L.push(`CTA chọn: ${b.cta || "—"}`);
+  L.push(`Nguồn: ${item.url || "—"}`);
   L.push("");
+
+  L.push("=== NGUYÊN LIỆU AI (dán vào toggle) ===");
+  if(b.timing_note) L.push(`[CẢNH BÁO THỜI ĐIỂM] ${b.timing_note}`);
+  if(b.formula_warning) L.push(`[CẢNH BÁO CÔNG THỨC] ${b.formula_warning}`);
+  if(b.cta_note) L.push(`[GHI CHÚ CTA] ${b.cta_note}`);
+  if(b.timing_note || b.formula_warning || b.cta_note) L.push("");
+
   L.push("[MỤC TIÊU]");
   L.push(`Who: ${b.muc_tieu?.who || "—"}`);
   L.push(`Goal: ${b.muc_tieu?.goal || "—"}`);
   L.push(`Objection giải quyết: ${b.muc_tieu?.objection || "—"}`);
   L.push(`Luận điểm duy nhất: ${b.muc_tieu?.luan_diem || "—"}`);
   L.push("");
+
   L.push("[ANGLE & CÔNG THỨC]");
   L.push(`Angle: ${b.angle || "—"}`);
   L.push(`Công thức: ${b.cong_thuc || "—"}`);
   L.push("");
+
   L.push("[NGUYÊN LIỆU]");
   L.push(`Tệp KH 20/80: ${b.nguyen_lieu?.tep_kh || "—"}`);
   L.push(`Nỗi đau: ${b.nguyen_lieu?.noi_dau || "—"}`);
@@ -710,16 +754,20 @@ function briefToRawInput(item, b){
   L.push(`Sản phẩm/tính năng: ${b.nguyen_lieu?.san_pham || "—"}`);
   L.push(`Tone of voice: ${b.nguyen_lieu?.tone || "—"}`);
   L.push("");
+
   L.push("[VISUAL CUE]");
   L.push(b.visual_cue || "—");
   L.push("");
+
   L.push("[HOOK GỢI Ý]");
   (b.hooks || []).forEach((h,i)=>{
     L.push(`- Hook ${i+1} [${h.type || "Hook"}]: ${h.text || ""}`);
   });
   L.push("");
+
   L.push(`[CTA] ${b.cta || "—"}`);
   L.push("");
+
   L.push("[CHECKLIST TƯ LIỆU]");
   (b.checklist || []).forEach(c => L.push(`- ${c}`));
   if(item.note){
@@ -949,6 +997,16 @@ function render(){
       card.append(a);
     }
 
+    if(item.notion_url){
+      const na = document.createElement("a");
+      na.href = item.notion_url;
+      na.target = "_blank";
+      na.rel = "noopener";
+      na.className = "muted";
+      na.textContent = "Mở trang Notion ↗";
+      card.append(na);
+    }
+
     const quickEdit = document.createElement("div");
     quickEdit.className = "row";
     quickEdit.style.marginTop = "4px";
@@ -1010,9 +1068,27 @@ function render(){
     const notionBtn = document.createElement("button");
     notionBtn.className = "ghost small";
     notionBtn.textContent = item.sent_to_notion ? "✓ Đã đưa Notion" : "Đánh dấu đã đưa Notion";
-    notionBtn.onclick = ()=> updateDoc(doc(itemsCol,item.id), {
-      sent_to_notion: !item.sent_to_notion
-    });
+    notionBtn.onclick = async ()=>{
+      if(!item.sent_to_notion){
+        const notionUrl = prompt("Dán link trang Notion (tuỳ chọn, để trống nếu không có):", item.notion_url || "");
+        if(notionUrl === null) return;
+        await updateDoc(doc(itemsCol,item.id), {
+          sent_to_notion: true,
+          notion_url: notionUrl.trim()
+        });
+        showToast("Đã đánh dấu đã đưa Notion.");
+      }else{
+        const notionUrl = prompt("Cập nhật link Notion (để trống để bỏ đánh dấu):", item.notion_url || "");
+        if(notionUrl === null) return;
+        if(!notionUrl.trim()){
+          await updateDoc(doc(itemsCol,item.id), { sent_to_notion: false, notion_url: "" });
+          showToast("Đã bỏ đánh dấu Notion.");
+        }else{
+          await updateDoc(doc(itemsCol,item.id), { notion_url: notionUrl.trim() });
+          showToast("Đã cập nhật link Notion.");
+        }
+      }
+    };
     actions.append(notionBtn);
 
     const reBtn = document.createElement("button");
