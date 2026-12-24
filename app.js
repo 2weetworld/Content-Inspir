@@ -8,13 +8,24 @@ import {firebaseConfig,RECAPTCHA_KEY,MY_EMAIL,MODEL} from "./config.js";
 const PILLARS = {
   "Product & Sensory":"#5b9a68",
   "BTS / Craft / R&D":"#96684a",
+  "Education, Guide & Objection Handling":"#4a85bd",
   "Brand World & POV":"#d9a81e",
   "Lifestyle / Ritual / Aesthetic":"#d9688f",
-  "Community / Social Proof / UGC":"#8a66b5",
-  "Education / Guide / Objection Handling":"#4a85bd",
-  "Promotion / Loyalty / Customer Care":"#cb5148"
+  "Community, Social Proof & UGC":"#8a66b5",
+  "Promotion, Loyalty & Customer Care":"#cb5148"
 };
 const PILLAR_KEYS = Object.keys(PILLARS);
+
+// Tỷ trọng lấy đúng bảng Content Pillars trên Notion (tổng 97%)
+const DEFAULT_MIX = {
+  "Product & Sensory": 35,
+  "BTS / Craft / R&D": 20,
+  "Education, Guide & Objection Handling": 15,
+  "Brand World & POV": 10,
+  "Lifestyle / Ritual / Aesthetic": 7,
+  "Community, Social Proof & UGC": 5,
+  "Promotion, Loyalty & Customer Care": 5
+};
 const GOALS = [
   "Reach / Awareness",
   "Interest / Engagement",
