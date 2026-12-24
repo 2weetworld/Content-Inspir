@@ -8,4 +8,4 @@ export const firebaseConfig = {
 };
 export const RECAPTCHA_KEY = "6LflrU8uAAAAAClNJnrBw1fM-_fOP7BAM7mICT8d";
 export const MY_EMAIL = "uyenhuynh.2968@gmail.com";
-export const MODEL = "gemini-4-hydrogen"; // nếu báo lỗi, đổi sang "gemini-2.5-flash" hoặc model đang mở trong Firebase AI Logic
+export const MODEL = "gemini-3.5-flash-lite"; 
