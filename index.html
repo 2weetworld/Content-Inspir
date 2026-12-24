@@ -61,6 +61,8 @@
     .vibe{background:var(--soft);border:1px dashed var(--line);border-radius:8px;padding:6px 8px;font-size:13px}
     .chips{display:flex;gap:5px;flex-wrap:wrap;margin:2px 0}
     .badge{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-weight:600}
+    .badge.clickable{cursor:pointer}
+    .badge.clickable:hover{background:var(--hi);color:#3b1f2b}
     .reason{font-size:12px;color:var(--muted);margin-top:-2px}
     .item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
     .empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
@@ -76,6 +78,11 @@
     .score{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12px;font-weight:600}
     .score-bar{flex:1;height:8px;background:var(--soft);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
     .score-bar>i{display:block;height:100%;background:var(--hi)}
+    .realtime-item{
+      display:flex;flex-direction:column;gap:4px;padding:8px 10px;
+      border:1px solid var(--line);border-radius:10px;background:var(--soft);
+    }
+    .realtime-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:8px}
     dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:720px;width:92%;padding:18px}
     dialog::backdrop{background:rgba(0,0,0,.45)}
     .brief-section{margin:10px 0}
@@ -139,7 +146,7 @@
             <summary class="muted" style="cursor:pointer">Tùy chọn nâng cao (mặc định để AI tự phân loại)</summary>
             <div class="grid-2" style="margin-top:8px">
               <label class="field">Pillar (để trống = AI tự chọn)
-               <select id="manualPillar">
+                <select id="manualPillar">
                   <option value="">Tự động (AI)</option>
                   <option value="Product & Sensory">Product & Sensory</option>
                   <option value="BTS / Craft / R&D">BTS / Craft / R&D</option>
@@ -189,15 +196,40 @@
 
     <!-- TAB 2: TREND RADAR -->
     <section id="tab-trend" hidden>
+      <!-- 2A. TREND THỰC TẾ TỪ GOOGLE TRENDS -->
       <div class="panel">
         <div class="row" style="justify-content:space-between;margin-bottom:8px">
           <div>
-            <h2>Trend Radar – Xu hướng & Nguồn cảm hứng</h2>
-            <div class="muted">AI quét xu hướng theo bối cảnh 2W, xếp hạng độ phù hợp, gợi ý vòng đời, mùa vụ và nguồn cảm hứng mới.</div>
+            <h2>Trend cộng đồng thực tế (Google Trends)</h2>
+            <div class="muted">Lấy các chủ đề đang được tìm kiếm nhiều ngoài xã hội để tránh bị bó trong gu cá nhân.</div>
+          </div>
+          <div class="row">
+            <select id="trendGeo">
+              <option value="VN">Việt Nam (VN)</option>
+              <option value="US">Mỹ (US)</option>
+              <option value="SG">Singapore (SG)</option>
+              <option value="JP">Nhật (JP)</option>
+              <option value="KR">Hàn (KR)</option>
+              <option value="GB">Anh (GB)</option>
+            </select>
+            <button id="fetchRealtimeTrends" class="main">Lấy Trend thực tế</button>
+            <button id="useRealtimeForAI" class="ghost" hidden>Đưa toàn bộ trend VN vào quét AI</button>
+          </div>
+        </div>
+        <div id="realtimeMsg" class="muted">Chưa tải trend thực tế. Bấm "Lấy Trend thực tế" để xem cộng đồng đang quan tâm gì.</div>
+        <div id="realtimeList" class="realtime-grid"></div>
+      </div>
+
+      <!-- 2B. TREND RADAR AI -->
+      <div class="panel">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <div>
+            <h2>Trend Radar – Phân tích cho 2weet World</h2>
+            <div class="muted">AI kết hợp kho cảm hứng của bạn + Trend thực tế + mùa vụ để gợi ý hướng nội dung & nguồn cảm hứng.</div>
           </div>
           <div class="row">
             <button id="analyzeTrends" class="main">Quét xu hướng</button>
-            <button id="loadTrends" class="ghost">Tải báo cáo gần nhất</button>
+            <button id="loadTrends" class="ghost">Xem báo cáo đã lưu</button>
           </div>
         </div>
 
