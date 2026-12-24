@@ -43,7 +43,6 @@ const jsonConfig = {responseMimeType:"application/json"};
 const $ = id => document.getElementById(id);
 let allItems = [];
 let editingId = null;
-let currentFile = null;
 
 // ---------- SHARE TARGET ----------
 const q = new URLSearchParams(location.search);
@@ -56,6 +55,7 @@ if(sharedLink || shared){
 
 // ---------- FILL SELECTS ----------
 function fillSelect(el, options){
+  if(!el) return;
   el.replaceChildren();
   for(const [value,label] of options){
     el.add(new Option(label,value));
@@ -111,7 +111,11 @@ onAuthStateChanged(auth, user => {
 
 // ---------- HELPERS ----------
 function safeJsonParse(text){
-  const cleaned = String(text || "").trim().replace(/^```json\s*/i,"").replace(/^```\s*/i,"").replace(/```$/,"").trim();
+  const cleaned = String(text || "").trim()
+    .replace(/^```json\s*/i,"")
+    .replace(/^```\s*/i,"")
+    .replace(/```$/,"")
+    .trim();
   return JSON.parse(cleaned);
 }
 
@@ -124,6 +128,129 @@ async function fileToBase64(file){
   });
 }
 
+// ---------- LẤY CAPTION TỪ LINK (dùng r.jina.ai) ----------
+async function fetchViaJina(targetUrl){
+  const res = await fetch("https://r.jina.ai/" + targetUrl, {
+    headers: { "Accept": "text/plain" }
+  });
+  if(!res.ok) throw new Error("Jina HTTP " + res.status);
+  return await res.text();
+}
+
+function extractCaptionFromJinaMarkdown(raw){
+  let body = String(raw || "");
+
+  // 1. Chỉ lấy phần sau "Markdown Content:" nếu có
+  const mIdx = body.indexOf("Markdown Content:");
+  if(mIdx !== -1) body = body.slice(mIdx + "Markdown Content:".length);
+
+  // 2. Bỏ ảnh markdown: ![alt](url)
+  body = body.replace(/!\[[^\]]*\]\([^)]+\)/g, " ");
+
+  // 3. Chuyển link markdown [text](url) -> text
+  body = body.replace(/\[([^\]]+)\]\([^)]+\)/g, " $1 ");
+
+  // 4. Bỏ phần header profile trước chữ "View profile"
+  const vpIdx = body.search(/View profile/i);
+  if(vpIdx !== -1){
+    body = body.slice(vpIdx + "View profile".length);
+  }
+
+  // 5. Bỏ các cụm rác của Instagram embed
+  body = body
+    .replace(/Log in to Instagram/gi, " ")
+    .replace(/View on Instagram/gi, " ")
+    .replace(/Instagram post shared by @\S+/gi, " ")
+    .replace(/\b\d[\d,\.]*\s*followers?\b/gi, " ")
+    .replace(/\b\d[\d,\.]*\s*following\b/gi, " ")
+    .replace(/\b\d[\d,\.]*\s*posts?\b/gi, " ")
+    .replace(/\bCaption\b\s*:?/i, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // 6. Nếu đầu chuỗi còn dính @username hoặc username đứng riêng thì cắt nhẹ
+  const userMatch = raw.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+  if(userMatch && userMatch[1]){
+    const uname = userMatch[1].replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    body = body.replace(new RegExp("^@?" + uname + "\\s+","i"), "").trim();
+  }
+
+  return body.slice(0, 1200);
+}
+
+async function fetchCaptionFromUrl(rawUrl){
+  const url = rawUrl.trim();
+  if(!/^https?:\/\//i.test(url)) throw new Error("Link không hợp lệ");
+
+  const host = new URL(url).hostname.replace(/^www\./,"");
+
+  // TikTok oEmbed
+  if(host.includes("tiktok.com")){
+    try{
+      const r = await fetch("https://www.tiktok.com/oembed?url=" + encodeURIComponent(url));
+      if(r.ok){
+        const j = await r.json();
+        const txt = [j.title, j.author_name ? "Tác giả: " + j.author_name : ""].filter(Boolean).join("\n");
+        if(txt) return txt.slice(0,1200);
+      }
+    }catch(e){}
+  }
+
+  // Instagram: đổi sang trang /embed/captioned/ rồi đọc qua Jina
+  if(host.includes("instagram.com")){
+    const m = url.match(/instagram\.com\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/);
+    if(m){
+      const embedUrl = `https://www.instagram.com/p/${m[1]}/embed/captioned/`;
+      const md = await fetchViaJina(embedUrl);
+      const cap = extractCaptionFromJinaMarkdown(md);
+      if(cap && cap.length > 3) return cap;
+    }
+  }
+
+  // Threads / Pinterest / web khác: đọc trực tiếp qua Jina
+  const md = await fetchViaJina(url);
+  const cap = extractCaptionFromJinaMarkdown(md);
+  if(cap && cap.length > 3) return cap;
+
+  throw new Error("Không lấy được caption tự động. Hãy copy caption và dán vào ô nội dung.");
+}
+
+let lastAutoUrl = "";
+async function doFetchCaption(){
+  const url = $("url").value.trim();
+  if(!url){ $("msg").textContent = "Dán link trước đã."; return ""; }
+  $("fetchCap").disabled = true;
+  $("msg").textContent = "Đang lấy caption từ link...";
+  try{
+    const caption = await fetchCaptionFromUrl(url);
+    if(caption){
+      const current = $("text").value.trim();
+      if(!current) $("text").value = caption;
+      else if(!current.includes(caption.slice(0,30))) $("text").value = current + "\n\n" + caption;
+      $("msg").textContent = "Đã điền caption từ link.";
+      $("fetchCap").disabled = false;
+      return caption;
+    }
+  }catch(err){
+    $("msg").textContent = "Không lấy được caption tự động. Bạn copy caption dán vào ô nội dung nhé.";
+  }
+  $("fetchCap").disabled = false;
+  return "";
+}
+
+if($("fetchCap")) $("fetchCap").onclick = doFetchCaption;
+
+if($("url")){
+  $("url").addEventListener("paste", () => setTimeout(() => {
+    const url = $("url").value.trim();
+    if(!url || url === lastAutoUrl) return;
+    if(/^https?:\/\/(www\.)?(instagram\.com|tiktok\.com|threads\.net|pinterest\.com)/i.test(url)){
+      lastAutoUrl = url;
+      doFetchCaption();
+    }
+  }, 300));
+}
+
 // ---------- AI CLASSIFY 1 BÀI ----------
 async function classifyItem(data, file){
   const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
@@ -131,7 +258,7 @@ async function classifyItem(data, file){
   const prompt = `Bạn là content strategist cho ${BRAND_NAME}.
 Bối cảnh thương hiệu: ${INDUSTRY_CONTEXT}
 
-Nhiệm vụ: Phân tích bài tham khảo người dùng lưu dưới đây, CHỈ dựa trên nội dung chữ và ảnh (nếu có), không đoán mò từ link.
+Nhiệm vụ: Phân tích bài tham khảo người dùng lưu dưới đây, CHỈ dựa trên nội dung chữ và ảnh (nếu có).
 Trả về JSON tiếng Việt với cấu trúc:
 {
   "summary": "Ý chính / thông điệp cốt lõi của bài trong 1 câu ngắn",
@@ -150,18 +277,13 @@ ${data.text || "(Không có caption, chỉ có link/ảnh)"}
 Ghi chú người dùng lưu:
 ${data.note || "(Không có)"}
 
-Link (chỉ để tham khảo, không suy đoán nội dung từ link):
+Link:
 ${data.url || "(Không có)"}`;
 
   const parts = [prompt];
   if(file){
     const base64 = await fileToBase64(file);
-    parts.push({
-      inlineData:{
-        data: base64,
-        mimeType: file.type
-      }
-    });
+    parts.push({ inlineData:{ data:base64, mimeType:file.type } });
   }
 
   const result = await model.generateContent(parts);
@@ -173,145 +295,39 @@ ${data.url || "(Không có)"}`;
 
   return parsed;
 }
-// ---------- AUTO FETCH CAPTION FROM URL ----------
-async function fetchTextViaReader(targetUrl){
-  // Dùng r.jina.ai để đọc nội dung trang công khai (không cần CORS)
-  const res = await fetch("https://r.jina.ai/http://" + targetUrl.replace(/^https?:\/\//,""));
-  if(!res.ok) throw new Error("Reader HTTP " + res.status);
-  return await res.text();
-}
 
-function extractMetaFromHtml(html){
-  const ogDesc = html.match(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']/i)?.[1]
-    || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:description["']/i)?.[1];
-  const ogTitle = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i)?.[1];
-  const desc = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i)?.[1];
-  return [ogDesc, desc, ogTitle].filter(Boolean).join("\n").trim();
-}
-
-function decodeHtmlEntities(str){
-  const txt = document.createElement("textarea");
-  txt.innerHTML = str;
-  return txt.value;
-}
-
-async function fetchCaptionFromUrl(rawUrl){
-  const url = rawUrl.trim();
-  if(!/^https?:\/\//i.test(url)) throw new Error("Link không hợp lệ");
-
-  const u = new URL(url);
-  const host = u.hostname.replace(/^www\./,"");
-
-  // 1) TikTok oEmbed (ổn định, có CORS)
-  if(host.includes("tiktok.com")){
-    const oembed = "https://www.tiktok.com/oembed?url=" + encodeURIComponent(url);
-    const r = await fetch(oembed);
-    if(r.ok){
-      const j = await r.json();
-      return [j.title, j.author_name ? "Tác giả: " + j.author_name : ""].filter(Boolean).join("\n");
-    }
-  }
-
-  // 2) Instagram: thử bản embed/captioned
-  if(host.includes("instagram.com")){
-    const m = url.match(/instagram\.com\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/);
-    if(m){
-      const code = m[1];
-      const embedUrl = `https://www.instagram.com/p/${code}/embed/captioned/`;
-      // Thử reader
-      try{
-        const text = await fetchTextViaReader(embedUrl);
-        // r.jina.ai trả markdown/text; tìm đoạn Caption
-        const clean = text
-          .replace(/\s+/g," ")
-          .replace(/^.*?Caption\s*/i,"")
-          .replace(/View on Instagram.*$/i,"")
-          .trim();
-        if(clean && clean.length > 8 && !/^(Instagram|Log in)/i.test(clean)){
-          return clean.slice(0, 1200);
-        }
-      }catch(e){/* thử tiếp */}
-
-      // Thử CORS proxy lấy HTML embed rồi đọc Caption
-      try{
-        const proxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(embedUrl);
-        const r = await fetch(proxy);
-        if(r.ok){
-          const html = await r.text();
-          const capMatch = html.match(/class=["'][^"']*Caption[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
-          if(capMatch){
-            const plain = decodeHtmlEntities(capMatch[1].replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim());
-            if(plain) return plain.slice(0,1200);
-          }
-          const meta = extractMetaFromHtml(html);
-          if(meta) return decodeHtmlEntities(meta);
-        }
-      }catch(e){/* thử tiếp */}
-    }
-  }
-
-  // 3) Threads / Pinterest / web thường: đọc og:description qua reader
-  try{
-    const readerText = await fetchTextViaReader(url);
-    // r.jina.ai thường có dòng "Description:" hoặc trả nội dung bài
-    const descLine = readerText.match(/Description:\s*(.+)/i)?.[1];
-    if(descLine) return descLine.trim().slice(0,1200);
-    // fallback: lấy đoạn đầu có nghĩa
-    const compact = readerText.replace(/\s+/g," ").trim();
-    if(compact.length > 20) return compact.slice(0,1200);
-  }catch(e){/* ignore */}
-
-  // 4) Thử proxy lấy meta HTML
-  try{
-    const proxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
-    const r = await fetch(proxy);
-    if(r.ok){
-      const html = await r.text();
-      const meta = extractMetaFromHtml(html);
-      if(meta) return decodeHtmlEntities(meta).slice(0,1200);
-    }
-  }catch(e){/* ignore */}
-
-  throw new Error("Không lấy được caption tự động. Hãy copy caption và dán vào ô nội dung.");
-}
-
-$("fetchCap").onclick = async () => {
-  const url = $("url").value.trim();
-  if(!url){ $("msg").textContent = "Dán link trước đã."; return; }
-  $("fetchCap").disabled = true;
-  $("msg").textContent = "Đang lấy caption từ link...";
-  try{
-    const caption = await fetchCaptionFromUrl(url);
-    if(caption){
-      const current = $("text").value.trim();
-      $("text").value = current ? current + "\n\n" + caption : caption;
-      $("msg").textContent = "Đã lấy caption từ link. Kiểm tra lại rồi bấm Lưu bài.";
-    }else{
-      $("msg").textContent = "Không tìm thấy caption.";
-    }
-  }catch(err){
-    $("msg").textContent = err.message;
-  }
-  $("fetchCap").disabled = false;
-};
 // ---------- SUBMIT FORM ----------
 $("form").onsubmit = async (e) => {
   e.preventDefault();
 
-  const data = {
-    url: $("url").value.trim(),
-    text: $("text").value.trim(),
-    note: $("note").value.trim()
-  };
+  let url = $("url").value.trim();
+  let text = $("text").value.trim();
+  let note = $("note").value.trim();
   const file = $("img").files[0] || null;
 
-  if(!data.url && !data.text && !file){
+  if(!url && !text && !file){
     $("msg").textContent = "Dán link, nội dung hoặc chọn ảnh trước.";
     return;
   }
 
   $("save").disabled = true;
-  $("msg").textContent = editingId ? "Đang cập nhật..." : "Đang lưu...";
+  $("msg").textContent = "Đang xử lý...";
+
+  // Nếu chỉ có link mà chưa có caption -> tự lấy caption trước khi lưu
+  if(url && !text && !file){
+    try{
+      $("msg").textContent = "Đang tự lấy caption từ link...";
+      const fetched = await fetchCaptionFromUrl(url);
+      if(fetched){
+        text = fetched;
+        $("text").value = text;
+      }
+    }catch(err){
+      // không lấy được thì vẫn lưu link
+    }
+  }
+
+  const data = { url, text, note };
 
   try{
     let ref;
@@ -328,7 +344,6 @@ $("form").onsubmit = async (e) => {
 
     editingId = null;
     e.target.reset();
-    currentFile = null;
     if(location.search) history.replaceState(null,"",location.pathname);
 
     if(data.text || file){
@@ -341,8 +356,13 @@ $("form").onsubmit = async (e) => {
         $("msg").textContent = "Đã lưu nhưng AI chưa phân loại được: " + err.message;
       }
     }else{
-      $("msg").textContent = "Đã lưu. Bấm 'Phân tích lại AI' sau khi thêm caption/ảnh nếu muốn.";
+      $("msg").textContent = "Đã lưu link. Nếu muốn AI phân tích, hãy bấm 'Phân tích lại AI' sau khi thêm caption/ảnh.";
     }
+
+    setTimeout(() => {
+      $("list")?.scrollIntoView({behavior:"smooth", block:"start"});
+    }, 250);
+
   }catch(err){
     $("msg").textContent = "Chưa lưu được: " + err.message;
   }
@@ -354,9 +374,16 @@ $("form").onsubmit = async (e) => {
 async function reclassifyItem(item){
   $("msg").textContent = "AI đang phân tích lại bài...";
   try{
+    let text = item.text || "";
+    if(!text && item.url){
+      try{
+        text = await fetchCaptionFromUrl(item.url);
+        if(text) await updateDoc(doc(itemsCol,item.id), { text });
+      }catch(e){}
+    }
     const aiData = await classifyItem({
       url: item.url || "",
-      text: item.text || "",
+      text,
       note: item.note || ""
     }, null);
 
@@ -387,24 +414,24 @@ async function analyzeTrends(){
     const prompt = `Bạn là chuyên gia trend & content strategy cho ${BRAND_NAME}.
 Bối cảnh ngành: ${INDUSTRY_CONTEXT}
 
-Nhiệm vụ: Phân tích xu hướng nội dung hiện tại trên các nền tảng Instagram (Reels/Carousel), TikTok, Threads, Pinterest phù hợp với ngành của ${BRAND_NAME}.
-${seed ? `Từ khóa / góc ngành người dùng muốn ưu tiên quét thêm: ${seed}` : ""}
+Nhiệm vụ: Phân tích xu hướng nội dung hiện tại trên Instagram (Reels/Carousel), TikTok, Threads, Pinterest phù hợp với ngành của ${BRAND_NAME}.
+${seed ? `Từ khóa / góc ngành muốn ưu tiên: ${seed}` : ""}
 
-Dữ liệu các bài người dùng đã lưu gần đây (chỉ để hiểu gu và mối quan tâm của họ):
+Dữ liệu bài người dùng đã lưu gần đây:
 ${JSON.stringify(recent)}
 
 Trả về JSON tiếng Việt đúng cấu trúc:
 {
-  "headline": "Nhận định tổng quát 1-2 câu về xu hướng đáng chú ý nhất lúc này",
+  "headline": "Nhận định tổng quát 1-2 câu về xu hướng đáng chú ý nhất",
   "trends": [
     {
       "title": "Tên xu hướng ngắn gọn",
       "description": "Xu hướng này là gì và đang diễn ra thế nào (1-2 câu)",
       "relevance": 0-100,
       "pillar": "Chọn 1 trong: ${Object.keys(PILLARS).join(" | ")}",
-      "content_angle": "Cách ${BRAND_NAME} có thể khai thác xu hướng này (ý tưởng cụ thể)",
+      "content_angle": "Cách ${BRAND_NAME} có thể khai thác xu hướng này",
       "sample_hook": "Gợi ý câu mở đầu / hook",
-      "suggested_sources": ["2-4 nguồn/tài khoản/hashtag/loại trang nên tham khảo thêm"]
+      "suggested_sources": ["2-4 nguồn/tài khoản/hashtag nên tham khảo thêm"]
     }
   ],
   "extra_inspiration_sources": [
@@ -414,12 +441,7 @@ Trả về JSON tiếng Việt đúng cấu trúc:
       "why": "Vì sao phù hợp với 2W"
     }
   ]
-}
-
-Yêu cầu:
-- Sắp xếp "trends" theo relevance giảm dần (ưu tiên cao nhất lên đầu).
-- Chỉ đưa ra xu hướng có căn cứ hợp lý theo bối cảnh ngành; không bịa số liệu.
-- Đề xuất nguồn cảm hứng cụ thể, dễ tìm.`;
+}`;
 
     const result = await model.generateContent(prompt);
     const parsed = safeJsonParse(result.response.text());
@@ -427,12 +449,7 @@ Yêu cầu:
     if(!Array.isArray(parsed.trends)) parsed.trends = [];
     parsed.trends.sort((a,b) => (Number(b.relevance)||0) - (Number(a.relevance)||0));
 
-    await setDoc(trendsDoc, {
-      ...parsed,
-      seed,
-      updated: Date.now()
-    });
-
+    await setDoc(trendsDoc, { ...parsed, seed, updated:Date.now() });
     renderTrends(parsed);
     $("trendMsg").textContent = "Đã cập nhật xu hướng.";
   }catch(err){
@@ -460,10 +477,11 @@ function renderTrends(data){
   const list = $("trendList");
   const headline = $("trendHeadline");
   const sourcesBox = $("extraSources");
+  if(!list) return;
 
   list.replaceChildren();
-  sourcesBox.replaceChildren();
-  headline.textContent = data?.headline || "";
+  if(sourcesBox) sourcesBox.replaceChildren();
+  if(headline) headline.textContent = data?.headline || "";
 
   const trends = Array.isArray(data?.trends) ? data.trends : [];
   if(!trends.length){
@@ -539,7 +557,7 @@ function renderTrends(data){
   }
 
   const extra = Array.isArray(data?.extra_inspiration_sources) ? data.extra_inspiration_sources : [];
-  if(extra.length){
+  if(extra.length && sourcesBox){
     const h = document.createElement("h3");
     h.textContent = "Nguồn cảm hứng gợi ý thêm";
     sourcesBox.append(h);
@@ -580,8 +598,8 @@ async function saveTrendAsItem(trend){
   }
 }
 
-$("analyzeTrends").onclick = analyzeTrends;
-$("loadTrends").onclick = loadLatestTrends;
+if($("analyzeTrends")) $("analyzeTrends").onclick = analyzeTrends;
+if($("loadTrends")) $("loadTrends").onclick = loadLatestTrends;
 
 // ---------- RENDER KHO CẢM HỨNG ----------
 function updateStats(){
@@ -590,12 +608,14 @@ function updateStats(){
   const willDo = allItems.filter(i => i.status === STATUS[1]).length;
   const done = allItems.filter(i => i.status === STATUS[2]).length;
 
-  $("stats").innerHTML = `
-    <span class="stat">Tổng: ${total}</span>
-    <span class="stat">Mới lưu: ${fresh}</span>
-    <span class="stat">Sẽ làm: ${willDo}</span>
-    <span class="stat">Đã làm: ${done}</span>
-  `;
+  if($("stats")){
+    $("stats").innerHTML = `
+      <span class="stat">Tổng: ${total}</span>
+      <span class="stat">Mới lưu: ${fresh}</span>
+      <span class="stat">Sẽ làm: ${willDo}</span>
+      <span class="stat">Đã làm: ${done}</span>
+    `;
+  }
 }
 
 function render(){
@@ -612,7 +632,7 @@ function render(){
     if(keyword){
       const hay = [
         item.summary, item.note, item.apply, item.text,
-        item.pillar, item.goal, item.format,
+        item.pillar, item.goal, item.format, item.url,
         ...(Array.isArray(item.tags) ? item.tags : [])
       ].join(" ").toLowerCase();
       if(!hay.includes(keyword)) return false;
@@ -621,11 +641,10 @@ function render(){
   });
 
   if(statusFilter === "review"){
-    const pending = allItems
+    list = allItems
       .filter(i => i.status === STATUS[0])
       .sort((a,b) => (a.created||0) - (b.created||0))
       .slice(0,3);
-    list = pending;
   }
 
   const box = $("list");
@@ -647,8 +666,22 @@ function render(){
     card.style.setProperty("--c", PILLARS[item.pillar] || "var(--line)");
 
     const title = document.createElement("strong");
-    title.textContent = item.summary || item.note || (item.text ? item.text.slice(0,90) : "Chưa phân loại");
+    const shortUrl = item.url
+      ? item.url.replace(/^https?:\/\/(www\.)?/,"").slice(0,60)
+      : "";
+    title.textContent =
+      item.summary ||
+      item.note ||
+      (item.text ? item.text.slice(0,90) : shortUrl || "Chưa phân loại");
     card.append(title);
+
+    if(item.url){
+      const urlP = document.createElement("p");
+      urlP.className = "muted";
+      urlP.style.wordBreak = "break-all";
+      urlP.textContent = item.url;
+      card.append(urlP);
+    }
 
     const badges = document.createElement("div");
     badges.className = "chips";
@@ -774,7 +807,6 @@ function render(){
   }
 }
 
-// ---------- SERVICE WORKER ----------
 if("serviceWorker" in navigator){
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
