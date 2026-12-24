@@ -154,10 +154,13 @@
       </div>
 
       <form id="form" class="form-grid">
-        <div class="form-grid two">
-          <input id="url" placeholder="Link bài (Pinterest / Instagram / Threads / TikTok...)">
-          <input id="note" placeholder="Mình lưu vì... (ý định cá nhân)">
-        </div>
+  <div class="form-grid two">
+    <div class="row" style="align-items:stretch;flex-wrap:nowrap">
+      <input id="url" style="flex:1;min-width:0" placeholder="Link bài (Pinterest / Instagram / Threads / TikTok...)">
+      <button type="button" id="fetchCap" class="ghost" style="white-space:nowrap">Lấy caption</button>
+    </div>
+    <input id="note" placeholder="Mình lưu vì... (ý định cá nhân)">
+  </div>
         <textarea id="text" rows="3" placeholder="Caption hoặc nội dung bài (AI đọc phần này + ảnh nếu có)"></textarea>
         <div class="row">
           <label class="muted">Ảnh chụp màn hình (AI đọc, không lưu cứng vào Firestore):
