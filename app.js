@@ -250,6 +250,7 @@ document.querySelectorAll(".tab").forEach(btn=>{
     btn.classList.add("active");
     const tab = btn.dataset.tab;
     $("tab-vault").hidden = tab !== "vault";
+    $("tab-trend").hidden = tab !== "trend";
     $("tab-mix").hidden = tab !== "mix";
     $("tab-settings").hidden = tab !== "settings";
     if(tab === "mix") renderMix();
@@ -287,6 +288,7 @@ onAuthStateChanged(auth, user=>{
       err=> showToast("Không tải được dữ liệu: " + err.message, true, 8000)
     );
     loadConfigs();
+    loadLatestTrends();
   }
 });
 
@@ -867,6 +869,267 @@ async function createOrOpenBrief(item, forceRegenerate = false, btn = null){
     if(btn){ btn.disabled = false; btn.textContent = oldText; }
   }
 }
+
+/* =========================================================
+   10B. TREND RADAR (ĐÃ THÊM LẠI)
+   ========================================================= */
+
+async function analyzeTrends(){
+  const seed = $("trendSeed").value.trim();
+  $("analyzeTrends").disabled = true;
+  $("trendMsg").textContent = "AI đang quét xu hướng...";
+  showToast("⏳ AI đang quét xu hướng...", false, 0);
+
+  try{
+    const today = new Date().toLocaleDateString("vi-VN");
+
+    const recent = allItems.slice(0,40).map(i => ({
+      summary: i.summary || (i.text ? i.text.slice(0,160) : ""),
+      pillar: i.pillar || "",
+      goal: i.goal || "",
+      note: i.note || "",
+      tags: i.tags || []
+    })).filter(x => x.summary || x.note);
+
+    const prompt = `Bạn là chuyên gia trend & content strategy cho 2weet World.
+${masterContext()}
+Hôm nay là: ${today}.
+
+Nhiệm vụ: Phân tích xu hướng nội dung hiện tại trên Instagram (Reels/Carousel), TikTok, Threads, Pinterest phù hợp với ngành của 2weet World.
+${seed ? `Từ khóa / góc ngành người dùng muốn ưu tiên quét thêm: ${seed}` : ""}
+
+Dữ liệu các bài người dùng đã lưu gần đây (chỉ để hiểu gu và mối quan tâm):
+${JSON.stringify(recent)}
+
+Trả về JSON tiếng Việt đúng cấu trúc:
+{
+  "headline": "Nhận định tổng quát 1-2 câu về xu hướng đáng chú ý nhất lúc này",
+  "trends": [
+    {
+      "title": "Tên xu hướng ngắn gọn",
+      "description": "Xu hướng này là gì và đang diễn ra thế nào (1-2 câu)",
+      "relevance": 0-100,
+      "lifecycle": "Đang lên (Emerging) | Đang nóng (Peak) | Đã bão hòa (Late)",
+      "seasonal_timing": "Thời điểm nên bung / mùa vụ phù hợp (vd: Tết, 8/3, cuối tuần, mùa cưới...) hoặc 'Quanh năm'",
+      "pillar": "Chọn 1 trong: ${PILLAR_KEYS.join(" | ")}",
+      "content_angle": "Cách 2weet World có thể khai thác xu hướng này (ý tưởng cụ thể)",
+      "sample_hook": "Gợi ý câu mở đầu / hook",
+      "suggested_sources": ["2-4 nguồn/tài khoản/hashtag/loại trang nên tham khảo thêm"]
+    }
+  ],
+  "extra_inspiration_sources": [
+    {
+      "name": "Tên nguồn / tài khoản / trang",
+      "platform": "Instagram | TikTok | Threads | Pinterest | Web",
+      "why": "Vì sao phù hợp với 2W"
+    }
+  ]
+}
+
+Yêu cầu:
+- Sắp xếp "trends" theo relevance giảm dần (ưu tiên cao nhất lên đầu).
+- Chỉ đưa ra xu hướng có căn cứ hợp lý theo bối cảnh ngành; không bịa số liệu.
+- Không gợi ý các claim "healthy / free-from / ít đường".
+- Đề xuất nguồn cảm hứng cụ thể, dễ tìm.`;
+
+    const raw = await callGemini(prompt, "", true);
+    const parsed = safeJson(raw);
+
+    if(!Array.isArray(parsed.trends)) parsed.trends = [];
+    parsed.trends.sort((a,b) => (Number(b.relevance)||0) - (Number(a.relevance)||0));
+
+    await setDoc(doc(db,"config","trend_radar_latest"), {
+      ...parsed,
+      seed,
+      updated: Date.now()
+    });
+
+    renderTrends(parsed);
+    $("trendMsg").textContent = "Đã cập nhật xu hướng.";
+    showToast("✅ Đã cập nhật Trend Radar.");
+  }catch(err){
+    $("trendMsg").textContent = "Lỗi phân tích xu hướng: " + err.message;
+    showToast("❌ Lỗi phân tích xu hướng: " + err.message, true, 8000);
+  }
+
+  $("analyzeTrends").disabled = false;
+}
+
+async function loadLatestTrends(){
+  try{
+    const snap = await getDoc(doc(db,"config","trend_radar_latest"));
+    if(snap.exists()){
+      renderTrends(snap.data());
+      $("trendMsg").textContent = "Đã tải báo cáo gần nhất.";
+    }else{
+      $("trendMsg").textContent = "Chưa có báo cáo trend. Bấm 'Quét xu hướng' để bắt đầu.";
+    }
+  }catch(err){
+    console.warn("loadLatestTrends", err);
+  }
+}
+
+function renderTrends(data){
+  const list = $("trendList");
+  const headline = $("trendHeadline");
+  const sourcesBox = $("extraSources");
+  if(!list) return;
+
+  list.replaceChildren();
+  if(sourcesBox) sourcesBox.replaceChildren();
+
+  if(data?.headline){
+    headline.style.display = "block";
+    headline.textContent = data.headline;
+  }else{
+    headline.style.display = "none";
+  }
+
+  const trends = Array.isArray(data?.trends) ? data.trends : [];
+  if(!trends.length){
+    const div = document.createElement("div");
+    div.className = "empty";
+    div.textContent = "Chưa có xu hướng nào trong báo cáo này.";
+    list.append(div);
+    return;
+  }
+
+  for(const t of trends){
+    const card = document.createElement("article");
+    card.className = "item-card";
+    card.style.setProperty("--c", PILLARS[t.pillar] || "var(--line)");
+
+    const score = Math.max(0, Math.min(100, Number(t.relevance) || 0));
+
+    const title = document.createElement("strong");
+    title.className = "title";
+    title.textContent = t.title || "Xu hướng";
+    card.append(title);
+
+    const scoreRow = document.createElement("div");
+    scoreRow.className = "score";
+    scoreRow.innerHTML = `<span>Độ phù hợp: ${score}%</span><div class="score-bar"><i style="width:${score}%"></i></div>`;
+    card.append(scoreRow);
+
+    const badges = document.createElement("div");
+    badges.className = "chips";
+    if(t.pillar){
+      const b = document.createElement("span");
+      b.className = "badge";
+      b.style.borderColor = PILLARS[t.pillar] || "var(--line)";
+      b.textContent = t.pillar;
+      badges.append(b);
+    }
+    if(t.lifecycle){
+      const b = document.createElement("span");
+      b.className = "badge";
+      b.textContent = "Vòng đời: " + t.lifecycle;
+      badges.append(b);
+    }
+    if(t.seasonal_timing){
+      const b = document.createElement("span");
+      b.className = "badge";
+      b.textContent = "Thời điểm: " + t.seasonal_timing;
+      badges.append(b);
+    }
+    card.append(badges);
+
+    if(t.description){
+      const desc = document.createElement("p");
+      desc.style.margin = "4px 0";
+      desc.textContent = t.description;
+      card.append(desc);
+    }
+
+    if(t.content_angle){
+      const p = document.createElement("div");
+      p.className = "vibe";
+      p.innerHTML = `<strong>Góc cho 2W:</strong> `;
+      p.append(document.createTextNode(t.content_angle));
+      card.append(p);
+    }
+
+    if(t.sample_hook){
+      const p = document.createElement("div");
+      p.className = "muted";
+      p.innerHTML = `<strong>Hook gợi ý:</strong> `;
+      p.append(document.createTextNode(t.sample_hook));
+      card.append(p);
+    }
+
+    if(Array.isArray(t.suggested_sources) && t.suggested_sources.length){
+      const chips = document.createElement("div");
+      chips.className = "chips";
+      for(const s of t.suggested_sources){
+        const chip = document.createElement("span");
+        chip.className = "badge";
+        chip.textContent = s;
+        chips.append(chip);
+      }
+      card.append(chips);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "item-actions";
+    const saveBtn = document.createElement("button");
+    saveBtn.className = "main small";
+    saveBtn.textContent = "+ Lưu trend vào kho";
+    saveBtn.onclick = () => saveTrendToVault(t);
+    actions.append(saveBtn);
+    card.append(actions);
+
+    list.append(card);
+  }
+
+  const extra = Array.isArray(data?.extra_inspiration_sources) ? data.extra_inspiration_sources : [];
+  if(extra.length && sourcesBox){
+    const h = document.createElement("h3");
+    h.textContent = "Nguồn cảm hứng gợi ý thêm";
+    sourcesBox.append(h);
+
+    const wrap = document.createElement("div");
+    wrap.className = "chips";
+    wrap.style.marginTop = "6px";
+    for(const src of extra){
+      const chip = document.createElement("span");
+      chip.className = "badge";
+      chip.textContent = `${src.name} (${src.platform}) – ${src.why}`;
+      wrap.append(chip);
+    }
+    sourcesBox.append(wrap);
+  }
+}
+
+async function saveTrendToVault(trend){
+  $("trendMsg").textContent = "Đang lưu trend vào kho cảm hứng...";
+  try{
+    await addDoc(itemsCol, {
+      url: Array.isArray(trend.suggested_sources) ? trend.suggested_sources.join(", ") : "",
+      text: `${trend.title || ""}\n${trend.description || ""}\n${trend.content_angle || ""}`,
+      note: `Từ Trend Radar. Thời điểm: ${trend.seasonal_timing || "—"}. Hook: ${trend.sample_hook || ""}`,
+      status: STATUS ? STATUS[0] : "Mới lưu",
+      created: Date.now(),
+      sent_to_notion: false,
+      summary: trend.title || "",
+      goal: "Interest / Engagement",
+      goal_reason: "Xu hướng đang có độ phù hợp cao với ngành.",
+      pillar: PILLARS[trend.pillar] ? trend.pillar : "",
+      format: "Theo trend",
+      visual_vibe: trend.description || "",
+      apply: trend.content_angle || "",
+      hook_idea: trend.sample_hook || "",
+      tags: ["trend"]
+    });
+    $("trendMsg").textContent = "Đã lưu trend vào kho cảm hứng.";
+    showToast("✅ Đã lưu trend vào kho cảm hứng.");
+  }catch(err){
+    $("trendMsg").textContent = "Không lưu được trend: " + err.message;
+    showToast("❌ Không lưu được trend: " + err.message, true, 8000);
+  }
+}
+
+if($("analyzeTrends")) $("analyzeTrends").onclick = analyzeTrends;
+if($("loadTrends")) $("loadTrends").onclick = loadLatestTrends;
 
 /* =========================================================
    11. RENDER KHO CẢM HỨNG
