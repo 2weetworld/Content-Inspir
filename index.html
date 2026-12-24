@@ -1,19 +1,195 @@
-<h1>Kho cảm hứng 2W</h1>
-<button id="login" class="main" hidden>Đăng nhập Google</button>
-<main id="app" hidden>
-
-  <!-- TREND RADAR -->
-  <section id="trends" style="margin-bottom:24px">
-    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-      <h2 style="font-family:'Baloo 2',sans-serif;margin:0">Trend Radar</h2>
-      <button id="analyzeTrends" class="main" style="padding:6px 14px">Phân tích trend</button>
-      <span id="trendMsg" role="status"></span>
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kho cảm hứng 2W</title>
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f1f5ea; --card:#fff; --ink:#3b1f2b; --muted:#6b5560; --line:#d8dfcc;
+      --hi:#f2c94c; --soft:#f8faf4; --danger:#cb5148;
+    }
+    @media(prefers-color-scheme:dark){
+      :root{
+        --bg:#22161c; --card:#31212a; --ink:#f4ecef; --muted:#c4b2bc; --line:#54404b;
+        --hi:#f2c94c; --soft:#2a1c23; --danger:#e06c64;
+        color-scheme:dark;
+      }
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0 auto; max-width:1100px; padding:16px 16px 48px;
+      background:var(--bg); color:var(--ink);
+      font:15px/1.55 'Be Vietnam Pro',sans-serif;
+    }
+    h1,h2,h3{font-family:'Baloo 2',sans-serif;margin:0}
+    h1{font-size:28px;margin-bottom:4px}
+    h2{font-size:20px;margin-bottom:8px}
+    h3{font-size:16px}
+    .muted{color:var(--muted);font-size:13px}
+    input,textarea,select,button{
+      font:inherit;color:inherit;background:var(--card);
+      border:1px solid var(--line);border-radius:10px;padding:9px 11px;
+      max-width:100%;
+    }
+    textarea{resize:vertical}
+    button{cursor:pointer;transition:.15s}
+    button:hover{filter:brightness(.97)}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    .main{background:var(--hi);color:#3b1f2b;border:0;font-weight:600}
+    .ghost{background:transparent}
+    .danger{color:var(--danger);border-color:var(--danger);background:transparent}
+    .topbar{
+      display:flex;align-items:flex-start;justify-content:space-between;
+      gap:12px;flex-wrap:wrap;margin-bottom:16px;
+    }
+    .stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+    .stat{
+      background:var(--card);border:1px solid var(--line);border-radius:999px;
+      padding:4px 10px;font-size:12px;font-weight:600;
+    }
+    .panel{
+      background:var(--card);border:1px solid var(--line);border-radius:16px;
+      padding:16px;margin-bottom:18px;
+    }
+    .panel-head{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:10px;flex-wrap:wrap;margin-bottom:12px;
+    }
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .grid{display:grid;gap:12px}
+    .trend-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+    .cards-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+    .trend-card,.item-card{
+      background:var(--card);border:1px solid var(--line);border-radius:14px;
+      padding:14px;border-top:6px solid var(--c,var(--line));
+      overflow-wrap:anywhere;
+    }
+    .trend-card h3{margin-bottom:6px}
+    .badge{
+      display:inline-block;padding:2px 8px;border-radius:999px;
+      font-size:12px;font-weight:600;border:1px solid var(--line);
+      background:var(--soft);margin:2px 4px 2px 0;
+    }
+    .badge.hi{background:var(--hi);color:#3b1f2b;border-color:transparent}
+    .score{
+      display:flex;align-items:center;gap:8px;margin:6px 0;
+      font-size:13px;font-weight:600;
+    }
+    .bar{
+      flex:1;height:8px;background:var(--soft);border-radius:999px;overflow:hidden;
+      border:1px solid var(--line);
+    }
+    .bar > i{
+      display:block;height:100%;background:var(--hi);border-radius:999px;
+    }
+    .item-card strong{display:block;font-size:16px;margin-bottom:6px}
+    .item-card p{margin:5px 0;font-size:14px}
+    .item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+    .item-actions button,.item-actions select{padding:6px 9px;font-size:13px}
+    .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+    .chip{
+      font-size:12px;padding:2px 8px;border-radius:999px;
+      background:var(--soft);border:1px solid var(--line);
+    }
+    .form-grid{display:grid;gap:8px}
+    .form-grid.two{grid-template-columns:1fr 1fr}
+    @media(max-width:700px){.form-grid.two{grid-template-columns:1fr}}
+    .empty{
+      padding:18px;text-align:center;color:var(--muted);
+      border:1px dashed var(--line);border-radius:12px;
+    }
+    a{color:inherit}
+    .source-link{font-size:13px;text-decoration:underline;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>Kho cảm hứng 2W</h1>
+      <div class="muted">Trend Radar · Lưu cảm hứng · Phân loại theo Content Master</div>
     </div>
-    <div id="trendList" style="display:grid;gap:10px;margin-top:12px"></div>
-  </section>
+    <div class="row">
+      <button id="login" class="main" hidden>Đăng nhập Google</button>
+      <button id="logout" class="ghost" hidden>Đăng xuất</button>
+    </div>
+  </div>
 
-  <!-- FORM LƯU BÀI (giữ nguyên) -->
-  <form id="form"> ... </form>
-  <nav> ... </nav>
-  <section id="list"></section>
-</main>
+  <main id="app" hidden>
+    <!-- 1. TREND RADAR -->
+    <section class="panel" id="trendSection">
+      <div class="panel-head">
+        <div>
+          <h2>Trend Radar – Xu hướng & nguồn cảm hứng</h2>
+          <div class="muted">AI quét các bài bạn đã lưu + bối cảnh ngành để xếp hạng xu hướng phù hợp và gợi ý nguồn mới.</div>
+        </div>
+        <div class="row">
+          <button id="analyzeTrends" class="main">Quét & phân tích xu hướng</button>
+          <button id="loadTrends" class="ghost">Tải báo cáo gần nhất</button>
+        </div>
+      </div>
+
+      <div class="form-grid two" style="margin-bottom:10px">
+        <input id="trendSeed" placeholder="Từ khóa / góc ngành muốn quét thêm (vd: cookies thủ công, quà tặng, bakery aesthetic, TikTok VN...)">
+        <div class="row">
+          <span id="trendMsg" class="muted" role="status">Chưa phân tích.</span>
+        </div>
+      </div>
+
+      <div id="trendHeadline" class="muted" style="margin-bottom:10px"></div>
+      <div id="trendList" class="grid trend-grid"></div>
+      <div id="extraSources" style="margin-top:12px"></div>
+    </section>
+
+    <!-- 2. LƯU CẢM HỨNG -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Lưu cảm hứng mới</h2>
+          <div class="muted">Dán link, caption hoặc tải ảnh chụp màn hình. AI sẽ đọc nội dung và phân loại.</div>
+        </div>
+        <span id="msg" class="muted" role="status"></span>
+      </div>
+
+      <form id="form" class="form-grid">
+        <div class="form-grid two">
+          <input id="url" placeholder="Link bài (Pinterest / Instagram / Threads / TikTok...)">
+          <input id="note" placeholder="Mình lưu vì... (ý định cá nhân)">
+        </div>
+        <textarea id="text" rows="3" placeholder="Caption hoặc nội dung bài (AI đọc phần này + ảnh nếu có)"></textarea>
+        <div class="row">
+          <label class="muted">Ảnh chụp màn hình (AI đọc, không lưu cứng vào Firestore):
+            <input id="img" type="file" accept="image/*">
+          </label>
+          <button class="main" id="save" type="submit">Lưu bài</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3. KHO CẢM HỨNG -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Kho cảm hứng của mình</h2>
+          <div class="muted">Nhìn vào là biết đã lưu gì, mục tiêu gì, thuộc nhóm nào và cách áp dụng cho 2W.</div>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+
+      <div class="row" style="margin-bottom:12px">
+        <select id="fp"></select>
+        <select id="fg"></select>
+        <select id="fs"></select>
+        <input id="search" placeholder="Tìm trong summary / note / apply..." style="flex:1;min-width:160px">
+        <button id="resetFilters" class="ghost">Xoá lọc</button>
+      </div>
+
+      <section id="list" class="grid cards-grid"></section>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
