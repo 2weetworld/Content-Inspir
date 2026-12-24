@@ -5,6 +5,10 @@ import {getFirestore,collection,doc,addDoc,updateDoc,deleteDoc,onSnapshot,query,
 import {getAI,getGenerativeModel,GoogleAIBackend} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-ai.js";
 import {firebaseConfig,RECAPTCHA_KEY,MY_EMAIL,MODEL} from "./config.js";
 
+/* =========================================================
+   1. HẰNG SỐ & DANH MỤC CHUẨN THEO NOTION 2W
+   ========================================================= */
+
 const PILLARS = {
   "Product & Sensory":"#5b9a68",
   "BTS / Craft / R&D":"#96684a",
@@ -70,6 +74,18 @@ const HOOK_TYPES = [
   "Câu chuyện"
 ];
 
+// Danh sách model dự phòng: nếu MODEL trong config lỗi sẽ tự thử các model này
+const MODEL_CANDIDATES = [...new Set([
+  MODEL,
+  "gemini-2.5-flash",
+  "gemini-2.0-flash",
+  "gemini-1.5-flash"
+].filter(Boolean))];
+
+/* =========================================================
+   2. KHỞI TẠO FIREBASE & BIẾN TOÀN CỤC
+   ========================================================= */
+
 const app = initializeApp(firebaseConfig);
 initializeAppCheck(app,{
   provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),
@@ -89,6 +105,32 @@ let contentMasterText = "";
 let mixTargets = {};
 let currentBriefItem = null;
 
+/* =========================================================
+   3. TIỆN ÍCH: TOAST, ESCAPE, JSON, ẢNH
+   ========================================================= */
+
+function showToast(text, isError = false, ms = 5000){
+  let box = document.getElementById("appToast");
+  if(!box){
+    box = document.createElement("div");
+    box.id = "appToast";
+    box.style.cssText = `
+      position:fixed; right:16px; bottom:16px; z-index:9999;
+      max-width:380px; padding:12px 14px; border-radius:12px;
+      font-size:13px; font-weight:600; box-shadow:0 6px 24px rgba(0,0,0,.25);
+      background:#3b1f2b; color:#fff; line-height:1.45; white-space:pre-wrap;
+    `;
+    document.body.append(box);
+  }
+  box.textContent = text;
+  box.style.background = isError ? "#cb5148" : "#3b1f2b";
+  box.style.display = "block";
+  clearTimeout(box._t);
+  if(ms > 0){
+    box._t = setTimeout(()=>{ box.style.display = "none"; }, ms);
+  }
+}
+
 function escapeHtml(s){
   return String(s||"").replace(/[&<>"']/g, m=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -96,12 +138,28 @@ function escapeHtml(s){
 }
 
 function safeJson(text){
-  const s = String(text||"").trim()
+  const raw = String(text||"").trim();
+  if(!raw) throw new Error("AI trả về nội dung rỗng.");
+
+  let s = raw
     .replace(/^```json\s*/i,"")
     .replace(/^```\s*/i,"")
     .replace(/```$/,"")
     .trim();
-  return JSON.parse(s);
+
+  // Nếu AI có viết chữ thừa trước/sau JSON, cắt khối { ... } đầu tiên
+  const first = s.indexOf("{");
+  const last = s.lastIndexOf("}");
+  if(first !== -1 && last !== -1 && last > first){
+    s = s.slice(first, last + 1);
+  }
+
+  try{
+    return JSON.parse(s);
+  }catch(err){
+    console.error("JSON lỗi. Nội dung gốc:", raw);
+    throw new Error("AI trả JSON không hợp lệ: " + err.message);
+  }
 }
 
 function fillSelect(el, options){
@@ -138,7 +196,57 @@ function masterContext(){
     : `Thương hiệu: 2weet World – tiệm cookies thủ công mẻ nhỏ ở Quận 6, TP.HCM. Bột ủ lạnh 18h, nướng tối đa 18 cái/ngày. Cookie mềm, ngọt dịu, không ngấy. Phong cách gần gũi, chân thật, nâng niu. Không dùng claim "healthy", "ít đường", "free-from", "guilt-free".`;
 }
 
-/* ---------- TABS & FILTERS ---------- */
+/* =========================================================
+   4. GỌI AI AN TOÀN (FALLBACK MODEL + FALLBACK KHÔNG ẢNH)
+   ========================================================= */
+
+async function callGemini(prompt, thumbDataUrl = "", expectJson = true){
+  const parts = [prompt];
+  if(thumbDataUrl){
+    parts.push({ inlineData:{ data: thumbDataUrl.split(",")[1], mimeType:"image/jpeg" } });
+  }
+
+  let lastErr = null;
+
+  for(const modelName of MODEL_CANDIDATES){
+    // Lần 1: có ảnh (nếu có)
+    if(thumbDataUrl){
+      try{
+        const model = getGenerativeModel(ai,{
+          model: modelName,
+          generationConfig: expectJson ? jsonConfig : {}
+        });
+        const res = await model.generateContent(parts);
+        const txt = res?.response?.text?.();
+        if(txt) return txt;
+      }catch(err){
+        lastErr = err;
+        console.warn(`[AI] ${modelName} có ảnh lỗi, thử không ảnh...`, err.message);
+      }
+    }
+
+    // Lần 2: không ảnh (hoặc bài không có ảnh)
+    try{
+      const model = getGenerativeModel(ai,{
+        model: modelName,
+        generationConfig: expectJson ? jsonConfig : {}
+      });
+      const res = await model.generateContent([prompt]);
+      const txt = res?.response?.text?.();
+      if(txt) return txt;
+    }catch(err){
+      lastErr = err;
+      console.warn(`[AI] ${modelName} lỗi:`, err.message);
+    }
+  }
+
+  throw new Error(lastErr?.message || "Không gọi được Gemini. Hãy kiểm tra MODEL trong config.js hoặc bật Firebase AI Logic.");
+}
+
+/* =========================================================
+   5. TABS, BỘ LỌC, ĐĂNG NHẬP, CẤU HÌNH
+   ========================================================= */
+
 document.querySelectorAll(".tab").forEach(btn=>{
   btn.onclick = ()=>{
     document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
@@ -161,7 +269,6 @@ $("resetFilters").onclick = ()=>{
   render();
 };
 
-/* ---------- AUTH & CONFIGS ---------- */
 $("login").onclick = ()=> signInWithPopup(auth,new GoogleAuthProvider());
 $("logout").onclick = ()=> signOut(auth);
 
@@ -180,7 +287,7 @@ onAuthStateChanged(auth, user=>{
         updateStats();
         renderMix();
       },
-      err=> { $("msg").textContent = "Không tải được: " + err.message; }
+      err=> showToast("Không tải được dữ liệu: " + err.message, true, 8000)
     );
     loadConfigs();
   }
@@ -214,12 +321,17 @@ $("saveMaster").onclick = async ()=>{
       updated: Date.now()
     });
     $("masterMsg").textContent = "Đã lưu Content Master.";
+    showToast("Đã lưu Content Master.");
   }catch(err){
     $("masterMsg").textContent = "Lỗi: " + err.message;
+    showToast("Lỗi lưu Content Master: " + err.message, true);
   }
 };
 
-/* ---------- FORM LƯU CẢM HỨNG ---------- */
+/* =========================================================
+   6. FORM LƯU CẢM HỨNG
+   ========================================================= */
+
 $("img").onchange = async ()=>{
   const file = $("img").files[0];
   const prev = $("imgPreview");
@@ -257,6 +369,7 @@ $("form").onsubmit = async (e)=>{
 
   $("save").disabled = true;
   $("msg").textContent = "Đang lưu...";
+  showToast("Đang lưu cảm hứng...", false, 0);
 
   let thumb = "";
   if(file){
@@ -289,29 +402,35 @@ $("form").onsubmit = async (e)=>{
 
     if(text || thumb){
       $("msg").textContent = "Đã lưu. AI đang phân tích...";
+      showToast("Đã lưu. AI đang phân tích...", false, 0);
       try{
         const aiData = await classifyItem({url, text, note}, thumb);
         if(manualPillar) aiData.pillar = manualPillar;
         if(manualGoal) aiData.goal = manualGoal;
         await updateDoc(ref, aiData);
         $("msg").textContent = "Đã lưu và phân loại xong.";
+        showToast("✅ Đã lưu và phân loại xong.");
       }catch(err){
         $("msg").textContent = "Đã lưu nhưng AI chưa phân loại được: " + err.message;
+        showToast("❌ AI chưa phân loại được: " + err.message, true, 8000);
       }
     }else{
       $("msg").textContent = "Đã lưu. Thêm caption/ảnh rồi bấm 'Phân tích lại AI' nếu muốn.";
+      showToast("Đã lưu cảm hứng.");
     }
   }catch(err){
     $("msg").textContent = "Chưa lưu được: " + err.message;
+    showToast("❌ Chưa lưu được: " + err.message, true, 8000);
   }
 
   $("save").disabled = false;
 };
 
-/* ---------- AI PHÂN LOẠI ---------- */
-async function classifyItem(data, thumb){
-  const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
+/* =========================================================
+   7. AI PHÂN LOẠI
+   ========================================================= */
 
+async function classifyItem(data, thumb){
   const prompt = `Bạn là content strategist cho 2weet World.
 ${masterContext()}
 Lưu ý bắt buộc: Không dùng các từ "healthy", "ít đường", "guilt-free", "free-from" vì 2W đã bỏ các claim này từ 13/12. Nếu bài gốc nhắc tới, ghi chú rõ đó là claim không áp dụng cho 2W.
@@ -336,13 +455,8 @@ ${data.note || "(Không có)"}
 Link:
 ${data.url || "(Không có)"}`;
 
-  const parts = [prompt];
-  if(thumb){
-    parts.push({ inlineData:{ data: thumb.split(",")[1], mimeType:"image/jpeg" } });
-  }
-
-  const res = await model.generateContent(parts);
-  const parsed = safeJson(res.response.text());
+  const raw = await callGemini(prompt, thumb, true);
+  const parsed = safeJson(raw);
 
   if(!PILLARS[parsed.pillar]) parsed.pillar = "";
   if(!GOALS.includes(parsed.goal)) parsed.goal = "";
@@ -358,6 +472,8 @@ async function reclassify(item, btn){
   const oldText = btn ? btn.textContent : "";
   if(btn){ btn.disabled = true; btn.textContent = "⏳ Đang phân tích..."; }
   $("msg").textContent = "AI đang phân tích lại...";
+  showToast("⏳ AI đang phân tích lại bài...", false, 0);
+
   try{
     const aiData = await classifyItem({
       url: item.url || "",
@@ -366,17 +482,21 @@ async function reclassify(item, btn){
     }, item.thumb || "");
     await updateDoc(doc(itemsCol,item.id), aiData);
     $("msg").textContent = "Đã phân tích lại.";
+    showToast("✅ Đã phân tích lại xong.");
   }catch(err){
     $("msg").textContent = "Không phân tích lại được: " + err.message;
+    showToast("❌ Không phân tích lại được: " + err.message, true, 8000);
+    console.error(err);
   }finally{
     if(btn){ btn.disabled = false; btn.textContent = oldText; }
   }
 }
 
-/* ---------- AI QUICK BRIEF ---------- */
-async function generateQuickBrief(item){
-  const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
+/* =========================================================
+   8. AI QUICK BRIEF (NỀN TẢNG THEO FORM NOTION)
+   ========================================================= */
 
+async function generateQuickBrief(item){
   const prompt = `Bạn là content strategist cho 2weet World.
 ${masterContext()}
 Lưu ý bắt buộc khi viết Quick Brief:
@@ -428,13 +548,8 @@ Cảm hứng đầu vào:
 - Caption gốc: ${(item.text || "").slice(0,900)}
 - Ghi chú: ${item.note || ""}`;
 
-  const parts = [prompt];
-  if(item.thumb){
-    parts.push({ inlineData:{ data: item.thumb.split(",")[1], mimeType:"image/jpeg" } });
-  }
-
-  const res = await model.generateContent(parts);
-  const parsed = safeJson(res.response.text());
+  const raw = await callGemini(prompt, item.thumb || "", true);
+  const parsed = safeJson(raw);
 
   if(!parsed.muc_tieu) parsed.muc_tieu = {};
   if(!parsed.nguyen_lieu) parsed.nguyen_lieu = {};
@@ -453,7 +568,10 @@ function isNewBrief(b){
   return b && (b.muc_tieu || b.nguyen_lieu);
 }
 
-/* ---------- XUẤT MARKDOWN ĐẦY ĐỦ ---------- */
+/* =========================================================
+   9. XUẤT MARKDOWN & RAW INPUT CHO NOTION
+   ========================================================= */
+
 function briefToMarkdown(item, b){
   if(!b) return "";
 
@@ -548,7 +666,6 @@ function briefToMarkdown(item, b){
   return L.join("\n");
 }
 
-/* ---------- XUẤT RAW INPUT (KHÔNG TRÙNG HEADING NOTION) ---------- */
 function briefToRawInput(item, b){
   if(!b) return "";
 
@@ -612,7 +729,10 @@ function briefToRawInput(item, b){
   return L.join("\n");
 }
 
-/* ---------- MODAL BRIEF ---------- */
+/* =========================================================
+   10. MODAL BRIEF & TẠO BRIEF
+   ========================================================= */
+
 function openBriefModal(item, brief){
   currentBriefItem = item;
   $("briefTitle").textContent = "Quick Brief – " + (item.summary || "Cảm hứng");
@@ -626,7 +746,6 @@ function openBriefModal(item, brief){
   pre.textContent = briefToMarkdown(item, brief);
   body.append(pre);
 
-  // Nút copy raw (không trùng heading)
   let rawBtn = $("copyRawInput");
   if(!rawBtn){
     rawBtn = document.createElement("button");
@@ -640,13 +759,12 @@ function openBriefModal(item, brief){
     const raw = briefToRawInput(currentBriefItem, currentBriefItem.quick_brief);
     try{
       await navigator.clipboard.writeText(raw);
-      $("briefCopyMsg").textContent = "Đã copy nguyên liệu. Dán vào toggle/Notes trong template Notion.";
+      $("briefCopyMsg").textContent = "Đã copy nguyên liệu. Dán vào toggle trong template Notion.";
     }catch(e){
       $("briefCopyMsg").textContent = "Không copy tự động được.";
     }
   };
 
-  // Nút tạo lại brief trong modal
   let regenBtn = $("regenBriefBtn");
   if(!regenBtn){
     regenBtn = document.createElement("button");
@@ -687,6 +805,7 @@ async function createOrOpenBrief(item, forceRegenerate = false, btn = null){
   const oldText = btn ? btn.textContent : "";
   if(btn){ btn.disabled = true; btn.textContent = "⏳ AI đang viết Brief..."; }
   $("msg").textContent = forceRegenerate ? "AI đang tạo lại Quick Brief..." : "AI đang tạo Quick Brief...";
+  showToast("⏳ AI đang viết Quick Brief, đợi chút...", false, 0);
 
   try{
     const brief = await generateQuickBrief(item);
@@ -694,14 +813,20 @@ async function createOrOpenBrief(item, forceRegenerate = false, btn = null){
     item.quick_brief = brief;
     openBriefModal(item, brief);
     $("msg").textContent = "Đã tạo Quick Brief.";
+    showToast("✅ Đã tạo Quick Brief xong.");
   }catch(err){
     $("msg").textContent = "Không tạo được Quick Brief: " + err.message;
+    showToast("❌ Không tạo được Quick Brief: " + err.message, true, 10000);
+    console.error("Lỗi Quick Brief:", err);
   }finally{
     if(btn){ btn.disabled = false; btn.textContent = oldText; }
   }
 }
 
-/* ---------- RENDER KHO ---------- */
+/* =========================================================
+   11. RENDER KHO CẢM HỨNG
+   ========================================================= */
+
 function updateStats(){
   const total = allItems.length;
   const withBrief = allItems.filter(i=>i.quick_brief).length;
@@ -874,6 +999,7 @@ function render(){
         try{
           await navigator.clipboard.writeText(briefToRawInput(item, item.quick_brief));
           $("msg").textContent = "Đã copy nguyên liệu (không tiêu đề).";
+          showToast("Đã copy nguyên liệu.");
         }catch(e){
           $("msg").textContent = "Không copy được.";
         }
@@ -927,7 +1053,10 @@ function render(){
   }
 }
 
-/* ---------- CONTENT MIX ---------- */
+/* =========================================================
+   12. CONTENT MIX
+   ========================================================= */
+
 function computeMix(){
   const counts = {};
   PILLAR_KEYS.forEach(p=> counts[p] = 0);
@@ -1069,7 +1198,10 @@ $("resetEqual").onclick = ()=>{
   $("mixMsg").textContent = "Đã chia đều (chưa lưu, bấm Lưu mục tiêu để áp dụng).";
 };
 
-/* ---------- IDEATION COMPASS ---------- */
+/* =========================================================
+   13. IDEATION COMPASS
+   ========================================================= */
+
 $("runCompass").onclick = async ()=>{
   if(!allItems.length){
     $("compassMsg").textContent = "Kho đang trống, chưa phân tích được.";
@@ -1078,11 +1210,11 @@ $("runCompass").onclick = async ()=>{
 
   $("runCompass").disabled = true;
   $("compassMsg").textContent = "AI đang phân tích khoảng trống...";
+  showToast("⏳ AI đang phân tích khoảng trống...", false, 0);
 
   try{
     const { counts, actual, total } = computeMix();
     const seed = $("compassSeed").value.trim();
-    const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
 
     const mixSummary = PILLAR_KEYS.map(p =>
       `${p}: thực tế ${actual[p]}% (${counts[p]} bài), mục tiêu ${mixTargets[p] || 0}%`
@@ -1110,12 +1242,14 @@ Hãy chẩn đoán khoảng trống và gợi ý hướng đi tìm cảm hứng 
   "quick_tips": ["2-3 mẹo ngắn để bắt cảm hứng đúng gu 2W"]
 }`;
 
-    const res = await model.generateContent(prompt);
-    const data = safeJson(res.response.text());
+    const raw = await callGemini(prompt, "", true);
+    const data = safeJson(raw);
     renderCompass(data);
     $("compassMsg").textContent = "Đã có gợi ý.";
+    showToast("✅ Đã có gợi ý hướng tìm cảm hứng.");
   }catch(err){
     $("compassMsg").textContent = "Lỗi: " + err.message;
+    showToast("❌ Lỗi Ideation Compass: " + err.message, true, 8000);
   }
 
   $("runCompass").disabled = false;
