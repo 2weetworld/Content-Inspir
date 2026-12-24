@@ -440,7 +440,7 @@ Phân tích bài tham khảo người dùng lưu dưới đây (dựa trên capt
   "goal": "Chọn 1 trong: ${GOALS.join(" | ")}",
   "goal_reason": "1 câu ngắn vì sao thuộc mục tiêu này",
   "format": "Chọn 1 trong: ${FORMATS.join(" | ")}",
-  "visual_vibe": "Mô tả ngắn phong cách trình bày/thị giác: màu sắc, bố cục, ánh sáng, đạo cụ, kiểu ảnh (1-2 câu)"
+  "visual_vibe": "Mô tả ngắn phong cách trình bày/thị giác gợi ý cho 2W: màu sắc, bố cục, ánh sáng, đạo cụ, kiểu ảnh (1-2 câu)"
 }
 
 Caption / nội dung:
@@ -490,34 +490,31 @@ async function reclassify(item, btn){
 }
 
 /* =========================================================
-   8. AI QUICK BRIEF (ĐÃ ÁP DỤNG GÓP Ý CLAUDE)
+   8. AI QUICK BRIEF (CỘNG SỰ Ý TƯỞNG CHO 2W)
    ========================================================= */
 
 async function generateQuickBrief(item){
   const today = new Date().toLocaleDateString("vi-VN");
 
-  const prompt = `Bạn là content strategist cho 2weet World.
+  const prompt = `Bạn là Content Strategist cho 2weet World.
 ${masterContext()}
 Hôm nay là: ${today}.
 
-NGUYÊN TẮC BẮT BUỘC:
-1. KHÔNG BỊA CHI TIẾT KHÔNG CÓ TRONG NGUỒN.
-   - Nếu đầu vào chỉ có tiêu đề/link mà không có ảnh, caption hay ghi chú mô tả bối cảnh, thì visual_cue phải ghi rõ "[Gợi ý AI - chưa có từ nguồn]" và KHÔNG khẳng định đó là của nguồn.
-   - Mọi chi tiết không lấy từ caption/ảnh/ghi chú phải gắn nhãn [Gợi ý AI]; chi tiết lấy từ nguồn gắn [Từ nguồn].
-2. CÔNG THỨC & BẰNG CHỨNG:
-   - Nếu chọn công thức có bước "Social Proof" (vd: Story → Problem → Solution → Social Proof → Action) mà không có bằng chứng thật trong nguồn/ghi chú, phải ghi cảnh báo vào "formula_warning" và gợi ý cách bổ sung hoặc đổi công thức không cần Social Proof.
-3. GIỌNG VĂN:
-   - Giàu hình ảnh nhưng KHÔNG SẾN. Mỗi từ cảm xúc/ẩn dụ (khoảng lặng, vỗ về, dịu dàng, bình yên...) chỉ được dùng tối đa 1 lần trong toàn bộ brief.
-   - Ưu tiên chi tiết cụ thể: âm thanh khi bẻ bánh, texture mềm ẩm, nhiệt độ, mùi bơ cháy nhẹ...
-   - Không dùng claim "healthy / ít đường / free-from / guilt-free". Không xưng "em". Không giục mua.
-4. CHECKLIST TƯ LIỆU:
-   - Chỉ gồm tư liệu/đạo cụ/góc chụp/hình ảnh cần chuẩn bị.
-   - TUYỆT ĐỐI không đưa việc vận hành (kiểm tra giờ đặt, chốt đơn, đăng bài, nhắn khách...) vào checklist.
-5. CTA THEO PILLAR:
-   - Nếu Pillar là Lifestyle / Ritual / Aesthetic hoặc Brand World & POV: CTA ưu tiên lưu bài, share, xem bio, lưu lại cho dịp sau — KHÔNG chốt đơn trực tiếp. Nếu vẫn muốn chốt đơn thì ghi rõ trong "cta_note" rằng đây là chủ đích bán hàng.
-   - Nếu Pillar là Product/Promotion/Purchase: CTA mềm kiểu nhắn tin đặt trước / xem menu.
-6. THỜI ĐIỂM:
-   - Nếu bài gắn dịp lễ/sự kiện mà ngày đó đã qua hoặc quá gần so với hôm nay, ghi cảnh báo vào "timing_note".
+BỐI CẢNH QUAN TRỌNG:
+- Người dùng lưu cảm hứng (có thể chỉ có link hoặc tiêu đề, chưa chắc có đủ caption/ảnh).
+- Mục tiêu KHÔNG phải sao chép bài gốc 1:1, mà là lấy tinh thần/cảm hứng để sáng tạo nội dung phù hợp với 2weet World.
+- Vì vậy, bạn ĐƯỢC PHÉP chủ động đề xuất góc kể, bối cảnh, đạo cụ, ánh sáng, cách trình bày mang gu 2W. Không cần cố bám sát nguồn gốc.
+
+NGUYÊN TẮC:
+1. GIỌNG VĂN: Ấm áp, thật thà, giàu hình ảnh nhưng KHÔNG SẾN. Tránh lặp lại cùng một từ cảm xúc (khoảng lặng, dịu dàng, vỗ về, bình yên...) quá 1 lần. Ưu tiên chi tiết cụ thể (âm thanh bẻ bánh, texture mềm ẩm, mùi bơ...). CTA mềm, không xưng "em", không giục mua.
+2. KHÔNG dùng claim "healthy / ít đường / free-from / guilt-free".
+3. CTA THEO PILLAR:
+   - Pillar Lifestyle / Ritual / Aesthetic hoặc Brand World & POV: CTA ưu tiên lưu bài, share, xem bio, lưu cho dịp sau. Nếu vẫn muốn CTA chốt đơn thì ghi chú vào "cta_note".
+   - Pillar Product / Promotion / Purchase: CTA mềm kiểu nhắn tin đặt trước, xem menu.
+4. CHECKLIST: Chỉ gồm tư liệu/đạo cụ/góc chụp/hình ảnh cần chuẩn bị. KHÔNG đưa việc vận hành (kiểm tra giờ đặt, chốt đơn, nhắn khách, đăng bài) vào checklist.
+5. BẰNG CHỨNG & CÔNG THỨC:
+   - Nếu công thức có bước Social Proof nhưng dữ liệu đầu vào chưa có feedback thật, hãy gợi ý trong "bang_chung_goi_y" rằng 2W cần xin feedback/ảnh thật nào, và ghi cảnh báo ngắn ở "formula_warning" (hoặc đề xuất công thức thay thế không cần Social Proof).
+6. THỜI ĐIỂM: Nếu cảm hứng gắn dịp lễ đã qua/quá gần so với hôm nay, ghi chú cách xoay hướng phù hợp vào "timing_note".
 
 Trả về JSON tiếng Việt:
 {
@@ -529,17 +526,17 @@ Trả về JSON tiếng Việt:
   },
   "angle": "Chọn đúng 1 trong: ${ANGLES.join(" | ")}",
   "cong_thuc": "Chọn đúng 1 trong: ${FORMULAS.join(" | ")}",
-  "formula_warning": "Cảnh báo nếu công thức thiếu bước/bằng chứng (vd thiếu Social Proof), hoặc để trống nếu ổn",
+  "formula_warning": "Cảnh báo ngắn nếu công thức cần bằng chứng chưa có, hoặc để trống",
   "nguyen_lieu": {
-    "tep_kh": "Tệp KH 20/80 liên quan",
+    "tep_kh": "Tệp KH 20/80 liên quan (Minh Anh / Gia Hân / người mua quà...)",
     "noi_dau": "Nỗi đau (bề mặt -> cảm xúc -> hệ quả sâu)",
     "uoc_mo": "Ước mơ (bề mặt -> cảm xúc -> tương lai)",
-    "ly_le": "Lý lẽ / chi tiết story bổ trợ",
-    "luan_diem_cung_co": "Bằng chứng củng cố (chỉ ghi nếu có thật từ nguồn/ghi chú; nếu không có ghi 'Chưa có bằng chứng trong nguồn')",
+    "y_tuong_2w": "Cách chuyển tinh thần cảm hứng này thành nội dung riêng của 2W",
+    "bang_chung_goi_y": "2W nên chuẩn bị bằng chứng/chi tiết gì (feedback thật, cận texture, hậu trường...) hoặc 'Chưa cần bằng chứng'",
     "san_pham": "Sản phẩm/tính năng liên quan (bánh lẻ 29k, Duo 55k, Signature 99k, ủ lạnh 18h, mẻ nhỏ 18 cái/ngày, lời nhắn viết tay)",
     "tone": "Tone of voice ngắn gọn phù hợp bài này"
   },
-  "visual_cue": "Cách trình bày; ghi rõ [Từ nguồn] hay [Gợi ý AI] cho từng ý",
+  "visual_cue": "Gợi ý triển khai hình ảnh cho 2W: bố cục, tông màu, ánh sáng, đạo cụ, kiểu chữ (2-3 câu)",
   "hooks": [
     {
       "type": "Chọn 1 trong: ${HOOK_TYPES.join(" | ")}",
@@ -548,13 +545,13 @@ Trả về JSON tiếng Việt:
   ],
   "cta": "CTA mềm đúng giọng 2W và khớp Pillar/Goal",
   "cta_note": "Ghi chú nếu CTA là chủ đích bán hàng dù Pillar lifestyle, hoặc để trống",
-  "checklist": ["Chỉ tư liệu/đạo cụ/góc chụp - không có việc vận hành"],
-  "timing_note": "Cảnh báo mùa vụ/ngày đăng nếu có, hoặc để trống"
+  "checklist": ["Chỉ tư liệu/đạo cụ/góc chụp"],
+  "timing_note": "Cảnh báo mùa vụ/ngày đăng hoặc gợi ý xoay hướng, hoặc để trống"
 }
 
 Yêu cầu thêm:
 - 3 hook phải khác loại nhau.
-- Không bịa giá/số liệu ngoài dữ liệu 2W ở trên.
+- Giá/số liệu chỉ dùng dữ liệu 2W ở trên.
 
 Cảm hứng đầu vào:
 - Tóm tắt: ${item.summary || ""}
@@ -563,7 +560,7 @@ Cảm hứng đầu vào:
 - Mục tiêu: ${item.goal || ""}
 - Visual vibe: ${item.visual_vibe || ""}
 - Có ảnh thumbnail: ${item.thumb ? "Có" : "Không"}
-- Caption gốc: ${(item.text || "").slice(0,900)}
+- Caption gốc (nếu có): ${(item.text || "").slice(0,900)}
 - Ghi chú: ${item.note || ""}`;
 
   const raw = await callGemini(prompt, item.thumb || "", true);
@@ -650,16 +647,16 @@ function briefToMarkdown(item, b){
   L.push("");
 
   L.push(`## 3. Sơ chế nguyên liệu`);
-  L.push(`- **Tệp KH 20/80 liên quan:** ${b.nguyen_lieu?.tep_kh || "—"}`);
+  L.push(`- **Tệp KH 20/80:** ${b.nguyen_lieu?.tep_kh || "—"}`);
   L.push(`- **Nỗi đau:** ${b.nguyen_lieu?.noi_dau || "—"}`);
   L.push(`- **Ước mơ:** ${b.nguyen_lieu?.uoc_mo || "—"}`);
-  L.push(`- **Lý lẽ / chi tiết story bổ trợ:** ${b.nguyen_lieu?.ly_le || "—"}`);
-  L.push(`- **Luận điểm củng cố:** ${b.nguyen_lieu?.luan_diem_cung_co || "—"}`);
-  L.push(`- **Sản phẩm/tính năng liên quan:** ${b.nguyen_lieu?.san_pham || "—"}`);
+  L.push(`- **Ý tưởng cho 2W:** ${b.nguyen_lieu?.y_tuong_2w || b.nguyen_lieu?.ly_le || "—"}`);
+  L.push(`- **Bằng chứng gợi ý:** ${b.nguyen_lieu?.bang_chung_goi_y || b.nguyen_lieu?.luan_diem_cung_co || "—"}`);
+  L.push(`- **Sản phẩm/tính năng:** ${b.nguyen_lieu?.san_pham || "—"}`);
   L.push(`- **Tone of voice:** ${b.nguyen_lieu?.tone || "—"}`);
   L.push("");
 
-  L.push(`## 4. Cách trình bày dễ hình dung (Visual Cue)`);
+  L.push(`## 4. Gợi ý triển khai hình ảnh (Visual Cue)`);
   L.push(b.visual_cue || "—");
   L.push("");
 
@@ -727,9 +724,9 @@ function briefToRawInput(item, b){
   L.push(`Nguồn: ${item.url || "—"}`);
   L.push("");
 
-  L.push("=== NGUYÊN LIỆU AI (dán vào toggle) ===");
-  if(b.timing_note) L.push(`[CẢNH BÁO THỜI ĐIỂM] ${b.timing_note}`);
-  if(b.formula_warning) L.push(`[CẢNH BÁO CÔNG THỨC] ${b.formula_warning}`);
+  L.push("=== Ý TƯỞNG & NGUYÊN LIỆU (dán vào toggle) ===");
+  if(b.timing_note) L.push(`[LƯU Ý THỜI ĐIỂM] ${b.timing_note}`);
+  if(b.formula_warning) L.push(`[LƯU Ý CÔNG THỨC] ${b.formula_warning}`);
   if(b.cta_note) L.push(`[GHI CHÚ CTA] ${b.cta_note}`);
   if(b.timing_note || b.formula_warning || b.cta_note) L.push("");
 
@@ -749,13 +746,13 @@ function briefToRawInput(item, b){
   L.push(`Tệp KH 20/80: ${b.nguyen_lieu?.tep_kh || "—"}`);
   L.push(`Nỗi đau: ${b.nguyen_lieu?.noi_dau || "—"}`);
   L.push(`Ước mơ: ${b.nguyen_lieu?.uoc_mo || "—"}`);
-  L.push(`Lý lẽ / story: ${b.nguyen_lieu?.ly_le || "—"}`);
-  L.push(`Luận điểm củng cố: ${b.nguyen_lieu?.luan_diem_cung_co || "—"}`);
+  L.push(`Ý tưởng cho 2W: ${b.nguyen_lieu?.y_tuong_2w || b.nguyen_lieu?.ly_le || "—"}`);
+  L.push(`Bằng chứng gợi ý: ${b.nguyen_lieu?.bang_chung_goi_y || b.nguyen_lieu?.luan_diem_cung_co || "—"}`);
   L.push(`Sản phẩm/tính năng: ${b.nguyen_lieu?.san_pham || "—"}`);
   L.push(`Tone of voice: ${b.nguyen_lieu?.tone || "—"}`);
   L.push("");
 
-  L.push("[VISUAL CUE]");
+  L.push("[VISUAL CUE CHO 2W]");
   L.push(b.visual_cue || "—");
   L.push("");
 
