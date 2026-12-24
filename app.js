@@ -5,6 +5,10 @@ import {getFirestore,collection,doc,addDoc,updateDoc,deleteDoc,onSnapshot,query,
 import {getAI,getGenerativeModel,GoogleAIBackend} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-ai.js";
 import {firebaseConfig,RECAPTCHA_KEY,MY_EMAIL,MODEL} from "./config.js";
 
+/* =========================================================
+   1. HẰNG SỐ & DANH MỤC CHUẨN THEO NOTION CỦA 2W
+   ========================================================= */
+
 const PILLARS = {
   "Product & Sensory":"#5b9a68",
   "BTS / Craft / R&D":"#96684a",
@@ -26,6 +30,7 @@ const DEFAULT_MIX = {
   "Community, Social Proof & UGC": 5,
   "Promotion, Loyalty & Customer Care": 5
 };
+
 const GOALS = [
   "Reach / Awareness",
   "Interest / Engagement",
@@ -34,6 +39,45 @@ const GOALS = [
   "Retention",
   "Advocacy"
 ];
+
+const FORMATS = [
+  "Ảnh đơn",
+  "Carousel",
+  "Video ngắn / Reel / TikTok",
+  "Story",
+  "Chữ / Blog / Thread",
+  "Khác"
+];
+
+const ANGLES = [
+  "Logic + Data",
+  "Uy tín",
+  "Ẩn dụ (metaphor)",
+  "Copy math",
+  "Storytelling"
+];
+
+const FORMULAS = [
+  "PAS",
+  "AIDA",
+  "BAS",
+  "Story → Problem → Solution → Social Proof → Action",
+  "Educate",
+  "Handle objection"
+];
+
+const HOOK_TYPES = [
+  "Câu hỏi",
+  "Thú nhận / kể thật",
+  "So sánh / đối lập",
+  "Con số / dữ kiện",
+  "Cảnh gây tò mò",
+  "Câu chuyện"
+];
+
+/* =========================================================
+   2. KHỞI TẠO FIREBASE & TRẠNG THÁI
+   ========================================================= */
 
 const app = initializeApp(firebaseConfig);
 initializeAppCheck(app,{
@@ -47,91 +91,38 @@ const ai = getAI(app,{backend:new GoogleAIBackend()});
 const jsonConfig = {responseMimeType:"application/json"};
 
 const $ = id => document.getElementById(id);
+
 let allItems = [];
 let editingId = null;
 let contentMasterText = "";
 let mixTargets = {};
 let currentBriefItem = null;
 
-// ---------- TABS ----------
-document.querySelectorAll(".tab").forEach(btn=>{
-  btn.onclick = ()=>{
-    document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
-    $("tab-vault").hidden = btn.dataset.tab !== "vault";
-    $("tab-mix").hidden = btn.dataset.tab !== "mix";
-    $("tab-settings").hidden = btn.dataset.tab !== "settings";
-    if(btn.dataset.tab === "mix") renderMix();
-  };
-});
+/* =========================================================
+   3. TIỆN ÍCH CHUNG
+   ========================================================= */
 
-// ---------- FILL FILTERS ----------
-function fillSelect(el, options){
-  el.replaceChildren();
-  for(const [v,l] of options) el.add(new Option(l,v));
-}
-fillSelect($("fp"), [["","Tất cả Pillar"], ...PILLAR_KEYS.map(p=>[p,p])]);
-fillSelect($("fg"), [["","Tất cả Mục tiêu"], ...GOALS.map(g=>[g,g])]);
-$("fp").onchange = $("fg").onchange = $("fn").onchange = render;
-$("search").oninput = render;
-$("resetFilters").onclick = ()=>{
-  $("fp").value=""; $("fg").value=""; $("fn").value=""; $("search").value=""; render();
-};
-
-// ---------- AUTH ----------
-$("login").onclick = ()=> signInWithPopup(auth,new GoogleAuthProvider());
-$("logout").onclick = ()=> signOut(auth);
-onAuthStateChanged(auth, user=>{
-  const ok = user?.email === MY_EMAIL;
-  $("app").hidden = !ok;
-  $("login").hidden = ok;
-  $("logout").hidden = !ok;
-  if(ok){
-    onSnapshot(query(itemsCol,orderBy("created","desc")), snap=>{
-      allItems = snap.docs.map(d=>({id:d.id,...d.data()}));
-      render();
-      updateStats();
-      renderMix();
-    }, err=> $("msg").textContent = "Không tải được: " + err.message);
-    loadConfigs();
-  }
-});
-
-// ---------- CONFIGS ----------
-async function loadConfigs(){
-  try{
-    const master = await getDoc(doc(db,"config","content_master"));
-    if(master.exists()) {
-      contentMasterText = master.data().text || "";
-      $("contentMaster").value = contentMasterText;
-    }
-    const mix = await getDoc(doc(db,"config","mix_target"));
-    if(mix.exists() && mix.data().targets){
-      mixTargets = mix.data().targets;
-    }else{
-      // Mặc định theo tỷ trọng Content Pillars trên Notion (tổng 97%)
-      mixTargets = { ...DEFAULT_MIX };
-    }
-    renderMix();
-  }catch(err){ console.warn("loadConfigs", err); }
+function escapeHtml(s){
+  return String(s||"").replace(/[&<>"']/g, m=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[m]));
 }
 
-$("saveMaster").onclick = async ()=>{
-  $("masterMsg").textContent = "Đang lưu...";
-  try{
-    contentMasterText = $("contentMaster").value.trim();
-    await setDoc(doc(db,"config","content_master"), {text:contentMasterText, updated:Date.now()});
-    $("masterMsg").textContent = "Đã lưu Content Master.";
-  }catch(err){ $("masterMsg").textContent = "Lỗi: " + err.message; }
-};
-
-// ---------- HELPERS ----------
 function safeJson(text){
-  const s = String(text||"").trim().replace(/^```json\s*/i,"").replace(/^```\s*/i,"").replace(/```$/,"").trim();
+  const s = String(text||"").trim()
+    .replace(/^```json\s*/i,"")
+    .replace(/^```\s*/i,"")
+    .replace(/```$/,"")
+    .trim();
   return JSON.parse(s);
 }
 
-// Nén ảnh thành thumbnail base64 (~40-80KB)
+function fillSelect(el, options){
+  if(!el) return;
+  el.replaceChildren();
+  for(const [v,l] of options) el.add(new Option(l,v));
+}
+
 function compressImage(file, maxDim=560, quality=0.72){
   return new Promise((resolve,reject)=>{
     const img = new Image();
@@ -143,8 +134,7 @@ function compressImage(file, maxDim=560, quality=0.72){
         else if(h >= w && h > maxDim){ w = Math.round(w * maxDim / h); h = maxDim; }
         const canvas = document.createElement("canvas");
         canvas.width = w; canvas.height = h;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img,0,0,w,h);
+        canvas.getContext("2d").drawImage(img,0,0,w,h);
         resolve(canvas.toDataURL("image/jpeg", quality));
       };
       img.onerror = reject;
@@ -155,64 +145,132 @@ function compressImage(file, maxDim=560, quality=0.72){
   });
 }
 
+function masterContext(){
+  return contentMasterText
+    ? `Content Master của thương hiệu 2weet World:\n${contentMasterText}`
+    : `Thương hiệu: 2weet World – tiệm cookies thủ công mẻ nhỏ ở Quận 6, TP.HCM. Bột ủ lạnh 18h, nướng tối đa 18 cái/ngày. Cookie mềm, ngọt dịu, không ngấy. Phong cách gần gũi, chân thật, nâng niu. Không dùng claim "healthy", "ít đường", "free-from", "guilt-free".`;
+}
+
+/* =========================================================
+   4. TAB & BỘ LỌC
+   ========================================================= */
+
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const tab = btn.dataset.tab;
+    $("tab-vault").hidden = tab !== "vault";
+    $("tab-mix").hidden = tab !== "mix";
+    $("tab-settings").hidden = tab !== "settings";
+    if(tab === "mix") renderMix();
+  };
+});
+
+fillSelect($("fp"), [["","Tất cả Pillar"], ...PILLAR_KEYS.map(p=>[p,p])]);
+fillSelect($("fg"), [["","Tất cả Mục tiêu"], ...GOALS.map(g=>[g,g])]);
+
+$("fp").onchange = $("fg").onchange = $("fn").onchange = render;
+$("search").oninput = render;
+$("resetFilters").onclick = ()=>{
+  $("fp").value=""; $("fg").value=""; $("fn").value=""; $("search").value="";
+  render();
+};
+
+/* =========================================================
+   5. ĐĂNG NHẬP & CẤU HÌNH
+   ========================================================= */
+
+$("login").onclick = ()=> signInWithPopup(auth,new GoogleAuthProvider());
+$("logout").onclick = ()=> signOut(auth);
+
+onAuthStateChanged(auth, user=>{
+  const ok = user?.email === MY_EMAIL;
+  $("app").hidden = !ok;
+  $("login").hidden = ok;
+  $("logout").hidden = !ok;
+
+  if(ok){
+    onSnapshot(
+      query(itemsCol, orderBy("created","desc")),
+      snap=>{
+        allItems = snap.docs.map(d=>({id:d.id, ...d.data()}));
+        render();
+        updateStats();
+        renderMix();
+      },
+      err=> { $("msg").textContent = "Không tải được: " + err.message; }
+    );
+    loadConfigs();
+  }
+});
+
+async function loadConfigs(){
+  try{
+    const master = await getDoc(doc(db,"config","content_master"));
+    if(master.exists()){
+      contentMasterText = master.data().text || "";
+      $("contentMaster").value = contentMasterText;
+    }
+    const mix = await getDoc(doc(db,"config","mix_target"));
+    if(mix.exists() && mix.data().targets){
+      mixTargets = mix.data().targets;
+    }else{
+      mixTargets = { ...DEFAULT_MIX };
+    }
+    renderMix();
+  }catch(err){
+    console.warn("loadConfigs", err);
+  }
+}
+
+$("saveMaster").onclick = async ()=>{
+  $("masterMsg").textContent = "Đang lưu...";
+  try{
+    contentMasterText = $("contentMaster").value.trim();
+    await setDoc(doc(db,"config","content_master"), {
+      text: contentMasterText,
+      updated: Date.now()
+    });
+    $("masterMsg").textContent = "Đã lưu Content Master.";
+  }catch(err){
+    $("masterMsg").textContent = "Lỗi: " + err.message;
+  }
+};
+
+/* =========================================================
+   6. FORM LƯU CẢM HỨNG
+   ========================================================= */
+
 $("img").onchange = async ()=>{
   const file = $("img").files[0];
   const prev = $("imgPreview");
-  if(!file){ prev.style.display="none"; prev.src=""; return; }
+  if(!file){
+    prev.style.display = "none";
+    prev.src = "";
+    return;
+  }
   try{
     const dataUrl = await compressImage(file);
     prev.src = dataUrl;
     prev.style.display = "block";
-  }catch(e){ prev.style.display="none"; }
+  }catch(e){
+    prev.style.display = "none";
+  }
 };
 
-function masterContext(){
-  return contentMasterText
-    ? `Content Master của thương hiệu 2weet World:\n${contentMasterText}`
-    : `Thương hiệu: 2weet World – tiệm cookies thủ công, phong cách gần gũi, chân thật, chú trọng nguyên liệu và trải nghiệm thưởng thức.`;
-}
+$("cancelEdit").onclick = ()=>{
+  editingId = null;
+  $("form").reset();
+  $("imgPreview").style.display = "none";
+  $("formTitle").textContent = "Thêm cảm hứng";
+  $("cancelEdit").hidden = true;
+  $("msg").textContent = "";
+};
 
-// ---------- AI CLASSIFY (tự chạy sau khi lưu) ----------
-async function classifyItem(data, thumb){
-  const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
-  const prompt = `Bạn là content strategist cho 2weet World.
-${masterContext()}
-
-Phân tích bài tham khảo người dùng lưu dưới đây (dựa trên caption và ảnh nếu có). Trả về JSON tiếng Việt:
-{
-  "summary": "Tóm tắt ý chính 1 câu ngắn",
-  "pillar": "Chọn 1 trong: ${PILLAR_KEYS.join(" | ")}",
-  "pillar_reason": "1 câu ngắn vì sao xếp vào pillar này",
-  "goal": "Chọn 1 trong: ${GOALS.join(" | ")}",
-  "goal_reason": "1 câu ngắn vì sao thuộc mục tiêu này",
-  "format": "Ảnh đơn | Carousel | Video ngắn / Reel / TikTok | Story | Chữ / Blog / Thread | Khác",
-  "visual_vibe": "Mô tả ngắn phong cách trình bày/thị giác: màu sắc, bố cục, ánh sáng, đạo cụ, kiểu ảnh (1-2 câu) để người dùng dễ hình dung"
-}
-
-Caption / nội dung:
-${data.text || "(Không có caption, chỉ có ảnh/link)"}
-
-Ghi chú:
-${data.note || "(Không có)"}
-
-Link:
-${data.url || "(Không có)"}`;
-
-  const parts = [prompt];
-  if(thumb){
-    const base64 = thumb.split(",")[1];
-    parts.push({ inlineData:{ data:base64, mimeType:"image/jpeg" } });
-  }
-  const res = await model.generateContent(parts);
-  const parsed = safeJson(res.response.text());
-  if(!PILLARS[parsed.pillar]) parsed.pillar = "";
-  if(!GOALS.includes(parsed.goal)) parsed.goal = "";
-  return parsed;
-}
-
-// ---------- SUBMIT ----------
 $("form").onsubmit = async (e)=>{
   e.preventDefault();
+
   const url = $("url").value.trim();
   const text = $("text").value.trim();
   const note = $("note").value.trim();
@@ -250,6 +308,7 @@ $("form").onsubmit = async (e)=>{
         sent_to_notion: false
       });
     }
+
     editingId = null;
     e.target.reset();
     $("imgPreview").style.display = "none";
@@ -259,12 +318,10 @@ $("form").onsubmit = async (e)=>{
     if(text || thumb){
       $("msg").textContent = "Đã lưu. AI đang phân tích...";
       try{
-        const aiData = await classifyItem({url,text,note}, thumb);
-        const update = { ...aiData };
-        // Tôn trọng lựa chọn tay nếu có
-        if(manualPillar) update.pillar = manualPillar;
-        if(manualGoal) update.goal = manualGoal;
-        await updateDoc(ref, update);
+        const aiData = await classifyItem({url, text, note}, thumb);
+        if(manualPillar) aiData.pillar = manualPillar;
+        if(manualGoal) aiData.goal = manualGoal;
+        await updateDoc(ref, aiData);
         $("msg").textContent = "Đã lưu và phân loại xong.";
       }catch(err){
         $("msg").textContent = "Đã lưu nhưng AI chưa phân loại được: " + err.message;
@@ -275,23 +332,67 @@ $("form").onsubmit = async (e)=>{
   }catch(err){
     $("msg").textContent = "Chưa lưu được: " + err.message;
   }
+
   $("save").disabled = false;
 };
 
-$("cancelEdit").onclick = ()=>{
-  editingId = null;
-  $("form").reset();
-  $("imgPreview").style.display = "none";
-  $("formTitle").textContent = "Thêm cảm hứng";
-  $("cancelEdit").hidden = true;
-  $("msg").textContent = "";
-};
+/* =========================================================
+   7. AI: PHÂN LOẠI CẢM HỨNG
+   ========================================================= */
 
-// ---------- RE-CLASSIFY ----------
+async function classifyItem(data, thumb){
+  const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
+
+  const prompt = `Bạn là content strategist cho 2weet World.
+${masterContext()}
+Lưu ý bắt buộc: Không dùng các từ "healthy", "ít đường", "guilt-free", "free-from" vì 2W đã bỏ các claim này từ 13/12. Nếu bài gốc nhắc tới, ghi chú rõ đó là claim không áp dụng cho 2W.
+
+Phân tích bài tham khảo người dùng lưu dưới đây (dựa trên caption và ảnh nếu có). Trả về JSON tiếng Việt:
+{
+  "summary": "Tóm tắt ý chính 1 câu ngắn",
+  "pillar": "Chọn 1 trong: ${PILLAR_KEYS.join(" | ")}",
+  "pillar_reason": "1 câu ngắn vì sao xếp vào pillar này",
+  "goal": "Chọn 1 trong: ${GOALS.join(" | ")}",
+  "goal_reason": "1 câu ngắn vì sao thuộc mục tiêu này",
+  "format": "Chọn 1 trong: ${FORMATS.join(" | ")}",
+  "visual_vibe": "Mô tả ngắn phong cách trình bày/thị giác: màu sắc, bố cục, ánh sáng, đạo cụ, kiểu ảnh (1-2 câu) để người dùng dễ hình dung"
+}
+
+Caption / nội dung:
+${data.text || "(Không có caption, chỉ có ảnh/link)"}
+
+Ghi chú:
+${data.note || "(Không có)"}
+
+Link:
+${data.url || "(Không có)"}`;
+
+  const parts = [prompt];
+  if(thumb){
+    parts.push({ inlineData:{ data: thumb.split(",")[1], mimeType:"image/jpeg" } });
+  }
+
+  const res = await model.generateContent(parts);
+  const parsed = safeJson(res.response.text());
+
+  if(!PILLARS[parsed.pillar]) parsed.pillar = "";
+  if(!GOALS.includes(parsed.goal)) parsed.goal = "";
+  if(!FORMATS.includes(parsed.format)) parsed.format = "";
+  if(!parsed.pillar_reason) parsed.pillar_reason = "";
+  if(!parsed.goal_reason) parsed.goal_reason = "";
+  if(!parsed.visual_vibe) parsed.visual_vibe = "";
+
+  return parsed;
+}
+
 async function reclassify(item){
   $("msg").textContent = "AI đang phân tích lại...";
   try{
-    const aiData = await classifyItem({url:item.url||"", text:item.text||"", note:item.note||""}, item.thumb||"");
+    const aiData = await classifyItem({
+      url: item.url || "",
+      text: item.text || "",
+      note: item.note || ""
+    }, item.thumb || "");
     await updateDoc(doc(itemsCol,item.id), aiData);
     $("msg").textContent = "Đã phân tích lại.";
   }catch(err){
@@ -299,70 +400,196 @@ async function reclassify(item){
   }
 }
 
-// ---------- QUICK BRIEF ----------
+/* =========================================================
+   8. AI: QUICK BRIEF (FOUNDATION BRIEF THEO FORM NOTION)
+   ========================================================= */
+
 async function generateQuickBrief(item){
   const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
+
   const prompt = `Bạn là content strategist cho 2weet World.
 ${masterContext()}
 Lưu ý bắt buộc khi viết Quick Brief:
-- Hooks và CTA phải đúng giọng 2W: ấm áp, thật thà, CTA mềm; không giục mua, không xưng "em", không dùng từ teen ("gạu gọ", "chời ơi"...).
+- Giọng 2W ấm áp, thật thà, CTA mềm; không giục mua, không xưng "em", không dùng từ teen.
 - Không tả bánh hời hợt kiểu "rất ngon, ngọt thanh, béo ngậy"; hãy gợi texture, âm thanh khi cắn, ánh sáng tự nhiên.
 - Không dùng claim "healthy / ít đường / free-from".
-Từ cảm hứng đã lưu dưới đây, tạo một "Quick Brief" ngắn gọn để người dùng dán sang Notion làm tiếp. Không viết kịch bản quá dài.
-Trả về JSON tiếng Việt:
+- Không viết kịch bản từng slide hay timeline chi tiết; chỉ đưa nền tảng để người dùng tự phát triển trong Notion.
+
+Từ cảm hứng dưới đây, tạo một "Foundation Quick Brief" theo ĐÚNG cấu trúc template Notion của 2W. Trả về JSON tiếng Việt:
 {
-  "insight": "Vì sao bài này hiệu quả / tâm lý khán giả (1-2 câu)",
-  "angle_2w": "Góc kể phù hợp cho 2W (1 câu)",
-  "visual_cue": "Cách trình bày dễ hình dung: bố cục, tông màu, đạo cụ, ánh sáng, kiểu overlay (2-3 câu)",
-  "hooks": ["3 câu hook ngắn khác kiểu: tò mò / nỗi đau / kể chuyện"],
-  "cta": "CTA gợi ý phù hợp",
-  "checklist": ["4-6 gạch đầu dòng tư liệu/hành động cần chuẩn bị để quay/chụp/viết"]
+  "muc_tieu": {
+    "who": "Viết cho ai, đang ở awareness level nào (1 câu)",
+    "goal": "CTA dẫn khách đi đâu: mua ngay / nhắn tin / lưu lại / theo dõi",
+    "objection": "Chọn 1 objection thường gặp phù hợp nhất mà bài này giải quyết (vd: shop xa/ship mắc, sợ không ngon, sợ đẹp mà dở, sợ ngọt gắt/ngấy, combo đắt/shop mới, chờ lâu...)",
+    "luan_diem": "1 niềm tin duy nhất cần cài vào đầu khách sau khi xem hết bài"
+  },
+  "angle": "Chọn đúng 1 trong: ${ANGLES.join(" | ")}",
+  "cong_thuc": "Chọn đúng 1 trong: ${FORMULAS.join(" | ")}",
+  "nguyen_lieu": {
+    "tep_kh": "Tệp KH 20/80 liên quan (vd: Minh Anh 27t văn phòng thèm ngọt 14-16h / Gia Hân 21t Gen Z mua lẻ chụp ảnh / người mua quà)",
+    "noi_dau": "Nỗi đau (bề mặt -> cảm xúc -> hệ quả sâu)",
+    "uoc_mo": "Ước mơ (bề mặt -> cảm xúc -> tương lai)",
+    "ly_le": "Lý lẽ / chi tiết story bổ trợ",
+    "luan_diem_cung_co": "Bằng chứng củng cố (số liệu, testimonial, câu chuyện, lời từ chối nhỏ đã giải quyết)",
+    "san_pham": "Sản phẩm/tính năng liên quan (bánh lẻ 29k, Duo 55k, Signature 99k, ủ lạnh 18h, mẻ nhỏ 18 cái/ngày, lời nhắn viết tay...)",
+    "tone": "Tone of voice ngắn gọn phù hợp bài này"
+  },
+  "visual_cue": "Cách trình bày dễ hình dung: bố cục, tông màu, ánh sáng, đạo cụ, kiểu chữ (2-3 câu)",
+  "hooks": [
+    {
+      "type": "Chọn 1 trong: ${HOOK_TYPES.join(" | ")}",
+      "text": "Câu hook cụ thể"
+    }
+  ],
+  "cta": "CTA mềm đúng giọng 2W (không giục mua)",
+  "checklist": ["3-5 gạch đầu dòng tư liệu/hình ảnh cần chuẩn bị"]
 }
 
-Cảm hứng:
+Yêu cầu thêm:
+- Trong "hooks", đưa ra 3 hook với 3 loại KHÁC NHAU (ưu tiên các loại hợp nhất với bài này).
+- Objection và sản phẩm phải khớp với dữ liệu 2W ở trên, không bịa giá/số liệu cũ.
+
+Cảm hứng đầu vào:
 - Tóm tắt: ${item.summary || ""}
+- Format: ${item.format || "Không rõ"}
 - Pillar: ${item.pillar || ""}
+- Mục tiêu: ${item.goal || ""}
 - Visual vibe: ${item.visual_vibe || ""}
 - Caption gốc: ${(item.text || "").slice(0,900)}
 - Ghi chú: ${item.note || ""}`;
 
   const parts = [prompt];
   if(item.thumb){
-    parts.push({ inlineData:{ data:item.thumb.split(",")[1], mimeType:"image/jpeg" } });
+    parts.push({ inlineData:{ data: item.thumb.split(",")[1], mimeType:"image/jpeg" } });
   }
+
   const res = await model.generateContent(parts);
   const parsed = safeJson(res.response.text());
+
+  if(!parsed.muc_tieu) parsed.muc_tieu = {};
+  if(!parsed.nguyen_lieu) parsed.nguyen_lieu = {};
   if(!Array.isArray(parsed.hooks)) parsed.hooks = [];
   if(!Array.isArray(parsed.checklist)) parsed.checklist = [];
+
+  // Chuẩn hoá hooks: nếu AI trả string thì bọc lại
+  parsed.hooks = parsed.hooks.map(h=>{
+    if(typeof h === "string") return { type: "Câu hỏi", text: h };
+    return { type: h.type || "Câu chuyện", text: h.text || "" };
+  });
+
   return parsed;
 }
 
-function briefToMarkdown(item, b){
-  const lines = [];
-  lines.push(`# Quick Brief – ${item.summary || "Cảm hứng 2W"}`);
-  lines.push(`**Pillar:** ${item.pillar || "—"}  |  **Mục tiêu:** ${item.goal || "—"}`);
-  lines.push("");
-  lines.push(`## Insight`);
-  lines.push(b.insight || "—");
-  lines.push("");
-  lines.push(`## Góc kể cho 2W`);
-  lines.push(b.angle_2w || "—");
-  lines.push("");
-  lines.push(`## Cách trình bày (Visual Cue)`);
-  lines.push(b.visual_cue || "—");
-  lines.push("");
-  lines.push(`## 3 Hook gợi ý`);
-  (b.hooks||[]).forEach((h,i)=> lines.push(`${i+1}. ${h}`));
-  lines.push("");
-  lines.push(`## CTA`);
-  lines.push(b.cta || "—");
-  lines.push("");
-  lines.push(`## Checklist tư liệu cần chuẩn bị`);
-  (b.checklist||[]).forEach(c=> lines.push(`- [ ] ${c}`));
-  lines.push("");
-  if(item.url) lines.push(`**Link gốc:** ${item.url}`);
-  return lines.join("\n");
+/* =========================================================
+   9. XUẤT BRIEF SANG MARKDOWN (CHO NOTION)
+   ========================================================= */
+
+function isNewBrief(b){
+  return b && (b.muc_tieu || b.nguyen_lieu);
 }
+
+function briefToMarkdown(item, b){
+  if(!b) return "";
+
+  // Fallback cho brief cũ (schema cũ: insight, angle_2w, visual_cue, hooks dạng string)
+  if(!isNewBrief(b)){
+    const lines = [];
+    lines.push(`# Quick Brief – ${item.summary || "Cảm hứng 2W"}`);
+    lines.push(`**Pillar:** ${item.pillar || "—"} | **Mục tiêu:** ${item.goal || "—"}`);
+    lines.push("");
+    lines.push(`## Insight`);
+    lines.push(b.insight || "—");
+    lines.push("");
+    lines.push(`## Góc kể cho 2W`);
+    lines.push(b.angle_2w || "—");
+    lines.push("");
+    lines.push(`## Cách trình bày (Visual Cue)`);
+    lines.push(b.visual_cue || "—");
+    lines.push("");
+    lines.push(`## 3 Hook gợi ý`);
+    (b.hooks || []).forEach((h,i)=>{
+      const text = typeof h === "string" ? h : (h.text || "");
+      const type = typeof h === "string" ? "" : (h.type ? `[${h.type}] ` : "");
+      lines.push(`${i+1}. ${type}${text}`);
+    });
+    lines.push("");
+    lines.push(`## CTA`);
+    lines.push(b.cta || "—");
+    lines.push("");
+    lines.push(`## Checklist tư liệu cần chuẩn bị`);
+    (b.checklist || []).forEach(c=> lines.push(`- [ ] ${c}`));
+    if(item.url) lines.push(`\n**Link gốc:** ${item.url}`);
+    return lines.join("\n");
+  }
+
+  // Brief mới theo form Notion
+  const L = [];
+  L.push(`# Quick Brief – ${item.summary || "Cảm hứng 2W"}`);
+  L.push(`**Pillar:** ${item.pillar || "—"} | **Mục tiêu:** ${item.goal || "—"} | **Format:** ${item.format || "—"}`);
+  if(item.url) L.push(`**Nguồn:** ${item.url}`);
+  L.push("");
+
+  L.push(`## 1. Mục tiêu`);
+  L.push(`- **Who:** ${b.muc_tieu?.who || "—"}`);
+  L.push(`- **Goal:** ${b.muc_tieu?.goal || "—"}`);
+  L.push(`- **Objection giải quyết:** ${b.muc_tieu?.objection || "—"}`);
+  L.push(`- **Luận điểm duy nhất:** ${b.muc_tieu?.luan_diem || "—"}`);
+  L.push("");
+
+  L.push(`## 2. Chọn angle & công thức trình bày`);
+  L.push(`- **Angle:** ${b.angle || "—"}`);
+  L.push(`- **Công thức:** ${b.cong_thuc || "—"}`);
+  L.push("");
+
+  L.push(`## 3. Sơ chế nguyên liệu`);
+  L.push(`- **Tệp KH 20/80 liên quan:** ${b.nguyen_lieu?.tep_kh || "—"}`);
+  L.push(`- **Nỗi đau (bề mặt → cảm xúc → hệ quả sâu):** ${b.nguyen_lieu?.noi_dau || "—"}`);
+  L.push(`- **Ước mơ (bề mặt → cảm xúc → tương lai):** ${b.nguyen_lieu?.uoc_mo || "—"}`);
+  L.push(`- **Lý lẽ / chi tiết story bổ trợ:** ${b.nguyen_lieu?.ly_le || "—"}`);
+  L.push(`- **Luận điểm củng cố:** ${b.nguyen_lieu?.luan_diem_cung_co || "—"}`);
+  L.push(`- **Sản phẩm/tính năng liên quan:** ${b.nguyen_lieu?.san_pham || "—"}`);
+  L.push(`- **Tone of voice:** ${b.nguyen_lieu?.tone || "—"}`);
+  L.push("");
+
+  L.push(`## 4. Cách trình bày dễ hình dung (Visual Cue)`);
+  L.push(b.visual_cue || "—");
+  L.push("");
+
+  L.push(`## 5. Gợi ý Hook theo loại`);
+  if(Array.isArray(b.hooks) && b.hooks.length){
+    b.hooks.forEach((h, idx)=>{
+      if(typeof h === "string"){
+        L.push(`${idx+1}. ${h}`);
+      }else{
+        L.push(`${idx+1}. **[${h.type || "Hook"}]** ${h.text || ""}`);
+      }
+    });
+  }else{
+    L.push("—");
+  }
+  L.push("");
+
+  L.push(`## 6. CTA gợi ý`);
+  L.push(b.cta || "—");
+  L.push("");
+
+  if(Array.isArray(b.checklist) && b.checklist.length){
+    L.push(`## Checklist tư liệu cần chuẩn bị`);
+    b.checklist.forEach(c=> L.push(`- [ ] ${c}`));
+    L.push("");
+  }
+
+  if(item.note){
+    L.push(`## Ghi chú cá nhân`);
+    L.push(item.note);
+  }
+
+  return L.join("\n");
+}
+
+/* =========================================================
+   10. HIỂN THỊ MODAL BRIEF
+   ========================================================= */
 
 function openBriefModal(item, brief){
   currentBriefItem = item;
@@ -370,42 +597,58 @@ function openBriefModal(item, brief){
   const body = $("briefBody");
   body.replaceChildren();
 
-  const sections = [
-    ["Insight", brief.insight],
-    ["Góc kể cho 2W", brief.angle_2w],
-    ["Cách trình bày (Visual Cue)", brief.visual_cue],
-  ];
-  for(const [title, val] of sections){
-    const div = document.createElement("div");
-    div.className = "brief-section";
-    div.innerHTML = `<h4>${title}</h4><div>${escapeHtml(val || "—")}</div>`;
-    body.append(div);
+  // Với brief mới, hiển thị Markdown gọn để nhìn giống Notion
+  if(isNewBrief(brief)){
+    const pre = document.createElement("div");
+    pre.className = "mono";
+    pre.style.maxHeight = "60vh";
+    pre.style.overflow = "auto";
+    pre.textContent = briefToMarkdown(item, brief);
+    body.append(pre);
+  }else{
+    // Fallback render cho brief cũ
+    const sections = [
+      ["Insight", brief.insight],
+      ["Góc kể cho 2W", brief.angle_2w],
+      ["Cách trình bày (Visual Cue)", brief.visual_cue]
+    ];
+    for(const [title, val] of sections){
+      const div = document.createElement("div");
+      div.className = "brief-section";
+      div.innerHTML = `<h4>${escapeHtml(title)}</h4><div>${escapeHtml(val || "—")}</div>`;
+      body.append(div);
+    }
+
+    const hooksDiv = document.createElement("div");
+    hooksDiv.className = "brief-section";
+    hooksDiv.innerHTML = `<h4>3 Hook gợi ý</h4><ul>${
+      (brief.hooks || []).map(h=>{
+        const text = typeof h === "string" ? h : (h.text || "");
+        const type = typeof h === "string" ? "" : (h.type ? `[${h.type}] ` : "");
+        return `<li>${escapeHtml(type + text)}</li>`;
+      }).join("")
+    }</ul>`;
+    body.append(hooksDiv);
+
+    const ctaDiv = document.createElement("div");
+    ctaDiv.className = "brief-section";
+    ctaDiv.innerHTML = `<h4>CTA</h4><div>${escapeHtml(brief.cta || "—")}</div>`;
+    body.append(ctaDiv);
+
+    const checkDiv = document.createElement("div");
+    checkDiv.className = "brief-section";
+    checkDiv.innerHTML = `<h4>Checklist tư liệu</h4><ul>${
+      (brief.checklist || []).map(c=>`<li>☐ ${escapeHtml(c)}</li>`).join("")
+    }</ul>`;
+    body.append(checkDiv);
   }
-
-  const hooksDiv = document.createElement("div");
-  hooksDiv.className = "brief-section";
-  hooksDiv.innerHTML = `<h4>3 Hook gợi ý</h4><ul>${(brief.hooks||[]).map(h=>`<li>${escapeHtml(h)}</li>`).join("")}</ul>`;
-  body.append(hooksDiv);
-
-  const ctaDiv = document.createElement("div");
-  ctaDiv.className = "brief-section";
-  ctaDiv.innerHTML = `<h4>CTA</h4><div>${escapeHtml(brief.cta || "—")}</div>`;
-  body.append(ctaDiv);
-
-  const checkDiv = document.createElement("div");
-  checkDiv.className = "brief-section";
-  checkDiv.innerHTML = `<h4>Checklist tư liệu</h4><ul>${(brief.checklist||[]).map(c=>`<li>☐ ${escapeHtml(c)}</li>`).join("")}</ul>`;
-  body.append(checkDiv);
 
   $("briefCopyMsg").textContent = "";
   $("briefDlg").showModal();
 }
 
-function escapeHtml(s){
-  return String(s||"").replace(/[&<>"']/g, m=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-}
-
 $("briefClose").onclick = ()=> $("briefDlg").close();
+
 $("copyBriefMd").onclick = async ()=>{
   if(!currentBriefItem || !currentBriefItem.quick_brief) return;
   const md = briefToMarkdown(currentBriefItem, currentBriefItem.quick_brief);
@@ -422,11 +665,11 @@ async function createOrOpenBrief(item){
     openBriefModal(item, item.quick_brief);
     return;
   }
+
   $("msg").textContent = "AI đang tạo Quick Brief...";
   try{
     const brief = await generateQuickBrief(item);
-    await updateDoc(doc(itemsCol,item.id), { quick_brief: brief });
-    // cập nhật local ngay
+    await updateDoc(doc(itemsCol, item.id), { quick_brief: brief });
     item.quick_brief = brief;
     openBriefModal(item, brief);
     $("msg").textContent = "Đã tạo Quick Brief.";
@@ -435,7 +678,10 @@ async function createOrOpenBrief(item){
   }
 }
 
-// ---------- RENDER VAULT ----------
+/* =========================================================
+   11. RENDER KHO CẢM HỨNG
+   ========================================================= */
+
 function updateStats(){
   const total = allItems.length;
   const withBrief = allItems.filter(i=>i.quick_brief).length;
@@ -453,13 +699,16 @@ function render(){
   const n = $("fn").value;
   const kw = $("search").value.trim().toLowerCase();
 
-  let list = allItems.filter(item=>{
+  const list = allItems.filter(item=>{
     if(p && item.pillar !== p) return false;
     if(g && item.goal !== g) return false;
     if(n === "yes" && !item.sent_to_notion) return false;
     if(n === "no" && item.sent_to_notion) return false;
     if(kw){
-      const hay = [item.summary,item.visual_vibe,item.note,item.text,item.pillar,item.goal,item.url,item.pillar_reason,item.goal_reason].join(" ").toLowerCase();
+      const hay = [
+        item.summary, item.visual_vibe, item.note, item.text,
+        item.pillar, item.goal, item.url, item.pillar_reason, item.goal_reason
+      ].join(" ").toLowerCase();
       if(!hay.includes(kw)) return false;
     }
     return true;
@@ -467,6 +716,7 @@ function render(){
 
   const box = $("list");
   box.replaceChildren();
+
   if(!list.length){
     const div = document.createElement("div");
     div.className = "empty";
@@ -490,7 +740,9 @@ function render(){
 
     const title = document.createElement("strong");
     title.className = "title";
-    title.textContent = item.summary || item.note || (item.text ? item.text.slice(0,90) : (item.url || "Chưa có nội dung"));
+    title.textContent =
+      item.summary || item.note ||
+      (item.text ? item.text.slice(0,90) : (item.url || "Chưa có nội dung"));
     card.append(title);
 
     if(item.visual_vibe){
@@ -503,15 +755,34 @@ function render(){
 
     const badges = document.createElement("div");
     badges.className = "chips";
-    if(item.pillar){ const b=document.createElement("span"); b.className="badge"; b.style.borderColor=PILLARS[item.pillar]; b.textContent=item.pillar; badges.append(b); }
-    if(item.goal){ const b=document.createElement("span"); b.className="badge"; b.textContent=item.goal; badges.append(b); }
-    if(item.format){ const b=document.createElement("span"); b.className="badge"; b.textContent=item.format; badges.append(b); }
+    if(item.pillar){
+      const b = document.createElement("span");
+      b.className = "badge";
+      b.style.borderColor = PILLARS[item.pillar];
+      b.textContent = item.pillar;
+      badges.append(b);
+    }
+    if(item.goal){
+      const b = document.createElement("span");
+      b.className = "badge";
+      b.textContent = item.goal;
+      badges.append(b);
+    }
+    if(item.format){
+      const b = document.createElement("span");
+      b.className = "badge";
+      b.textContent = item.format;
+      badges.append(b);
+    }
     card.append(badges);
 
     if(item.pillar_reason || item.goal_reason){
       const r = document.createElement("div");
       r.className = "reason";
-      r.textContent = [item.pillar_reason ? "Pillar: "+item.pillar_reason : "", item.goal_reason ? "Mục tiêu: "+item.goal_reason : ""].filter(Boolean).join(" · ");
+      r.textContent = [
+        item.pillar_reason ? "Pillar: " + item.pillar_reason : "",
+        item.goal_reason ? "Mục tiêu: " + item.goal_reason : ""
+      ].filter(Boolean).join(" · ");
       card.append(r);
     }
 
@@ -525,13 +796,15 @@ function render(){
 
     if(item.url && /^https?:\/\//.test(item.url)){
       const a = document.createElement("a");
-      a.href = item.url; a.target = "_blank"; a.rel = "noopener";
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener";
       a.className = "muted";
       a.textContent = "Mở link gốc ↗";
       card.append(a);
     }
 
-    // Inline đổi pillar / goal
+    // Sửa nhanh Pillar / Mục tiêu
     const quickEdit = document.createElement("div");
     quickEdit.className = "row";
     quickEdit.style.marginTop = "4px";
@@ -576,7 +849,9 @@ function render(){
         try{
           await navigator.clipboard.writeText(briefToMarkdown(item, item.quick_brief));
           $("msg").textContent = "Đã copy Quick Brief dạng Markdown.";
-        }catch(e){ $("msg").textContent = "Không copy được."; }
+        }catch(e){
+          $("msg").textContent = "Không copy được.";
+        }
       };
       actions.append(copyBtn);
     }
@@ -584,7 +859,9 @@ function render(){
     const notionBtn = document.createElement("button");
     notionBtn.className = "ghost small";
     notionBtn.textContent = item.sent_to_notion ? "✓ Đã đưa Notion" : "Đánh dấu đã đưa Notion";
-    notionBtn.onclick = ()=> updateDoc(doc(itemsCol,item.id), { sent_to_notion: !item.sent_to_notion });
+    notionBtn.onclick = ()=> updateDoc(doc(itemsCol,item.id), {
+      sent_to_notion: !item.sent_to_notion
+    });
     actions.append(notionBtn);
 
     const reBtn = document.createElement("button");
@@ -625,23 +902,35 @@ function render(){
   }
 }
 
-// ---------- CONTENT MIX ----------
+/* =========================================================
+   12. CONTENT MIX
+   ========================================================= */
+
 function computeMix(){
   const counts = {};
-  PILLAR_KEYS.forEach(p=> counts[p]=0);
-  for(const i of allItems){ if(PILLARS[i.pillar]) counts[i.pillar]++; }
+  PILLAR_KEYS.forEach(p=> counts[p] = 0);
+
+  for(const i of allItems){
+    if(PILLARS[i.pillar]) counts[i.pillar]++;
+  }
+
   const total = allItems.length;
   const actual = {};
-  PILLAR_KEYS.forEach(p=> actual[p] = total ? Math.round((counts[p]/total)*1000)/10 : 0);
-  return {counts, actual, total};
+  PILLAR_KEYS.forEach(p=>{
+    actual[p] = total ? Math.round((counts[p]/total)*1000)/10 : 0;
+  });
+
+  return { counts, actual, total };
 }
 
 function renderMix(){
-  const {counts, actual, total} = computeMix();
+  const { counts, actual, total } = computeMix();
   const rows = $("mixRows");
+  if(!rows) return;
   rows.replaceChildren();
 
   let sum = 0;
+
   for(const p of PILLAR_KEYS){
     const t = Number(mixTargets[p]) || 0;
     sum += t;
@@ -652,16 +941,19 @@ function renderMix(){
     row.className = "bar-row";
 
     const label = document.createElement("div");
-    label.innerHTML = `<strong>${p}</strong><div class="muted">${counts[p]}/${total} bài</div>`;
+    label.innerHTML = `<strong>${escapeHtml(p)}</strong><div class="muted">${counts[p]}/${total} bài</div>`;
 
     const track = document.createElement("div");
     track.className = "bar-track";
+
     const fill = document.createElement("div");
     fill.className = "bar-actual";
     fill.style.width = Math.min(100, a) + "%";
+
     const targetMark = document.createElement("div");
     targetMark.className = "bar-target";
     targetMark.style.left = Math.min(100, t) + "%";
+
     track.append(fill, targetMark);
 
     const right = document.createElement("div");
@@ -677,7 +969,6 @@ function renderMix(){
 }
 
 function renderTargetInputs(){
-  // render inputs into a small form area if not present
   let box = $("mixTargetInputs");
   if(!box){
     box = document.createElement("div");
@@ -687,37 +978,51 @@ function renderTargetInputs(){
     $("mixRows").after(box);
   }
   box.replaceChildren();
+
   for(const p of PILLAR_KEYS){
     const lab = document.createElement("label");
     lab.className = "field";
     lab.textContent = p + " (%)";
+
     const inp = document.createElement("input");
     inp.type = "number";
-    inp.min = 0; inp.max = 100; inp.step = 1;
+    inp.min = 0;
+    inp.max = 100;
+    inp.step = 1;
     inp.value = mixTargets[p] ?? 0;
     inp.dataset.pillar = p;
-    inp.oninput = ()=>{ mixTargets[p] = Number(inp.value)||0; updateSumOnly(); };
+    inp.oninput = ()=>{
+      mixTargets[p] = Number(inp.value) || 0;
+      updateSumOnly();
+    };
+
     lab.append(inp);
     box.append(lab);
   }
 }
+
 function updateSumOnly(){
-  const sum = PILLAR_KEYS.reduce((s,p)=> s + (Number(mixTargets[p])||0), 0);
+  const sum = PILLAR_KEYS.reduce((s,p)=> s + (Number(mixTargets[p]) || 0), 0);
   $("mixSum").textContent = `Tổng mục tiêu: ${Math.round(sum*10)/10}% (nên ~100%)`;
 }
 
 $("saveTargets").onclick = async ()=>{
   $("mixMsg").textContent = "Đang lưu...";
   try{
-    // đọc lại từ inputs
     document.querySelectorAll("#mixTargetInputs input").forEach(inp=>{
-      mixTargets[inp.dataset.pillar] = Number(inp.value)||0;
+      mixTargets[inp.dataset.pillar] = Number(inp.value) || 0;
     });
-    await setDoc(doc(db,"config","mix_target"), {targets: mixTargets, updated: Date.now()});
+    await setDoc(doc(db,"config","mix_target"), {
+      targets: mixTargets,
+      updated: Date.now()
+    });
     $("mixMsg").textContent = "Đã lưu mục tiêu.";
     renderMix();
-  }catch(err){ $("mixMsg").textContent = "Lỗi: " + err.message; }
+  }catch(err){
+    $("mixMsg").textContent = "Lỗi: " + err.message;
+  }
 };
+
 $("loadNotionMix").onclick = async ()=>{
   mixTargets = { ...DEFAULT_MIX };
   renderMix();
@@ -725,37 +1030,49 @@ $("loadNotionMix").onclick = async ()=>{
     inp.value = mixTargets[inp.dataset.pillar] ?? 0;
   });
   try{
-    await setDoc(doc(db,"config","mix_target"), {targets: mixTargets, updated: Date.now()});
+    await setDoc(doc(db,"config","mix_target"), {
+      targets: mixTargets,
+      updated: Date.now()
+    });
     $("mixMsg").textContent = "Đã nạp và lưu tỷ trọng Notion (tổng 97%). Bạn có thể cộng thêm 3% vào 1 pillar nếu muốn đủ 100%.";
   }catch(err){
     $("mixMsg").textContent = "Đã nạp 97% vào form, chưa lưu Firestore được: " + err.message;
   }
 };
+
 $("resetEqual").onclick = ()=>{
-  const eq = Math.round((100/PILLAR_KEYS.length)*10)/10;
-  PILLAR_KEYS.forEach(p=> mixTargets[p]=eq);
+  const eq = Math.round((100 / PILLAR_KEYS.length) * 10) / 10;
+  PILLAR_KEYS.forEach(p=> mixTargets[p] = eq);
   renderMix();
   $("mixMsg").textContent = "Đã chia đều (chưa lưu, bấm Lưu mục tiêu để áp dụng).";
 };
 
-// ---------- IDEATION COMPASS ----------
+/* =========================================================
+   13. IDEATION COMPASS
+   ========================================================= */
+
 $("runCompass").onclick = async ()=>{
   if(!allItems.length){
     $("compassMsg").textContent = "Kho đang trống, chưa phân tích được.";
     return;
   }
+
   $("runCompass").disabled = true;
   $("compassMsg").textContent = "AI đang phân tích khoảng trống...";
+
   try{
-    const {counts, actual, total} = computeMix();
+    const { counts, actual, total } = computeMix();
     const seed = $("compassSeed").value.trim();
     const model = getGenerativeModel(ai,{model:MODEL,generationConfig:jsonConfig});
-    const mixSummary = PILLAR_KEYS.map(p=>`${p}: thực tế ${actual[p]}% (${counts[p]} bài), mục tiêu ${mixTargets[p]||0}%`).join("\n");
+
+    const mixSummary = PILLAR_KEYS.map(p =>
+      `${p}: thực tế ${actual[p]}% (${counts[p]} bài), mục tiêu ${mixTargets[p] || 0}%`
+    ).join("\n");
 
     const prompt = `Bạn là content strategist cho 2weet World.
 ${masterContext()}
 Gợi ý hướng tìm cảm hứng không được đi ngược Brand Values: không gợi ý nội dung "healthy / free-from / ít đường", không gợi ý kiểu hard-sell hay tạo khan hiếm giả.
-Lưu ý bắt buộc: Không dùng các từ "healthy", "ít đường", "guilt-free", "free-from" trong summary/vibe/apply vì 2W đã bỏ các claim này từ 13/12. Nếu bài gốc có nhắc tới, ghi chú rõ đó là claim không áp dụng cho 2W.
+
 Kho cảm hứng hiện có ${total} bài. So sánh tỷ lệ thực tế và mục tiêu từng Pillar:
 ${mixSummary}
 ${seed ? `Ưu tiên bối cảnh/dịp sắp tới: ${seed}` : ""}
@@ -781,13 +1098,14 @@ Hãy chẩn đoán khoảng trống và gợi ý hướng đi tìm cảm hứng 
   }catch(err){
     $("compassMsg").textContent = "Lỗi: " + err.message;
   }
+
   $("runCompass").disabled = false;
 };
 
 function renderCompass(data){
   const box = $("compassResult");
   box.replaceChildren();
-  if(!data){ return; }
+  if(!data) return;
 
   if(data.diagnosis){
     const p = document.createElement("p");
@@ -802,10 +1120,10 @@ function renderCompass(data){
       card.className = "vibe";
       card.style.margin = "8px 0";
       card.innerHTML = `
-        <strong>Thiếu: ${escapeHtml(act.missing_pillar||"")}</strong><br>
-        • Tìm gì: ${escapeHtml(act.what_to_look_for||"")}<br>
-        • Visual/format: ${escapeHtml(act.visual_format||"")}<br>
-        • Từ khóa: ${(act.search_keywords||[]).map(k=>`<span class="badge">${escapeHtml(k)}</span>`).join(" ")}
+        <strong>Thiếu: ${escapeHtml(act.missing_pillar || "")}</strong><br>
+        • Tìm gì: ${escapeHtml(act.what_to_look_for || "")}<br>
+        • Visual/format: ${escapeHtml(act.visual_format || "")}<br>
+        • Từ khóa: ${(act.search_keywords || []).map(k => `<span class="badge">${escapeHtml(k)}</span>`).join(" ")}
       `;
       box.append(card);
     }
@@ -813,7 +1131,11 @@ function renderCompass(data){
 
   if(Array.isArray(data.quick_tips) && data.quick_tips.length){
     const ul = document.createElement("ul");
-    data.quick_tips.forEach(t=>{ const li=document.createElement("li"); li.textContent=t; ul.append(li); });
+    data.quick_tips.forEach(t=>{
+      const li = document.createElement("li");
+      li.textContent = t;
+      ul.append(li);
+    });
     box.append(ul);
   }
 
@@ -824,14 +1146,23 @@ function renderCompass(data){
     const text = [
       data.diagnosis || "",
       "",
-      ...(data.actions||[]).map(a=>`- ${a.missing_pillar}: ${a.what_to_look_for} | ${a.visual_format} | Keywords: ${(a.search_keywords||[]).join(", ")}`),
+      ...(data.actions || []).map(a =>
+        `- ${a.missing_pillar}: ${a.what_to_look_for} | ${a.visual_format} | Keywords: ${(a.search_keywords || []).join(", ")}`
+      ),
       "",
-      ...(data.quick_tips||[]).map(t=>`• ${t}`)
+      ...(data.quick_tips || []).map(t => `• ${t}`)
     ].join("\n");
-    try{ await navigator.clipboard.writeText(text); $("compassMsg").textContent="Đã copy gợi ý."; }catch(e){}
+    try{
+      await navigator.clipboard.writeText(text);
+      $("compassMsg").textContent = "Đã copy gợi ý.";
+    }catch(e){}
   };
   box.append(copyBtn);
 }
+
+/* =========================================================
+   14. SERVICE WORKER
+   ========================================================= */
 
 if("serviceWorker" in navigator){
   navigator.serviceWorker.register("./sw.js").catch(()=>{});
