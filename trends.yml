@@ -1,0 +1,40 @@
+name: Cap nhat Google Trends
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # khoảng 30 phút một lần
+  workflow_dispatch:          # cho phép bấm chạy tay
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tai RSS
+        run: |
+          mkdir -p trends
+          for geo in VN US; do
+            if curl -fsSL --max-time 30 "https://trends.google.com/trending/rss?geo=$geo" -o /tmp/$geo.xml && grep -q "<rss" /tmp/$geo.xml; then
+              cp /tmp/$geo.xml trends/$geo.xml
+            else
+              echo "::warning::Khong tai duoc $geo, giu file cu"
+            fi
+          done
+
+      - name: Luu vao repo va dang lai trang
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A trends
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Cap nhat Google Trends"
+          git push
+          # Commit của bot không tự kích hoạt GitHub Pages nên phải yêu cầu đăng lại
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Bo qua: repo khong dung GitHub Pages kieu branch"
