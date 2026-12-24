@@ -73,6 +73,9 @@
     .bar-target{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.5}
     .delta-warn{color:var(--warn);font-weight:600}
     .delta-ok{color:var(--ok)}
+    .score{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12px;font-weight:600}
+    .score-bar{flex:1;height:8px;background:var(--soft);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+    .score-bar>i{display:block;height:100%;background:var(--hi)}
     dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:720px;width:92%;padding:18px}
     dialog::backdrop{background:rgba(0,0,0,.45)}
     .brief-section{margin:10px 0}
@@ -85,7 +88,7 @@
   <div class="topbar">
     <div>
       <h1>Inspiration OS 2W</h1>
-      <div class="muted">Kho cảm hứng trực quan · Quick Brief · Content Mix</div>
+      <div class="muted">Kho cảm hứng trực quan · Trend Radar · Quick Brief · Content Mix</div>
     </div>
     <div class="row">
       <button id="login" class="main" hidden>Đăng nhập Google</button>
@@ -96,6 +99,7 @@
   <main id="app" hidden>
     <div class="tabs">
       <button class="tab active" data-tab="vault">Kho cảm hứng</button>
+      <button class="tab" data-tab="trend">Trend Radar</button>
       <button class="tab" data-tab="mix">Content Mix</button>
       <button class="tab" data-tab="settings">Cài đặt</button>
     </div>
@@ -136,15 +140,15 @@
             <div class="grid-2" style="margin-top:8px">
               <label class="field">Pillar (để trống = AI tự chọn)
                <select id="manualPillar">
-  <option value="">Tự động (AI)</option>
-  <option value="Product & Sensory">Product & Sensory</option>
-  <option value="BTS / Craft / R&D">BTS / Craft / R&D</option>
-  <option value="Education, Guide & Objection Handling">Education, Guide & Objection Handling</option>
-  <option value="Brand World & POV">Brand World & POV</option>
-  <option value="Lifestyle / Ritual / Aesthetic">Lifestyle / Ritual / Aesthetic</option>
-  <option value="Community, Social Proof & UGC">Community, Social Proof & UGC</option>
-  <option value="Promotion, Loyalty & Customer Care">Promotion, Loyalty & Customer Care</option>
-</select>
+                  <option value="">Tự động (AI)</option>
+                  <option value="Product & Sensory">Product & Sensory</option>
+                  <option value="BTS / Craft / R&D">BTS / Craft / R&D</option>
+                  <option value="Education, Guide & Objection Handling">Education, Guide & Objection Handling</option>
+                  <option value="Brand World & POV">Brand World & POV</option>
+                  <option value="Lifestyle / Ritual / Aesthetic">Lifestyle / Ritual / Aesthetic</option>
+                  <option value="Community, Social Proof & UGC">Community, Social Proof & UGC</option>
+                  <option value="Promotion, Loyalty & Customer Care">Promotion, Loyalty & Customer Care</option>
+                </select>
               </label>
               <label class="field">Mục tiêu (để trống = AI tự chọn)
                 <select id="manualGoal">
@@ -183,7 +187,32 @@
       </div>
     </section>
 
-    <!-- TAB 2: MIX -->
+    <!-- TAB 2: TREND RADAR -->
+    <section id="tab-trend" hidden>
+      <div class="panel">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <div>
+            <h2>Trend Radar – Xu hướng & Nguồn cảm hứng</h2>
+            <div class="muted">AI quét xu hướng theo bối cảnh 2W, xếp hạng độ phù hợp, gợi ý vòng đời, mùa vụ và nguồn cảm hứng mới.</div>
+          </div>
+          <div class="row">
+            <button id="analyzeTrends" class="main">Quét xu hướng</button>
+            <button id="loadTrends" class="ghost">Tải báo cáo gần nhất</button>
+          </div>
+        </div>
+
+        <div class="row" style="margin-bottom:10px">
+          <input id="trendSeed" placeholder="Từ khóa / dịp sắp tới muốn ưu tiên (vd: Tết, 8/3, mùa cưới, quà tặng...)" style="flex:1;min-width:220px">
+          <span id="trendMsg" class="muted" role="status">Chưa phân tích.</span>
+        </div>
+
+        <div id="trendHeadline" class="vibe" style="margin-bottom:10px;display:none"></div>
+        <div id="trendList" class="cards-grid"></div>
+        <div id="extraSources" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MIX -->
     <section id="tab-mix" hidden>
       <div class="panel">
         <h2>Content Mix – Thực tế vs Mục tiêu</h2>
@@ -214,7 +243,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: SETTINGS -->
+    <!-- TAB 4: SETTINGS -->
     <section id="tab-settings" hidden>
       <div class="panel">
         <h2>Content Master (bản rút gọn)</h2>
