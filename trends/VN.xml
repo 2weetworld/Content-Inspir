@@ -6,296 +6,303 @@
 		<link>https://trends.google.com/trending/rss?geo=VN</link>
 		<atom:link href="https://trends.google.com/trending/rss?geo=VN" rel="self" type="application/rss+xml"/>
 		<item>
-			<title>mc vs newcastle</title>
+			<title>siêu dự án</title>
+			<ht:approx_traffic>100+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=VN</link>
+			<pubDate>Sat, 26 Dec 2026 17:20:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2ZaTHnCd_fTCx3IRBJHOm99wUmPxpdz2P2DTYnhLpHYDOc3TQF37Rzhyf6lM</ht:picture>
+			<ht:picture_source>Thanh Niên</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Siêu đô thị lấn biển Cần Giờ ở TP.HCM nhìn từ trực thăng</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://thanhnien.vn/sieu-do-thi-lan-bien-can-gio-o-tphcm-nhin-tu-truc-thang-18526122521333618.htm</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2ZaTHnCd_fTCx3IRBJHOm99wUmPxpdz2P2DTYnhLpHYDOc3TQF37Rzhyf6lM</ht:news_item_picture>
+				<ht:news_item_source>Thanh Niên</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Việt Nam đang xây dựng nhà hát lớn nhất Đông Nam Á, sức chứa 5.000 chỗ ngồi</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://nguoiquansat.vn/viet-nam-dang-xay-dung-nha-hat-lon-nhat-dong-nam-a-suc-chua-5-000-cho-ngoi-335320.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2B6ldcGmKbV8RRXmJFZK05N8jXKBZceN4R1wqHaB6ciT1e8Nv8BsDnoWBeps</ht:news_item_picture>
+				<ht:news_item_source>Người Quan Sát</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Toàn cảnh siêu dự án lấn biển Cần Giờ sau 20 tháng khởi công</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://cafef.vn/toan-canh-sieu-du-an-lan-bien-can-gio-sau-20-thang-khoi-cong-188261224083504216.chn</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ4tMCPken5LgBoKfY3NLv6zfgECzH_mQgUsCpWiT5as_2In77SC9F74Vu-ubk</ht:news_item_picture>
+				<ht:news_item_source>CafeF</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>công an xã</title>
+			<ht:approx_traffic>500+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=VN</link>
+			<pubDate>Sat, 26 Dec 2026 17:10:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSSlTRYjLoqcPsrzDdICuEI50m2GNs_2JE9nhM2ThTLFMK6kfFbVV57c8nPaIo</ht:picture>
+			<ht:picture_source>Laodong.vn</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Điều động nhiều sĩ quan cấp tá làm Trưởng Công an xã, Phó Công an phường</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://laodong.vn/phap-luat/dieu-dong-nhieu-si-quan-cap-ta-lam-truong-cong-an-xa-pho-cong-an-phuong-1823240.ldo</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSSlTRYjLoqcPsrzDdICuEI50m2GNs_2JE9nhM2ThTLFMK6kfFbVV57c8nPaIo</ht:news_item_picture>
+				<ht:news_item_source>Laodong.vn</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Giám đốc Công an tỉnh Tuyên Quang điều động 2 thượng tá đảm nhiệm trọng trách mới</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://danviet.vn/giam-doc-cong-an-tinh-tuyen-quang-dieu-dong-2-thuong-ta-dam-nhiem-trong-trach-moi-d1485029.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcS1vJ-Z7l6MVRTf_U8bqMaA1-FVx9QYsWuJGKqIWtPakAG6muihpLnoOtGPQSc</ht:news_item_picture>
+				<ht:news_item_source>Báo Dân Việt</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Công an phường An Bình chủ động ra quân tuần tra phòng, chống tội phạm, bảo đảm an ninh trật tự trong các sự kiện lớn năm 2027</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://congan.cantho.gov.vn/hoat-dong-cong-an-co-so/cong-an-phuong-an-binh-chu-dong-ra-quan-tuan-tra-phong-chong-toi-pham-bao-dam-an-ninh-trat-tu-trong-cac-su-kien-lon-nam-2027-12968.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSLLZQJjWmTMlEd9Jo7JqNcMq_tRLhxxzfZqwYSYwg8Ok468MSEhP7JMaihtQM</ht:news_item_picture>
+				<ht:news_item_source>CÔNG AN THÀNH PHỐ CẦN THƠ</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>eden hazard</title>
+			<ht:approx_traffic>100+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=VN</link>
+			<pubDate>Sat, 26 Dec 2026 17:10:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSQlXz1J-4wFErBati5PsrbbpoNTNtF8XNHymDOEr2m-ps6uXiCPMHMVeBLMdw</ht:picture>
+			<ht:picture_source>Punch Newspapers</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>I could match Ronaldo, but not Messi – Eden Hazard</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://punchng.com/i-could-match-ronaldo-but-not-messi-eden-hazard/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSQlXz1J-4wFErBati5PsrbbpoNTNtF8XNHymDOEr2m-ps6uXiCPMHMVeBLMdw</ht:news_item_picture>
+				<ht:news_item_source>Punch Newspapers</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Not just Hazard: Real Madrid legends who publicly backed Lionel Messi over Cristiano Ronaldo</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://m.dongqiudi.com/en/article/100107079</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ7R_e33wdLgWwQ73-PaHdTXjUCO-yKPauNFSj68AfrNCuAsynl0PVe6f6AVLc</ht:news_item_picture>
+				<ht:news_item_source>懂球帝</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Eden Hazard Felt Equal To Ronaldo In &quot;Pure Football&quot;</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.sportscapemagazine.com/blog/eden-hazard-cristiano-ronaldo-lionel-messi</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSfC1Sp1RdHC2y19qREkRYzzfPfE3IsDybkCov8b4WGT5qXU1psh6xsCRy56zk</ht:news_item_picture>
+				<ht:news_item_source>Sportscape Magazine</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>tesla</title>
 			<ht:approx_traffic>200+</ht:approx_traffic>
 			<description/>
 			<link>https://trends.google.com/trending/rss?geo=VN</link>
-			<pubDate>Sat, 26 Dec 2026 14:20:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRKGfIXEbewe6R3EXH-9tF-C3WYONPUU4UD1qE1peETgi1uvECX2CUUS8brVrQ</ht:picture>
-			<ht:picture_source>Báo Nghệ An</ht:picture_source>
+			<pubDate>Sat, 26 Dec 2026 17:00:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX01guOaeU94I0VMB4pqs03lzW4Qj4M-00QXxgzGqfe4jI0LGEoGsST9kO-ck</ht:picture>
+			<ht:picture_source>Business Insider</ht:picture_source>
 			<ht:news_item>
-				<ht:news_item_title>Manchester City chase the top spot, Newcastle suffer a home defeat.</ht:news_item_title>
+				<ht:news_item_title>Watch the Tesla Cybercab deliver itself to its first owner</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://baonghean.vn/en/manchester-city-bam-duoi-ngoi-dau-newcastle-trang-tay-tren-san-nha-10358765.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRKGfIXEbewe6R3EXH-9tF-C3WYONPUU4UD1qE1peETgi1uvECX2CUUS8brVrQ</ht:news_item_picture>
-				<ht:news_item_source>Báo Nghệ An</ht:news_item_source>
+				<ht:news_item_url>https://www.businessinsider.com/tesla-cybercab-first-consumer-delivery-2026-12</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX01guOaeU94I0VMB4pqs03lzW4Qj4M-00QXxgzGqfe4jI0LGEoGsST9kO-ck</ht:news_item_picture>
+				<ht:news_item_source>Business Insider</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Newcastle vs Manchester City Live: Second half begins, Manchester City leads 2-1.</ht:news_item_title>
+				<ht:news_item_title>MKBHD gives Elon Musk a $30,000 problem</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://baonghean.vn/en/truc-tiep-newcastle-vs-manchester-city-hiep-2-bat-dau-manchester-city-dan-2-1-10358765.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQu8cUOMzM5Y0AJ5MZiod9ftfR-BmqCsw3ZiNM_72khSrWoSqFc96X06BPMRmo</ht:news_item_picture>
-				<ht:news_item_source>Báo Nghệ An</ht:news_item_source>
+				<ht:news_item_url>https://www.thestreet.com/automotive/mkbhd-tesla-cybercab-bet-elon-musk-30000-problem</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHID6RxtyWpzPTPU91vuobUo54PN7g50FTqJQwz3r_8g87a_jeOcVWMAvuf_8</ht:news_item_picture>
+				<ht:news_item_source>TheStreet</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Preview: Newcastle United vs Manchester City - prediction, team news, lineups</ht:news_item_title>
+				<ht:news_item_title>Privately Owned Cybercabs Arrive With V1.5 Design and Built-In Starlink</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.sportsmole.co.uk/football/man-city/preview/newcastle-vs-man-city-prediction-team-news-lineups_611725.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSl5LlCOC3bUJ3dEs7gA4lnQO6RCisA7915ZxCYLq58T3tKb-NRjDWdU-rKuiI</ht:news_item_picture>
-				<ht:news_item_source>Sports Mole</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>bảng xếp hạng bóng đá anh</title>
-			<ht:approx_traffic>100+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=VN</link>
-			<pubDate>Sat, 26 Dec 2026 14:20:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPh2Tu9GbSagwlSjMi8m0a2hlCysb4exMneg2MPi224_VuLA6K47eakIm6QcU</ht:picture>
-			<ht:picture_source>www.phongkhongkhongquan.vn</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>kèo bóng đá hạng nhất việt nam - Ứng dụng trên Google Play</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>http://phongkhongkhongquan.vn/sukien-20261227/keo-bong-da-hang-nhat-viet-nam/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPh2Tu9GbSagwlSjMi8m0a2hlCysb4exMneg2MPi224_VuLA6K47eakIm6QcU</ht:news_item_picture>
-				<ht:news_item_source>www.phongkhongkhongquan.vn</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>bảng xếp hạng bóng đá euro - Ứng dụng trên Google Play</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>http://vannghequandoi.com.vn/sukien-20261226/bang-xep-hang-bong-da-euro/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQAv57dDP5vMH2dqNggcN80W8uompfiuGREYYPUc54dYCAcAly6emtSqgOkfHw</ht:news_item_picture>
-				<ht:news_item_source>Tạp chí Văn nghệ quân đội</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>kết quả và bảng xếp hạng bóng đá mới nhất - Ứng dụng trên Google Play</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>http://phongkhongkhongquan.vn/diemdanh-20261226/ket-qua-va-bang-xep-hang-bong-da-moi-nhat/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1aw__muMZ3tigPotr6O3YQG6GCxfT1qo3VcWA6py6NuvhuDw9iCUQOB-T4w4</ht:news_item_picture>
-				<ht:news_item_source>www.phongkhongkhongquan.vn</ht:news_item_source>
+				<ht:news_item_url>https://www.basenor.com/blogs/news/privately-owned-cybercabs-arrive-with-v1-5-design-and-built-in-starlink</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRR982QrVo_jCsugQ360RB5D75RNq156eTzCFMOcfQ1tMF5qGHd7b2om9AZJYg</ht:news_item_picture>
+				<ht:news_item_source>BASENOR</ht:news_item_source>
 			</ht:news_item>
 		</item>
 		<item>
-			<title>lịch ngoại hạng anh</title>
-			<ht:approx_traffic>100+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=VN</link>
-			<pubDate>Sat, 26 Dec 2026 14:10:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbBfjBd4be5Zcml6RdtRTH_2MGGP2_lbbMKW-FO5dSN3rUHxbC8GOF9KIJifA</ht:picture>
-			<ht:picture_source>Tin tức 24h</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>Dự đoán tỷ số MU - Nottingham Forest: Hiểm họa rình rập ở Old Trafford</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.24h.com.vn/bong-da/du-doan-ty-so-mu-nottingham-forest-hiem-hoa-rinh-rap-o-old-trafford-c48a1822424.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbBfjBd4be5Zcml6RdtRTH_2MGGP2_lbbMKW-FO5dSN3rUHxbC8GOF9KIJifA</ht:news_item_picture>
-				<ht:news_item_source>Tin tức 24h</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Pochettino nhấn mạnh MU buộc phải thắng Nottingham Forest</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://bongda.com.vn/pochettino-nhan-manh-mu-buoc-phai-thang-nottingham-forest-d860305.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTZqeLayAC0ESnsPeihDXdkVYQGr8THwx4PiTudoaWcNwuF9m0EMRRd0nqUyNw</ht:news_item_picture>
-				<ht:news_item_source>bongda.com.vn</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Lịch thi đấu vòng 18 Ngoại hạng Anh 2026/27 mới nhất</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://vietnamnet.vn/lich-thi-dau-vong-18-ngoai-hang-anh-2026-27-moi-nhat-2588647.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTekg1YYgPFCgMtlrgdsaf7qGLwhG8C5PF2i4l7Ar2yFvvwrlJpnUiDWUtGSHA</ht:news_item_picture>
-				<ht:news_item_source>Báo VietNamNet</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>mc vs</title>
+			<title>vũng tàu</title>
 			<ht:approx_traffic>200+</ht:approx_traffic>
 			<description/>
 			<link>https://trends.google.com/trending/rss?geo=VN</link>
-			<pubDate>Sat, 26 Dec 2026 13:10:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcR5Vd1mYeKKd-P0aP-zSeypsMYks8YETh-Ap-yBXsVsccgw_PxcM-J2WBT73iA</ht:picture>
-			<ht:picture_source>Tạp chí Văn nghệ quân đội</ht:picture_source>
+			<pubDate>Sat, 26 Dec 2026 16:50:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDeeVnPr3iZCGmV0mNW5IBsHMZh0fI3kI10403Llm0VNOpYvduptf6uJLR334</ht:picture>
+			<ht:picture_source>VnExpress</ht:picture_source>
 			<ht:news_item>
-				<ht:news_item_title>tỷ lệ kèo mc vs chelsea</ht:news_item_title>
+				<ht:news_item_title>Thang máy khách sạn ở Vũng Tàu rơi từ tầng 9, 7 người bị thương</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>http://vannghequandoi.com.vn/sukien-20261227/ty-le-keo-mc-vs-chelsea/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcR5Vd1mYeKKd-P0aP-zSeypsMYks8YETh-Ap-yBXsVsccgw_PxcM-J2WBT73iA</ht:news_item_picture>
-				<ht:news_item_source>Tạp chí Văn nghệ quân đội</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>tỷ lệ kèo chelsea vs everton - Ứng dụng trên Google Play</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>http://vannghequandoi.com.vn/sukien-20261226/ty-le-keo-chelsea-vs-everton/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTagW6ES1-r9GRxcnLiSUDpdFl2mpRlOPPxqEJ6pguyrXwEyQeIwrnoKHlRhhQ</ht:news_item_picture>
-				<ht:news_item_source>Tạp chí Văn nghệ quân đội</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>tỷ lệ kèo arsenal vs chelsea - Ứng dụng trên Google Play</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>http://vannghequandoi.com.vn/sukien-20261226/ty-le-keo-arsenal-vs-chelsea/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTN6gsMy50MBM2h-nLbf48obRspX333DX1ljztc7bLmfyuHNYgt9NLGeXqWUEk</ht:news_item_picture>
-				<ht:news_item_source>Tạp chí Văn nghệ quân đội</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>ra</title>
-			<ht:approx_traffic>100+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=VN</link>
-			<pubDate>Sat, 26 Dec 2026 12:20:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQHW3z_IZjQFw19cMUvmsBUQt6JeXAzSkY99twwemufKQvDqoKI0uhV67nX7wM</ht:picture>
-			<ht:picture_source>Detroit Free Press</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>Lions WR Amon-Ra St. Brown has positive injury update ahead of Giants game</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.freep.com/story/sports/nfl/lions/2026/12/25/detroit-lions-amon-ra-st-brown/93379040007/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQHW3z_IZjQFw19cMUvmsBUQt6JeXAzSkY99twwemufKQvDqoKI0uhV67nX7wM</ht:news_item_picture>
-				<ht:news_item_source>Detroit Free Press</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>NOTEBOOK: St. Brown questionable for Lions-Giants</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.detroitlions.com/news/notebook-st-brown-questionable-lions-giants-moore-cochran</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSuMbC4EjjYe6yJ5oQc-_x-OXWEjT_0WpQGifd24ROOITBiifhOtcx4Iz1BwD8</ht:news_item_picture>
-				<ht:news_item_source>Detroit Lions</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Lions&apos; Amon-Ra St. Brown hopes to play through broken rib against Giants</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.espn.com/nfl/story/_/id/50875230/lions-amon-ra-st-brown-hopes-play-broken-rib-vs-giants</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRIOhtBkfFNa-f-o80vnXwVU86tl1m6IQ9lPGNiJmpA0p2R12QQsES8oH9DK4g</ht:news_item_picture>
-				<ht:news_item_source>ESPN</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>thứ hạng của hull city gặp liverpool</title>
-			<ht:approx_traffic>10000+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=VN</link>
-			<pubDate>Sat, 26 Dec 2026 11:30:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVUY-IqpWZG1B6mUASOBHu8-V_Facp42tujv3UGr9dkCzbsKuxV2dpWpLaNV8</ht:picture>
-			<ht:picture_source>Tin tức 24h</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>Video bóng đá Hull - Liverpool: Giải cứu chuỗi bất bại (Ngoại hạng Anh)</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.24h.com.vn/bong-da/video-bong-da-hull-liverpool-giai-cuu-chuoi-bat-bai-ngoai-hang-anh-c48a1822485.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVUY-IqpWZG1B6mUASOBHu8-V_Facp42tujv3UGr9dkCzbsKuxV2dpWpLaNV8</ht:news_item_picture>
-				<ht:news_item_source>Tin tức 24h</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Nhận định Hull vs Liverpool: Thử thách tại pháo đài MKM, 00h30 ngày 27/12/2026</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://thethao247.vn/395-nhan-dinh-hull-vs-liverpool-thu-thach-tai-phao-dai-mkm-00h30-ngay-27-12-2026-c288-d453314.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQza7-kiyGLnjUNnBPzSezQTYAQVSAMryfGkSKPxS4Xt0pKfX7uoqCbj4-NMLA</ht:news_item_picture>
-				<ht:news_item_source>Thể Thao 247</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Liverpool mất điểm vì luật mới gây tranh cãi ở Ngoại hạng Anh</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://vnexpress.net/liverpool-mat-diem-vi-luat-moi-gay-tranh-cai-o-ngoai-hang-anh-5160611.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRU_q-S-fk-TP7hNT54KXcgSrxiCKwo-XRg4ILea2MrT11MqFf4tHywoZW8VOA</ht:news_item_picture>
+				<ht:news_item_url>https://vnexpress.net/thang-may-khach-san-bach-duong-vung-tau-roi-tu-tang-9-5160580.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDeeVnPr3iZCGmV0mNW5IBsHMZh0fI3kI10403Llm0VNOpYvduptf6uJLR334</ht:news_item_picture>
 				<ht:news_item_source>VnExpress</ht:news_item_source>
 			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Làm rõ nguyên nhân sự cố thang máy khách sạn khiến 7 du khách bị thương ở Vũng Tàu</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://tuoitre.vn/lam-ro-nguyen-nhan-su-co-thang-may-khach-san-khien-7-du-khach-bi-thuong-o-vung-tau-10026122621325587.htm</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmP9hJH-6qmlMINd6M3uoNV3sAm0KzWPktmd1FTs_EeYYL2OmCOQodCUm9ZoQ</ht:news_item_picture>
+				<ht:news_item_source>Báo Tuổi Trẻ</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Rơi thang máy khách sạn ở Vũng Tàu, 7 người trong một gia đình bị thương</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://dantri.com.vn/thoi-su/roi-thang-may-khach-san-o-vung-tau-7-nguoi-trong-mot-gia-dinh-bi-thuong-20261226212617123.htm</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCI2tlQDJtEj5UOMoGZOkCk8KsHrFy334xQn0JmsW83zlYZqUSyqAcB-cWWNE</ht:news_item_picture>
+				<ht:news_item_source>Báo Dân trí</ht:news_item_source>
+			</ht:news_item>
 		</item>
 		<item>
-			<title>b52</title>
-			<ht:approx_traffic>2000+</ht:approx_traffic>
+			<title>chung cư</title>
+			<ht:approx_traffic>500+</ht:approx_traffic>
 			<description/>
 			<link>https://trends.google.com/trending/rss?geo=VN</link>
-			<pubDate>Sat, 26 Dec 2026 11:30:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSo6ZS6n6LmrG1aL5PHK9Hr22VYJK3SSbzYmMe56FZ0jF_oOPwI95SiudKQ-k</ht:picture>
+			<pubDate>Sat, 26 Dec 2026 16:40:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRD8MA0_0-rH5fpdSiszSkwhaP9clTWsadk7yDnQCeLP-PWYtIVEiQzlX77PB4</ht:picture>
+			<ht:picture_source>Znews</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Giá chung cư, nhà đất, đất nền giảm đồng loạt</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://znews.vn/gia-chung-cu-nha-dat-dat-nen-giam-dong-loat-post1706089.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRD8MA0_0-rH5fpdSiszSkwhaP9clTWsadk7yDnQCeLP-PWYtIVEiQzlX77PB4</ht:news_item_picture>
+				<ht:news_item_source>Znews</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Nhà cho thuê rộng cửa khi người trẻ ngại mua</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://vnexpress.net/nha-cho-thue-rong-cua-khi-nguoi-tre-ngai-mua-5160397.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTpJ3eW5d04u1Wy_H7EZLvXSN9JK-JjoLmtFWHnA-wNb2UNiHFQ0gj04MR6l4A</ht:news_item_picture>
+				<ht:news_item_source>VnExpress</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Bộ Xây dựng dự kiến làm 176.000 căn nhà ở xã hội năm 2027, gần gấp đôi năm nay</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://cafef.vn/bo-xay-dung-du-kien-lam-176000-can-nha-o-xa-hoi-nam-2027-gan-gap-doi-nam-nay-188261226165657747.chn</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQEIRfbFEdGiNQGCof81bQVTPiO0-S-AeVt6nqiM9N4yQr-AB-6kFbtkbwLyMw</ht:news_item_picture>
+				<ht:news_item_source>CafeF</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>brazil</title>
+			<ht:approx_traffic>500+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=VN</link>
+			<pubDate>Sat, 26 Dec 2026 16:40:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTemUAp7qfpS-Bxx6aOQQl1qpHvugaNNQ-nhl4eM7PjPlwK84EcvrsTyfagYOk</ht:picture>
 			<ht:picture_source>Vietnam.vn</ht:picture_source>
 			<ht:news_item>
-				<ht:news_item_title>Anh hùng LLVT nhân dân Nguyễn Quang Hùng: Người “vít cổ” B-52 bằng bản lĩnh, trí tuệ Việt Nam</ht:news_item_title>
+				<ht:news_item_title>Lũ lụt ở Brazil, hơn 60 thành phố ở bang Mato Grosso do Sul bị ảnh hưởng</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.vietnam.vn/anh-hung-llvt-nhan-dan-nguyen-quang-hung-nguoi-vit-co-b-52-bang-ban-linh-tri-tue-viet-nam</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSo6ZS6n6LmrG1aL5PHK9Hr22VYJK3SSbzYmMe56FZ0jF_oOPwI95SiudKQ-k</ht:news_item_picture>
+				<ht:news_item_url>https://www.vietnam.vn/lu-lut-o-brazil-hon-60-thanh-pho-o-bang-mato-grosso-do-sul-bi-anh-huong</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTemUAp7qfpS-Bxx6aOQQl1qpHvugaNNQ-nhl4eM7PjPlwK84EcvrsTyfagYOk</ht:news_item_picture>
 				<ht:news_item_source>Vietnam.vn</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Đòn trừng trị sào huyệt B52 Utapao trên đất Thái Lan: Chiến công huyền thoại của Bộ đội Đặc công Việt Nam</ht:news_item_title>
+				<ht:news_item_title>Tin nóng quốc tế 26/12: Cháy viện dưỡng lão ở Brazil, 13 người thiệt mạng</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://vanhoavaphattrien.vn/don-trung-tri-sao-huyet-b52-utapao-tren-dat-thai-lan-chien-cong-huyen-thoai-cua-bo-doi-dac-cong-viet-nam-a36490.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5hV3HNrhIpNbbtpMuV2qvKvDs41w4UaDzYw1TEC9kSODu_QZWOGnQJ7A887o</ht:news_item_picture>
-				<ht:news_item_source>TẠP CHÍ ĐIỆN TỬ VĂN HÓA VÀ PHÁT TRIỂN</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>newcastle đấu với man city</title>
-			<ht:approx_traffic>20000+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=VN</link>
-			<pubDate>Sat, 26 Dec 2026 11:10:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQCc9TtT-eJCIgJD2vTIGgBHvo52C78qHTk84F3DuEkc1vDAiPAPHAf_7PkBkI</ht:picture>
-			<ht:picture_source>Tin tức 24h</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>Kết quả bóng đá Newcastle - Man City: Chữa ngượng kịp thời (Ngoại hạng Anh)</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.24h.com.vn/bong-da/ket-qua-bong-da-newcastle-man-city-chua-nguong-kip-thoi-ngoai-hang-anh-c48a1822489.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQCc9TtT-eJCIgJD2vTIGgBHvo52C78qHTk84F3DuEkc1vDAiPAPHAf_7PkBkI</ht:news_item_picture>
+				<ht:news_item_url>https://www.24h.com.vn/tin-tuc-quoc-te/tin-nong-quoc-te-26-12-chay-vien-duong-lao-o-brazil-13-nguoi-thiet-mang-c415a1822373.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRdEsp9MTD4-SnScUthcZ9lM9tYLPSxc1ipiSFFTCiHB6gKp6VZHI2mWm_ieUQ</ht:news_item_picture>
 				<ht:news_item_source>Tin tức 24h</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Haaland tiếp đà thăng hoa, Man City áp sát Arsenal</ht:news_item_title>
+				<ht:news_item_title>Cháy viện dưỡng lão, 14 người tử vong thương tâm</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://dantri.com.vn/the-thao/haaland-tiep-da-thang-hoa-man-city-ap-sat-arsenal-20261227042228449.htm</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ-XDeeOIKCz1CJQJydJ_zVQREi9bSB_1hv4pk0boQj7V9ktsRseg7Y-pyirH4</ht:news_item_picture>
+				<ht:news_item_url>https://www.nguoiduatin.vn/chay-vien-duong-lao-14-nguoi-tu-vong-thuong-tam-204261226170836951.htm</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQGVjxOTjEP15d2lYZIsRARzuB6v-ZzGFp-Fnfw11XjRZSSeZxSu2413RNFc9s</ht:news_item_picture>
+				<ht:news_item_source>Người Đưa Tin</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>đặc sản</title>
+			<ht:approx_traffic>100+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=VN</link>
+			<pubDate>Sat, 26 Dec 2026 16:30:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRSytQPmwsl8zgStHNblP7HD_1IOSxDJ7_Rw1UlH3qp70rfFIoVV-5fuvriqJk</ht:picture>
+			<ht:picture_source>BÁO SÀI GÒN GIẢI PHÓNG</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Bánh khọt - đặc sản ẩm thực Vũng Tàu</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.sggp.org.vn/banh-khot-dac-san-am-thuc-vung-tau-post888724.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRSytQPmwsl8zgStHNblP7HD_1IOSxDJ7_Rw1UlH3qp70rfFIoVV-5fuvriqJk</ht:news_item_picture>
+				<ht:news_item_source>BÁO SÀI GÒN GIẢI PHÓNG</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Đặc sản Hưng Yên có giá tới 1,5 triệu đồng/kg, khách phương xa có tiền cũng khó mua</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://doisongphapluat.com.vn/dac-san-hung-yen-co-gia-toi-1-5-trieu-dong-kg-khach-phuong-xa-co-tien-cung-kho-mua-a741873.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQkOOIp-WUTu_0Q8d5SwEcNEaJp6XCpg0CH_tcHSXv3CSxuCjiA3p5BqFagDvA</ht:news_item_picture>
+				<ht:news_item_source>Báo Đời sống và Pháp luật</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>PewPew ăn thử đặc sản Tây Bắc nhìn thôi đã &quot;nổi da gà&quot;: Vừa cắn một miếng đã hét thất thanh, ai ngờ ăn xong lại đòi thêm!</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://cafef.vn/pewpew-an-thu-dac-san-tay-bac-nhin-thoi-da-noi-da-ga-vua-can-mot-mieng-da-het-that-thanh-ai-ngo-an-xong-lai-doi-them-18826122623211606.chn</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRufMtbgytg8CN93w_xPRCT6ruaLAeBl4tQ72jtebfBUdvGDS7_48idvxh_o8Q</ht:news_item_picture>
+				<ht:news_item_source>CafeF</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>cà phê</title>
+			<ht:approx_traffic>200+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=VN</link>
+			<pubDate>Sat, 26 Dec 2026 16:20:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTeK8q5xC5qfnyPPXpFOUid2S9PDWaf4Nb5mSHQXtgVRegXMoEmLwzlsWjAXlk</ht:picture>
+			<ht:picture_source>VOV.VN</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Giá cà phê hôm nay 27/12: Giá cà phê trong nước cao nhất 75.000 đồng/kg</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://vov.vn/thi-truong/gia-ca-phe-hom-nay-2712-gia-ca-phe-trong-nuoc-cao-nhat-75000-dongkg-post1801312.vov</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTeK8q5xC5qfnyPPXpFOUid2S9PDWaf4Nb5mSHQXtgVRegXMoEmLwzlsWjAXlk</ht:news_item_picture>
+				<ht:news_item_source>VOV.VN</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Giá cà phê hôm nay 27/12: Mặt bằng thu mua neo vùng cao</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://thethao247.vn/395-gia-ca-phe-hom-nay-27-12-mat-bang-thu-mua-neo-vung-cao-c123-d453494.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSDiADaQqdZ8Wcc6zUIcrpCs_gaZiihEB_Xx4ix5d3YwnmilmdZNp6elZjiWuc</ht:news_item_picture>
+				<ht:news_item_source>Thể Thao 247</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Giá tiêu ghi nhận xu hướng tăng tại tất cả các địa phương</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://trangtraiviet.danviet.vn/gia-tieu-ghi-nhan-xu-huong-tang-tai-tat-ca-cac-dia-phuong-d1485696.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRnO6EK-7juHT8ElzJfiiiQugGyBcw2MSypiakEPb6z-Dp9hJbnCv4m3rxTSkk</ht:news_item_picture>
+				<ht:news_item_source>Trang Trại Việt</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>thủ tướng yêu cầu gộp tiền lương và trợ cấp tháng 1, 2/2027 vào kỳ chi trả tháng 1</title>
+			<ht:approx_traffic>100+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=VN</link>
+			<pubDate>Sat, 26 Dec 2026 16:20:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR1WnX5Jx1RCCZIbplMNW5U7TMe06ufxF88ZiZPuxnOvxb_l1FDIzs-zlLuMRU</ht:picture>
+			<ht:picture_source>Báo Dân trí</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Thủ tướng yêu cầu chi trả gộp 2 tháng lương hưu, trợ cấp BHXH dịp Tết</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://dantri.com.vn/thoi-su/thu-tuong-yeu-cau-chi-tra-gop-2-thang-luong-huu-tro-cap-bhxh-dip-tet-20261226203540162.htm</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR1WnX5Jx1RCCZIbplMNW5U7TMe06ufxF88ZiZPuxnOvxb_l1FDIzs-zlLuMRU</ht:news_item_picture>
 				<ht:news_item_source>Báo Dân trí</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Trực tiếp trước trận Newcastle vs Man City, Hull vs Liverpool, Aston Villa vs Leeds</ht:news_item_title>
+				<ht:news_item_title>Trả gộp 2 tháng lương hưu trước Tết Đinh Mùi</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://bongdaplus.vn/video/truc-tiep-truoc-tran-newcastle-vs-man-city-hull-vs-liverpool-aston-villa-vs-leeds-1047062612.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTwIrBdDqBlcea8Jc7bVRB9UxXDQo8R7N-SSK5xhyh3etN52qaHgZ8k4ScRQFw</ht:news_item_picture>
-				<ht:news_item_source>Tạp chí Bóng đá</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>man city – hull city</title>
-			<ht:approx_traffic>500+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=VN</link>
-			<pubDate>Sat, 26 Dec 2026 08:50:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTIbXUHGNKDJf5faRQ2mq_6xiu95EvsyNYWrkpEjVMRlF0qgZkdkOGnLDkgmXM</ht:picture>
-			<ht:picture_source>BBC</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>Premier League LIVE: Fulham vs Brighton, Tottenham vs Bournemouth, Everton vs Sunderland and Ipswich vs Brentford</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.bbc.com/sport/football/live/cw33gzx0yv51t</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTIbXUHGNKDJf5faRQ2mq_6xiu95EvsyNYWrkpEjVMRlF0qgZkdkOGnLDkgmXM</ht:news_item_picture>
-				<ht:news_item_source>BBC</ht:news_item_source>
+				<ht:news_item_url>https://baohatinh.vn/tra-gop-2-thang-luong-huu-truoc-tet-dinh-mui-post323475.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQ2wJCQjyqm3iSIyQpGiY-caGonWTMMZURKeLU1t2WWdePJsXGBH9_DVJeJIIo</ht:news_item_picture>
+				<ht:news_item_source>Báo Hà Tĩnh</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Hull City 1-1 Liverpool: Tigers extend unbeaten home run following controversial equaliser</ht:news_item_title>
+				<ht:news_item_title>Thủ tướng yêu cầu chi trả gộp 2 tháng lương hưu, trợ cấp bảo hiểm xã hội dịp Tết 2027</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.skysports.com/football/news/13626791/hull-city-x-x-liverpool</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSsq-fRVyptoqxPDMZn__QQN18823lDhkX2OrUrUs63GuL5UEaHocRCwxpVCmY</ht:news_item_picture>
-				<ht:news_item_source>Sky Sports</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Team news: Confirmed Liverpool line-up v Hull City</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-hull-city</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQyEXrCtUJAzKRTeX0r9SLnilG2BsS4S_E2X_BqrWOWudetqVcNDFDD-skbuhk</ht:news_item_picture>
-				<ht:news_item_source>Liverpool FC</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>fulham – brighton</title>
-			<ht:approx_traffic>500+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=VN</link>
-			<pubDate>Sat, 26 Dec 2026 08:00:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBPpTuYDC7KLUfJBZZczFV1P-pEGGTDk5xiLNm916k-sQ5cL1fQGJy2Qh6VY0</ht:picture>
-			<ht:picture_source>BBC</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>Fulham 0-4 Brighton: Hinshelwood double helps Brighton move second in Premier League</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.bbc.com/sport/football/live/cmx22kxzd1z9t</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBPpTuYDC7KLUfJBZZczFV1P-pEGGTDk5xiLNm916k-sQ5cL1fQGJy2Qh6VY0</ht:news_item_picture>
-				<ht:news_item_source>BBC</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Spurs 1-0 Bournemouth, Everton 0-2 Sunderland, Fulham 0-4 Brighton: Boxing Day football – as it happened</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.theguardian.com/football/live/2026/dec/26/tottenham-bournemouth-everton-sunderland-fulham-brighton-ipswich-brentford-boxing-day-football-live</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQWFGMe9bimMNBPIBKtCzEKT54Em9MBwHmIcl6l-4s1IuJ3z-gdN5K6XCd2WJY</ht:news_item_picture>
-				<ht:news_item_source>The Guardian</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Fulham 0-4 Brighton: Alvaro Arbeloa booed as Jack Hinshelwood scores twice in dominant Premier League win for Seagulls</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.skysports.com/football/news/13626795/fulham-0-4-brighton-alvaro-arbeloa-booed-as-jack-hinshelwood-scores-twice-in-dominant-premier-league-win-for-seagulls</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTYOqxfBixOT_BvvqEzgKLThW7LyRQoOnVkIPNST1jOULpTeiWw-exMmRm8DGQ</ht:news_item_picture>
-				<ht:news_item_source>Sky Sports</ht:news_item_source>
+				<ht:news_item_url>https://tuoitre.vn/thu-tuong-yeu-cau-chi-tra-gop-2-thang-luong-huu-tro-cap-bao-hiem-xa-hoi-dip-tet-2027-100261226183621134.htm</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRK-Kl52iCvulF6fbSLochyjk23MQQ7Hq6WMROIz2oYrohoneAsYwlEJNSOzh0</ht:news_item_picture>
+				<ht:news_item_source>Báo Tuổi Trẻ</ht:news_item_source>
 			</ht:news_item>
 		</item>
 	</channel>
