@@ -6,296 +6,303 @@
 		<link>https://trends.google.com/trending/rss?geo=US</link>
 		<atom:link href="https://trends.google.com/trending/rss?geo=US" rel="self" type="application/rss+xml"/>
 		<item>
-			<title>abc</title>
+			<title>phoenix suns</title>
+			<ht:approx_traffic>10000+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=US</link>
+			<pubDate>Thu, 31 Dec 2026 18:50:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcR7IZgAYQ3J-8L1iqqgZmduwxnXkh9JbZ3OZWAcxmDPiz5262g-psLatQ0eRbE</ht:picture>
+			<ht:picture_source>NBA.com</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>76ers vs Suns - 12/30/2026</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.nba.com/watch/video/76ers-vs-suns-12-30-2026</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcR7IZgAYQ3J-8L1iqqgZmduwxnXkh9JbZ3OZWAcxmDPiz5262g-psLatQ0eRbE</ht:news_item_picture>
+				<ht:news_item_source>NBA.com</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Late three-pointers burn Sixers in loss at Phoenix Suns to snap three-game winning streak</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.inquirer.com/sixers/tyrese-maxey-devin-booker-phoenix-suns-20261231.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRLMsoRoWKUIBM4Os1a3X9u0sj8Q0j9Ox31DvkUNc8O1qszBm2Vxs6RIqe-ZA8</ht:news_item_picture>
+				<ht:news_item_source>Inquirer.com</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Sixers Bell Ringer: Sixers lose despite 70 combined from Maxey, Brown</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.libertyballers.com/76ers-scores-results/104819/sixers-bell-ringer-suns-tyrese-maxey-jaylen-brown</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSnk84UauHnZaWvxnzqrghctywrSavxhf4uEY0JZmVD2q2SrbP3YH9Ljz3A_5c</ht:news_item_picture>
+				<ht:news_item_source>Liberty Ballers</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>marlo thomas</title>
 			<ht:approx_traffic>500+</ht:approx_traffic>
 			<description/>
 			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Thu, 31 Dec 2026 13:40:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSmMYXZCCq5anZgoWc7o0Aa_xby9zamfOF28e60tdK8E87ZG3u7BbwTHDJJN2U</ht:picture>
-			<ht:picture_source>ABC News - Breaking News, Latest News and Videos</ht:picture_source>
+			<pubDate>Thu, 31 Dec 2026 18:50:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQ7tW_OI1M7_d5N5mbF0V3ZjCxfAXDG456Hu6hFbTCO00BfqkI27Jnn5llqahQ</ht:picture>
+			<ht:picture_source>Entertainment Weekly</ht:picture_source>
 			<ht:news_item>
-				<ht:news_item_title>Video Stars, sparkle &amp; a Little Disney magic!</ht:news_item_title>
+				<ht:news_item_title>Marlo Thomas says staying in home she shared with Phil Donahue was too painful after his death: ‘It just got too sad’</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://abcnews.com/video/139284913/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSmMYXZCCq5anZgoWc7o0Aa_xby9zamfOF28e60tdK8E87ZG3u7BbwTHDJJN2U</ht:news_item_picture>
-				<ht:news_item_source>ABC News - Breaking News, Latest News and Videos</ht:news_item_source>
+				<ht:news_item_url>https://ew.com/marlo-thomas-moved-out-apartment-phil-donahue-12404502</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQ7tW_OI1M7_d5N5mbF0V3ZjCxfAXDG456Hu6hFbTCO00BfqkI27Jnn5llqahQ</ht:news_item_picture>
+				<ht:news_item_source>Entertainment Weekly</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>WATCH: Stars, sparkle &amp; a Little Disney magic!</ht:news_item_title>
+				<ht:news_item_title>Marlo Thomas, 89, leaves home she shared with Phil Donahue – &apos;I miss him terribly&apos;</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://kvnutalk.com/watch-stars-sparkle-a-little-disney-magic/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQDv--e6wz485jDFjU2RdGntR8IuGU-xGyzsFemOHzkrSezpAtUZmeT8sKPunc</ht:news_item_picture>
-				<ht:news_item_source>KVNU News Talk</ht:news_item_source>
+				<ht:news_item_url>https://www.usatoday.com/story/entertainment/tv-streaming/2026/12/18/marlo-thomas-phil-donahue-death-moves-out-apartment/93295787007/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQr6KHNBZj9f0uo7AwOYuQBUcf3q74rngdUZ1v0b0r-4m5vgm0Hn3b_XliNAMc</ht:news_item_picture>
+				<ht:news_item_source>USA Today</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Stars, sparkle &amp; a Little Disney magic!</ht:news_item_title>
+				<ht:news_item_title>Marlo Thomas Moved Out of Apartment She Shared with Phil Donahue (Exclusive)</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.yahoo.com/news/videos/stars-sparkle-little-disney-magic-132318598.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ8NR-FCpdX-ALxWOIoZI_FzEAt9GqKii2FNPUmXJIr3gL8QnTWPLYL_eXCG74</ht:news_item_picture>
-				<ht:news_item_source>Yahoo</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>muggsy bogues</title>
-			<ht:approx_traffic>200+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Thu, 31 Dec 2026 13:40:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSh1toJA1N6STKGOV6Cw1VUSbQXJHFTfu5vk8D18Whqzms4n8mIst2uP53OeQ8</ht:picture>
-			<ht:picture_source>Bleacher Report</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>Wemby, Muggsy Bogues Pose for Photo Showcasing Wild Height Difference After Spurs-Hornets</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://bleacherreport.com/articles/25550944-wemby-muggsy-bogues-pose-photo-showcasing-wild-height-difference-after-spurs-hornets</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSh1toJA1N6STKGOV6Cw1VUSbQXJHFTfu5vk8D18Whqzms4n8mIst2uP53OeQ8</ht:news_item_picture>
-				<ht:news_item_source>Bleacher Report</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>&quot;I was being pulled on a dolly&quot; – Muggsy Bogues shared an untold story about filming Space Jam</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.basketballnetwork.net/off-the-court/muggsy-bogues-shared-an-untold-story-about-filming-space-jam</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR1BFCZopFG2wp4PZPw6Zc45pI0OVDofShnodr3fEV16yCC-QZ4iBpVN-vvr9w</ht:news_item_picture>
-				<ht:news_item_source>Basketball Network</ht:news_item_source>
+				<ht:news_item_url>https://people.com/marlo-thomas-moved-out-apartment-phil-donahue-exclusive-12389871</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQ7tW_OI1M7_d5N5mbF0V3ZjCxfAXDG456Hu6hFbTCO00BfqkI27Jnn5llqahQ</ht:news_item_picture>
+				<ht:news_item_source>People.com</ht:news_item_source>
 			</ht:news_item>
 		</item>
 		<item>
-			<title>new years countdown</title>
-			<ht:approx_traffic>200+</ht:approx_traffic>
+			<title>super bowl</title>
+			<ht:approx_traffic>10000+</ht:approx_traffic>
 			<description/>
 			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Thu, 31 Dec 2026 13:40:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQtkluF7MknwhTWUs16QpRk1U2XvbPFXEw6-9ohymukVYhKcRuTGJmcDP_KFnk</ht:picture>
-			<ht:picture_source>Yahoo</ht:picture_source>
+			<pubDate>Thu, 31 Dec 2026 18:50:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcS-0zTrCUCCoJwl1ibGCK891SHRm2ReyI5jBHqxLaUNI0_BWuDP2LGAaLTu1BY</ht:picture>
+			<ht:picture_source>NFL.com</ht:picture_source>
 			<ht:news_item>
-				<ht:news_item_title>Will Netflix have a 2027 New Year’s Eve countdown? Free NYE countdowns for kids</ht:news_item_title>
+				<ht:news_item_title>2027 Pro Bowl: Complete AFC roster revealed</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.yahoo.com/entertainment/tv/articles/netflix-2027-eve-countdown-free-170000420.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQtkluF7MknwhTWUs16QpRk1U2XvbPFXEw6-9ohymukVYhKcRuTGJmcDP_KFnk</ht:news_item_picture>
-				<ht:news_item_source>Yahoo</ht:news_item_source>
+				<ht:news_item_url>https://www.nfl.com/news/2027-pro-bowl-complete-afc-roster-revealed</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcS-0zTrCUCCoJwl1ibGCK891SHRm2ReyI5jBHqxLaUNI0_BWuDP2LGAaLTu1BY</ht:news_item_picture>
+				<ht:news_item_source>NFL.com</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Sacramento holds Countdown on the Cobblestones New Year&apos;s Eve event</ht:news_item_title>
+				<ht:news_item_title>Will 49ers win Super Bowl? Answer could hinge on Mike Evans&apos; Achilles</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.kcra.com/article/sacramento-countdown-on-the-cobblestones-new-years-eve-event/74823421</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcT14QLu1r6ar_f0gtanBWChnOtvGxTtzZ_AFN6DQA3y-YVbHaFTQelNY_sJ4y4</ht:news_item_picture>
-				<ht:news_item_source>KCRA</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Old Sacramento’s New Year’s Eve fireworks are a go. Here’s what to know</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.sacbee.com/news/local/article318813661.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS51XkAb1W64Piiwe8VIFaC9Nv3Ok3j65KzPix-jdMgLxKB-0eGj2lm65bpxlA</ht:news_item_picture>
-				<ht:news_item_source>Sacramento Bee</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>trent mosley</title>
-			<ht:approx_traffic>200+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Thu, 31 Dec 2026 13:40:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSPdLgC8CEjoUwN1EWsOmUNJaECGbm3qRCjaCcVInP15s3MmdF8ShcKCcjO53U</ht:picture>
-			<ht:picture_source>Sports Illustrated</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>The Bigger Story Behind Trent Mosley Re-Signing With USC Trojans</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.si.com/college/usc/football/usc-trojans-bigger-story-behind-trent-mosley-re-signing</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSPdLgC8CEjoUwN1EWsOmUNJaECGbm3qRCjaCcVInP15s3MmdF8ShcKCcjO53U</ht:news_item_picture>
-				<ht:news_item_source>Sports Illustrated</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Trent Mosley signs deal to return to USC for 2027 season</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.on3.com/news/trent-mosley-signs-deal-to-return-to-usc-for-2027-season/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQYI46FI4k1B7CG5Ufpjress0RW12QvzGpkadoN9lV1Vb8ecbw5OcTblTB-pTY</ht:news_item_picture>
-				<ht:news_item_source>On3</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>USC football re-signs ‘next great wideout’</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://sports.yahoo.com/college-football/articles/usc-football-signs-next-great-181927937.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSIl7QD5ztAQSau7eHGyeSc5EZIBC4PMmRip0SCAJpxGjZ_7AnYTjYjSq2xhZI</ht:news_item_picture>
+				<ht:news_item_url>https://sports.yahoo.com/nfl/articles/49ers-win-super-bowl-answer-015630004.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR-MnrL9YxjW2L9QjkIdOLy5o0xqDTqX15bGnICu6KOujDRIwh4nkVBiTsfKrM</ht:news_item_picture>
 				<ht:news_item_source>Yahoo Sports</ht:news_item_source>
 			</ht:news_item>
-		</item>
-		<item>
-			<title>meg ryan</title>
-			<ht:approx_traffic>1000+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Thu, 31 Dec 2026 13:30:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQti1bdb9dP3ogkLLAbrgFy5nKlrrtls_GO2zXhIMkcfdDe-TUTc2SSywu0QYY</ht:picture>
-			<ht:picture_source>Grazia</ht:picture_source>
 			<ht:news_item>
-				<ht:news_item_title>Meg Ryan Once Straightened Her Hair. Her Daughter Asked Her to Say ‘I Love You’ Again With Messy Hair</ht:news_item_title>
+				<ht:news_item_title>49ers lead NFL with 10 Pro Bowl picks; Panthers among seven teams shut out</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://graziamagazine.com/us/articles/meg-ryan-once-straightened-her-hair-her-daughter-asked-her-to-say-i-love-you-again-with-messy-hair/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQti1bdb9dP3ogkLLAbrgFy5nKlrrtls_GO2zXhIMkcfdDe-TUTc2SSywu0QYY</ht:news_item_picture>
-				<ht:news_item_source>Grazia</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>The 17 best films to watch on New Year&apos;s Eve</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.yahoo.com/entertainment/movies/article/the-17-best-films-to-watch-on-new-years-eve-191020744.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQrvz4y2SsBu2IvkRyKlbgFFHeq6Qz-U2ak7JdO_YMzi-B_I7hqBONXUHAP47o</ht:news_item_picture>
-				<ht:news_item_source>Yahoo</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>15 Family-Friendly New Year&apos;s Eve Movies, From a ‘High School Musical’ Countdown to a 101-Year-Old Classic</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://parade.com/movies/family-friendly-new-years-eve-movies</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ-0S2Q-BQuDFdWWMmhc6mANVMF5ctMsxXCjCKx1g8galuK3lveiH4ILygQrw</ht:news_item_picture>
-				<ht:news_item_source>Parade Magazine</ht:news_item_source>
+				<ht:news_item_url>https://www.espn.com/nfl/story/_/id/50925986/49ers-lead-nfl-10-pro-bowl-picks-bengals-land-seven</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPh_KIdJ_qjg1PQ7Hx33vtL53VdVD4MWnnJetI0XNLzK3Tk2Sdl-bnRB1c-tI</ht:news_item_picture>
+				<ht:news_item_source>ESPN</ht:news_item_source>
 			</ht:news_item>
 		</item>
 		<item>
-			<title>nashville new years eve bash 2027</title>
+			<title>sydney sweeney 2026 streaming thriller</title>
 			<ht:approx_traffic>200+</ht:approx_traffic>
 			<description/>
 			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Thu, 31 Dec 2026 13:30:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQr8DkG9kWe_w5mH6Kj7Yv_HN0Nb3Z0LLOAJ5cQviWbGPQTEs1AHad3B3_Bp84</ht:picture>
-			<ht:picture_source>Paramount Press Express</ht:picture_source>
+			<pubDate>Thu, 31 Dec 2026 18:50:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTXE5og2A-qkIlBM_nO9MXgNVtYaykzo2J0eHrTYndsagMwma-LCMEF8Gf7ARY</ht:picture>
+			<ht:picture_source>Collider</ht:picture_source>
 			<ht:news_item>
-				<ht:news_item_title>COUNTDOWN TO “NEW YEAR’S EVE LIVE: NASHVILLE’S BIG BASH,” A STAR-STUDDED NEARLY FIVE-HOUR CELEBRATION, AIRING DEC. 31 ON CBS AND PARAMOUNT+</ht:news_item_title>
+				<ht:news_item_title>Sydney Sweeney’s (Very) R-Rated Thriller Dominates 2026’s Streaming Charts</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.paramountpressexpress.com/cbs-entertainment/shows/new-years-eve-live-nashvilles-big-bash/releases/?view=113785-countdown-to-new-years-eve-live-nashvilles-big-bash-a-star-studded-nearly-five-hour-celebration-airing-dec-31-on-cbs-and-paramount</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQr8DkG9kWe_w5mH6Kj7Yv_HN0Nb3Z0LLOAJ5cQviWbGPQTEs1AHad3B3_Bp84</ht:news_item_picture>
-				<ht:news_item_source>Paramount Press Express</ht:news_item_source>
+				<ht:news_item_url>https://collider.com/sydney-sweeney-the-housemaid-hbo-max-streaming-number-one-2026/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTXE5og2A-qkIlBM_nO9MXgNVtYaykzo2J0eHrTYndsagMwma-LCMEF8Gf7ARY</ht:news_item_picture>
+				<ht:news_item_source>Collider</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>How to Watch &apos;New Year&apos;s Eve Live: Nashville&apos;s Big Bash&apos; With Ella Langley, Miranda Lambert, More</ht:news_item_title>
+				<ht:news_item_title>Sydney Sweeney crowned most Googled film star of 2026 as two of her Euphoria co-stars also make top five</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.rollingstone.com/tv-movies/tv-movie-news/where-to-watch-nashville-new-years-eve-2026-2027-1235684268/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcREMEhpOdkQxH6WVG3WWU4hrqsym_8scpS2vR3siasbf2HpjSlzYV2cVKv9mBE</ht:news_item_picture>
-				<ht:news_item_source>Rolling Stone</ht:news_item_source>
+				<ht:news_item_url>https://www.thesun.co.uk/tvandshowbiz/41563188/sydney-sweeney-most-googled-actor/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHSSFRiXB9FE-EPozFKBUeQgtPnUne_ecAlprjXC6yXdbZSkl_PpnCEJJ5TpQ</ht:news_item_picture>
+				<ht:news_item_source>The Sun</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>How to Watch ‘New Year’s Eve Live: Nashville’s Big Bash’ 2027 Online</ht:news_item_title>
+				<ht:news_item_title>Sydney Sweeney&apos;s (Very) R-Rated 131-Minute Thriller Is Officially One of 2026&apos;s Biggest Streaming Hits</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.hollywoodreporter.com/tv/tv-news/watch-new-years-eve-live-nashvilles-big-bash-2027-cbs-free-1236787515/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTe4hogM_k9csrxrL6gePLz0AYVzGZDfQYL73qTDDz_f9kO2jGgGFNQ3JbA6nY</ht:news_item_picture>
-				<ht:news_item_source>The Hollywood Reporter</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>lee zeldin</title>
-			<ht:approx_traffic>1000+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Thu, 31 Dec 2026 13:20:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRtg4fjZzE0kUpw4EO5Gr3egmIL7rVjSr8ZcPH2uFUBhQq7zhVEeCykQ0zmVLc</ht:picture>
-			<ht:picture_source>The Hill</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>Trump names Zeldin acting UN ambassador in addition to EPA role</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://thehill.com/homenews/administration/6310829-lee-zeldin-acting-un-ambassador-epa/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRtg4fjZzE0kUpw4EO5Gr3egmIL7rVjSr8ZcPH2uFUBhQq7zhVEeCykQ0zmVLc</ht:news_item_picture>
-				<ht:news_item_source>The Hill</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Trump names Lee Zeldin as new UN ambassador</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.axios.com/2026/12/31/trump-zeldin-un-ambassador</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh3f03YWDQAl0_3hWIp6qJ5ab9UE5JGrAUZGECc7qoF_CpLBstICheg_0WfPQ</ht:news_item_picture>
-				<ht:news_item_source>Axios</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>EPA administrator picks up a second job: acting US ambassador to the UN</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.cnn.com/2026/12/31/politics/lee-zeldin-named-un-ambassador</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR-mvlIWIjjQhFMJnl1o7uTqIdv3Zyv6M8T6Tj2Ni_CGcWWtmEfMRiVFQw2BaM</ht:news_item_picture>
-				<ht:news_item_source>CNN</ht:news_item_source>
+				<ht:news_item_url>https://movieweb.com/the-housemaid-streaming-hit-hbo-2026/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSvtQUBQU70KlqA0EwYRJ1oHDADw7RenkFH3EQZV6Y8ISJj88lL4l9lnq5_Mag</ht:news_item_picture>
+				<ht:news_item_source>MovieWeb</ht:news_item_source>
 			</ht:news_item>
 		</item>
 		<item>
-			<title>svengoolie</title>
-			<ht:approx_traffic>500+</ht:approx_traffic>
+			<title>nelly</title>
+			<ht:approx_traffic>10000+</ht:approx_traffic>
 			<description/>
 			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Thu, 31 Dec 2026 13:20:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhXR1DEU5sdY9FMwjNTG2GmQsdBPW0lJLL9ivs-DcPHe7TO1WT1vTi-QnSPzA</ht:picture>
-			<ht:picture_source>TV Insider</ht:picture_source>
+			<pubDate>Thu, 31 Dec 2026 18:40:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTcmz9AXXRymeYSfHmTMn9SC39JULvfkGXlB2mUVWY-5Vgji3Stsrq700w1vbw</ht:picture>
+			<ht:picture_source>People.com</ht:picture_source>
 			<ht:news_item>
-				<ht:news_item_title>Svengoolie’s January 2027 Schedule: Full Lineup of Classic Horror Movies on MeTV</ht:news_item_title>
+				<ht:news_item_title>Ashanti Reveals Her Engagement to Nelly Only Lasted 3 Days</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.tvinsider.com/1346330/svengoolie-metv-january-2027-schedule-horror-movie-picks/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhXR1DEU5sdY9FMwjNTG2GmQsdBPW0lJLL9ivs-DcPHe7TO1WT1vTi-QnSPzA</ht:news_item_picture>
-				<ht:news_item_source>TV Insider</ht:news_item_source>
+				<ht:news_item_url>https://people.com/ashanti-reveals-nelly-engagement-lasted-3-days-12428436</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTcmz9AXXRymeYSfHmTMn9SC39JULvfkGXlB2mUVWY-5Vgji3Stsrq700w1vbw</ht:news_item_picture>
+				<ht:news_item_source>People.com</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Svengoolie’s January 2027 Schedule: Full Lineup of Classic Horror Movies on MeTV</ht:news_item_title>
+				<ht:news_item_title>Nelly and Ashanti got married just 3 days after getting engaged</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.imdb.com/news/ni66172950/?ref_=nwc_art_perm</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRKbp4RldzCkbLdr6rsgWqZt1neg2AtTWnghSIO-W4IB_U6WUfI36Xp0OpNT3I</ht:news_item_picture>
+				<ht:news_item_url>https://ew.com/nelly-ashanti-got-married-3-days-after-getting-engaged-12429042</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTr0AjreBDUIkaP5KToHR10sBMbWl_SFEIiI2vJSnal2x7oziHgb4aYKSR-gKc</ht:news_item_picture>
+				<ht:news_item_source>Entertainment Weekly</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Ashanti Reveals Her Engagement to Nelly Lasted Just Three Days Before Their Secret Wedding</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.imdb.com/news/ni66172081/?ref_=nm_nwr_1</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRxhYDU0-gBeplplzsrGWuV30tiZV7ms7fGXFgiDa7C-0iIAdMMzBkOy8xw-bA</ht:news_item_picture>
 				<ht:news_item_source>IMDb</ht:news_item_source>
 			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>MeTV Schedules Five Horror Films for Svengoolie in January 2027</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://peradaban.id/en/svengoolie-january-horror-films</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuiOX2mPHU-JWiyh8EV_gTsxe5-2SczycLFo1lr5rgsD4uuo9HFIzg0IHEx8I</ht:news_item_picture>
-				<ht:news_item_source>Peradaban.id</ht:news_item_source>
-			</ht:news_item>
 		</item>
 		<item>
-			<title>amare thomas</title>
+			<title>landman season 3 release date</title>
 			<ht:approx_traffic>500+</ht:approx_traffic>
 			<description/>
 			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Thu, 31 Dec 2026 13:20:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSQU_nX7d05RDhN1WBEYObseWoPnuXj0Y3HgFlT1vvMUjLrKS4U20vOocmyebo</ht:picture>
-			<ht:picture_source>Yahoo Sports</ht:picture_source>
+			<pubDate>Thu, 31 Dec 2026 18:40:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSlhD5f3zGPmmiPU2p8hX9x1G5VBxO9Jo45TeYh0CYO53zOOCOeZ8hyNxqCcRY</ht:picture>
+			<ht:picture_source>Dallas News</ht:picture_source>
 			<ht:news_item>
-				<ht:news_item_title>Houston WR Amare Thomas plans to enter NCAA transfer portal</ht:news_item_title>
+				<ht:news_item_title>Taylor Sheridan’s 2027 slate includes five shows and North Texas ties</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://sports.yahoo.com/college-football/articles/houston-wr-amare-thomas-plans-210441797.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSQU_nX7d05RDhN1WBEYObseWoPnuXj0Y3HgFlT1vvMUjLrKS4U20vOocmyebo</ht:news_item_picture>
-				<ht:news_item_source>Yahoo Sports</ht:news_item_source>
+				<ht:news_item_url>https://www.dallasnews.com/arts-entertainment/tv/article/taylor-sheridan-shows-coming-in-2027-22524434.php</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSlhD5f3zGPmmiPU2p8hX9x1G5VBxO9Jo45TeYh0CYO53zOOCOeZ8hyNxqCcRY</ht:news_item_picture>
+				<ht:news_item_source>Dallas News</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Houston WR Amare Thomas Plans NCAA Transfer Portal Move</ht:news_item_title>
+				<ht:news_item_title>Taylor Sheridan Officially Brings Back 2 ‘Yellowstone’ Spin-Offs in 2027</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://bsinews.id/en/amare-thomas-houston-transfer-portal</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRx7DaMnSu_Jo-Qz-xThR4zXVRR1wYrouBoentihV8yHHz97y4ST8QrJIoc_ps</ht:news_item_picture>
-				<ht:news_item_source>bsinews.id</ht:news_item_source>
+				<ht:news_item_url>https://www.yahoo.com/entertainment/tv/renewed-canceled/articles/taylor-sheridan-officially-brings-back-203012995.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm7881LbJ0-EAc3xWZDQcJce56TUZB7smhhaGo4SQcO2j_9pM7-Hert1u60k8</ht:news_item_picture>
+				<ht:news_item_source>Yahoo</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Amare Thomas Plans to Enter NCAA Transfer Portal</ht:news_item_title>
+				<ht:news_item_title>All the Taylor Sheridan Shows Coming in 2027</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.limapagi.id/en/amare-thomas-transfer-portal</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRx7DaMnSu_Jo-Qz-xThR4zXVRR1wYrouBoentihV8yHHz97y4ST8QrJIoc_ps</ht:news_item_picture>
-				<ht:news_item_source>Limapagi</ht:news_item_source>
+				<ht:news_item_url>https://www.imdb.com/es-es/news/ni66173398/?ref_=nwc_art_perm</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTAfMA8pk5mzs4RMvFwkbEGpP6rdeTy8yPm0J9eP0WczfWVtm4qsezMkbQOUBI</ht:news_item_picture>
+				<ht:news_item_source>IMDb</ht:news_item_source>
 			</ht:news_item>
 		</item>
 		<item>
-			<title>lsu football</title>
+			<title>don lemon</title>
+			<ht:approx_traffic>200+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=US</link>
+			<pubDate>Thu, 31 Dec 2026 18:40:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSptKEpHXADu8rAarRZ0eFZ-0C3sznvHz53OTNDVVKwBCALuE65hq_jRoA76lU</ht:picture>
+			<ht:picture_source>The Root</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Peek Inside Don Lemon’s Gorgeous Home in the Hamptons</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.theroot.com/peek-inside-don-lemons-gorgeous-home-in-the-hamptons-2000141865</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSptKEpHXADu8rAarRZ0eFZ-0C3sznvHz53OTNDVVKwBCALuE65hq_jRoA76lU</ht:news_item_picture>
+				<ht:news_item_source>The Root</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Don Lemon Opens the Doors to His Beautiful Sag Harbor Home</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.yahoo.com/entertainment/celebrity/interviews/articles/don-lemon-opens-doors-beautiful-230322821.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQTfOnlXvJScFzCjEO_jp_RDpXblU6usTTlZgKxHDk-UnLu4CphkH7cFpi63C0</ht:news_item_picture>
+				<ht:news_item_source>Yahoo</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Don Lemon is ready for another New Year&apos;s Eve livestream from New Orleans. Or is he?</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.nola.com/entertainment_life/keith_spera/don-lemon-new-years-livestream/article_6b75b7a3-7b96-42da-9d04-681a8879f877.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcR0MBCZ8DUx2U3xP962liNuDf7Ylxje4nwFKdfOH-NhE4RVeL1ZVInNKiWvheU</ht:news_item_picture>
+				<ht:news_item_source>NOLA.com</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>super bowl halftime show 2027</title>
+			<ht:approx_traffic>2000+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=US</link>
+			<pubDate>Thu, 31 Dec 2026 18:30:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQxK-m9deNhsfS-MNlVTUWq3CCXoe1l_AdIOimkYisQs7u0XzZ76uq7Mz_YWY</ht:picture>
+			<ht:picture_source>TMZ</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Jay-Z&apos;s Super Bowl Halftime Show Casting Reveals Strict Requirements for Performers</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.tmz.com/2026/12/28/jay-z-super-bowl-halftime-show-casting-performers/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQxK-m9deNhsfS-MNlVTUWq3CCXoe1l_AdIOimkYisQs7u0XzZ76uq7Mz_YWY</ht:news_item_picture>
+				<ht:news_item_source>TMZ</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Jay-Z&apos;s Big Game Halftime Show Looking For Performers: $18.47 And Bring Your Measuring Tape</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://patch.com/california/los-angeles/jay-z-s-super-bowl-halftime-show-18-47-hour-bring-your-measuring-tape</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQwG8I9F0WAm7lA3-2K9r3N6BgZJ4BlnZ8Q0u1Bq6sMNOy_tXR2U0L7hU_F8fE</ht:news_item_picture>
+				<ht:news_item_source>Patch</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Want to be part of the 2027 Super Bowl halftime show? Here&apos;s how to apply</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.nbclosangeles.com/super-bowl/2027-super-bowl-halftime-show-field-cast-how-to-apply/3987039/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSlExRyLh4D9f3viJ5Upt5qx2ypr6-zHz5a3oQwqjTuQYtB2g4sbD2k4tQpF0c</ht:news_item_picture>
+				<ht:news_item_source>NBC Los Angeles</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>new york times</title>
 			<ht:approx_traffic>1000+</ht:approx_traffic>
 			<description/>
 			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Thu, 31 Dec 2026 13:20:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR-0vg3X43YbU6mgthMw5EApRUNFP9AG8CLKLaEsorjAQpP6AP7tclb7SlSDW4</ht:picture>
-			<ht:picture_source>247Sports</ht:picture_source>
+			<pubDate>Thu, 31 Dec 2026 18:30:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ6E0DYruKdUp-9mNDN3KHs_SZuHNZfTiH1PayyuXg9-tLv7DaG5HtfmehJpRc</ht:picture>
+			<ht:picture_source>The New York Times</ht:picture_source>
 			<ht:news_item>
-				<ht:news_item_title>Liberty Bowl Buzz: 10 LSU football players we could see more of against Iowa State — and what to expect</ht:news_item_title>
+				<ht:news_item_title>Trump to Raise Tariffs on Canadian Cars, Reigniting Trade War</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://247sports.com/college/lsu/longformarticle/lsu-tigers-football-liberty-bowl-buzz-players-to-watch-husan-longstreet-sam-leavitt-iowa-state-295053700/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR-0vg3X43YbU6mgthMw5EApRUNFP9AG8CLKLaEsorjAQpP6AP7tclb7SlSDW4</ht:news_item_picture>
-				<ht:news_item_source>247Sports</ht:news_item_source>
+				<ht:news_item_url>https://www.nytimes.com/2026/12/31/business/trump-canadian-tariffs-cars.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ6E0DYruKdUp-9mNDN3KHs_SZuHNZfTiH1PayyuXg9-tLv7DaG5HtfmehJpRc</ht:news_item_picture>
+				<ht:news_item_source>The New York Times</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Liberty Bowl berth is &quot;a blessing&quot; for Aiden Flora and his Iowa State teammates</ht:news_item_title>
+				<ht:news_item_title>Trump hits Canada with 35% auto tariffs. Americans are set to pay the price</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://cyclonefanatic.com/2026/12/liberty-bowl-berth-is-a-blessing-for-aiden-flora-and-his-iowa-state-teammates/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRek6VflU1KHNYSpeUV392MwzD32exes6yWjNawaJvKOQRClSo9wYoQ5kEG5rw</ht:news_item_picture>
-				<ht:news_item_source>Cyclone Fanatic</ht:news_item_source>
+				<ht:news_item_url>https://www.cnn.com/2026/12/31/economy/trump-tariffs-catchup-lookahead</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTm1XpiVJhCcoY4aOhGZwCloY6O3wkFLstt-W4HcSOg1EyIWlfW5TBYwQApeLI</ht:news_item_picture>
+				<ht:news_item_source>CNN</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>As other LSU players opt out, these 5 Tigers have something to prove in the Liberty Bowl</ht:news_item_title>
+				<ht:news_item_title>Trump Plans 35% Tariff on Canadian Vehicles and Parts</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.nola.com/sports/lsu/lsu-football-liberty-bowl-something-to-prove/article_2c57df66-eea3-4958-a518-2fe131ca948e.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQa8bZIsRce41iVxdbNYQTQRY1mVIec4okhKlkVIPbxnc1i_W9NYhDiS9PBck8</ht:news_item_picture>
-				<ht:news_item_source>NOLA.com</ht:news_item_source>
+				<ht:news_item_url>https://www.bloomberg.com/news/articles/2026-12-31/trump-plans-35-tariff-on-canadian-vehicles-and-parts</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQuQjEQMiI6va98qh02HuneAjmMGlCzMYgmTta-6KcQfNtG-9Y6_UUFK4TUAFc</ht:news_item_picture>
+				<ht:news_item_source>Bloomberg.com</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>zac taylor</title>
+			<ht:approx_traffic>1000+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=US</link>
+			<pubDate>Thu, 31 Dec 2026 18:30:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRQ3_ZPuZJ-0fT9fZ1gvuVbwKQqgcIXwi0v5XoxcBbHcCfSGYZjf2mrayIfFs0</ht:picture>
+			<ht:picture_source>NBC Sports</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Chase Brown good to go for Bengals vs. Ravens on Thursday night</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/chase-brown-good-to-go-for-bengals-vs-ravens-on-thursday-night</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRQ3_ZPuZJ-0fT9fZ1gvuVbwKQqgcIXwi0v5XoxcBbHcCfSGYZjf2mrayIfFs0</ht:news_item_picture>
+				<ht:news_item_source>NBC Sports</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Quick Hits | Zac Taylor Seeks Another Paycor Memory Maker With AFC North Clinch; Bud Dupree Could Play Vs. Ravens; Injury Update</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.bengals.com/news/quick-hits-zac-taylor-seeks-another-paycor-memory-maker-with-afc-north-clinch-bud-dupree-could-play-vs-ravens</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRQzIWpsUu1dLmBNeFaaeL737WUw8uqAxxbioXTK7QPvsgvxcl18lnjk13Ns4U</ht:news_item_picture>
+				<ht:news_item_source>Cincinnati Bengals</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Is Chase Brown Playing Tonight? Injury Update, Fantasy Advice for Week 17</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://athlonsports.com/nfl/trending/is-chase-brown-playing-tonight-injury-update-fantasy-advice-for-week-17</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ39sV5F-ZDY0w-CpqNbZE459u1SUTwm8hyHlidAbeH7epfC638guyXaz-WuPY</ht:news_item_picture>
+				<ht:news_item_source>Athlon Sports</ht:news_item_source>
 			</ht:news_item>
 		</item>
 	</channel>
