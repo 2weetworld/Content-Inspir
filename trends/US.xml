@@ -6,283 +6,110 @@
 		<link>https://trends.google.com/trending/rss?geo=US</link>
 		<atom:link href="https://trends.google.com/trending/rss?geo=US" rel="self" type="application/rss+xml"/>
 		<item>
-			<title>floyd mayweather</title>
+			<title>pokemon winds waves</title>
+			<ht:approx_traffic>200+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=US</link>
+			<pubDate>Sat, 2 Jan 2027 07:30:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcT-HY9WE-uMn3gaJpcq-OyJa7doBOo5yMDy5gc2qqjtoxdYUrbAvwZkdpC95bY</ht:picture>
+			<ht:picture_source>Comic Book Resources</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Pokémon Winds &amp; Waves Gets Official Development Update Ahead of 2027 Release</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.cbr.com/pokemon-winds-waves-update-leak-2027-release-nintendo-combat/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcT-HY9WE-uMn3gaJpcq-OyJa7doBOo5yMDy5gc2qqjtoxdYUrbAvwZkdpC95bY</ht:news_item_picture>
+				<ht:news_item_source>Comic Book Resources</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Game Freak says Pokémon Winds and Waves development is &quot;going strong&quot; as gameplay leaks over Christmas</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.eurogamer.net/pokemon-winds-waves-development-going-strong-gameplay-leak</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcROb5XYlCZwTIt5XNVWeLejeBQ4bp4F38LBHtpPmxJQPeZH6ZgfvXzZpVukYEE</ht:news_item_picture>
+				<ht:news_item_source>Eurogamer.net</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Pokémon Winds and Waves Could Be the Start of a Very Special Generation… if They Work Properly</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.ign.com/articles/pokemon-winds-and-waves-could-completely-revitalize-the-franchise-in-2027</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRLaMeQyxYxkcc78MQvEs42AfuDMHEtXU_aRopzQS7MrzHe5y1_KlTUEk8S770</ht:news_item_picture>
+				<ht:news_item_source>IGN</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>mike waltz</title>
+			<ht:approx_traffic>10000+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=US</link>
+			<pubDate>Sat, 2 Jan 2027 07:20:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcS9wU5BUSc5GNk0HMtOz6Ys0eYp2riw6n4b43I7EhpUaygCrcBXO9BILwUPhxo</ht:picture>
+			<ht:picture_source>MS NOW</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Trump’s new press secretary is another performer. America deserves answers.</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.ms.now/opinion/mike-waltz-press-secretary-unqualified</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcS9wU5BUSc5GNk0HMtOz6Ys0eYp2riw6n4b43I7EhpUaygCrcBXO9BILwUPhxo</ht:news_item_picture>
+				<ht:news_item_source>MS NOW</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Mike Waltz becomes White House press secretary as Trump weighs escalation in Cuba, Iran</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://apnews.com/article/trump-waltz-cuba-iran-white-house-bb419277ce0d0f672a066bcf955e087f</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqsF4cZnpMWJ9oMuNhZL2J1BcNeryoO2X7U5sduMxJRzPqBABby-3AhNlh2Wg</ht:news_item_picture>
+				<ht:news_item_source>AP News</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Trump’s New Mouthpiece Caught Dramatically Fleeing at Mar-a-Lago Bash</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.thedailybeast.com/trumps-new-mouthpiece-mike-waltz-caught-dramatically-fleeing-at-mar-a-lago-bash</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRNiUvYlF6iG-MWRIDT3GTHGhehh84_0ecDHPY5kYfRRGAo-FmKbgux41-dAbo</ht:news_item_picture>
+				<ht:news_item_source>The Daily Beast</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>federal employees pay raise 2027</title>
 			<ht:approx_traffic>500+</ht:approx_traffic>
 			<description/>
 			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Sat, 2 Jan 2027 00:10:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTCnBXtw6NgDqV5kLkDt-281PMrj0zn_-yNEX2EJuoNTl-wz9Z4RuBdDGnqcFQ</ht:picture>
-			<ht:picture_source>ESPN</ht:picture_source>
+			<pubDate>Sat, 2 Jan 2027 07:20:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5yAlYwaMzWko7LdfG4GWOmTmSB08LBaPeIafhsNLHU-d8XNbIGDxKEQRtK_g</ht:picture>
+			<ht:picture_source>Federal News Network</ht:picture_source>
 			<ht:news_item>
-				<ht:news_item_title>Lawsuit filed in Thailand in attempt to block Mayweather fight</ht:news_item_title>
+				<ht:news_item_title>Federal employees brace for another year of change</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.espn.com/boxing/story/_/id/50925794/civil-lawsuit-filed-thailand-attempt-block-mayweather-fight</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTCnBXtw6NgDqV5kLkDt-281PMrj0zn_-yNEX2EJuoNTl-wz9Z4RuBdDGnqcFQ</ht:news_item_picture>
-				<ht:news_item_source>ESPN</ht:news_item_source>
+				<ht:news_item_url>https://federalnewsnetwork.com/workforce/2027/01/federal-employees-brace-for-another-year-of-change/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5yAlYwaMzWko7LdfG4GWOmTmSB08LBaPeIafhsNLHU-d8XNbIGDxKEQRtK_g</ht:news_item_picture>
+				<ht:news_item_source>Federal News Network</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Floyd Mayweather vs. Matty Floyd Start Time and Ring Walks</ht:news_item_title>
+				<ht:news_item_title>Top Ratings at OPM Down by Half as Agencies Finalize Fiscal 2026 Scores</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.forbes.com/sites/brianmazique/2027/01/01/floyd-mayweather-fights-saturday-morning-but-when-should-you-tune-in/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcT2m7ZsteTcTbSkXHrxRKDlaK3jAqhdbAIrvvL3G82GiI4iQP-LuTw7itkHPBc</ht:news_item_picture>
-				<ht:news_item_source>Forbes</ht:news_item_source>
+				<ht:news_item_url>https://www.fedweek.com/fedweek/top-ratings-at-opm-down-by-half-as-agencies-finalize-fiscal-2026-scores/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcS8NST7RaibG9FSenVvb9n3Fi4oq4uprLa7GkMwhKTYRGeIgE_vBYyu0izRz1Q</ht:news_item_picture>
+				<ht:news_item_source>FEDweek</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Why Floyd Mayweather Jr. can&apos;t win with boxing exhibition Saturday</ht:news_item_title>
+				<ht:news_item_title>The new federal contracting model demands a new operating model</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.usatoday.com/story/sports/boxing/2027/01/01/floyd-mayweather-matty-floyd-fight-boxing-legacy/93420393007/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTSGMJx-e-4SU4jaqdILj3F6W07pztYtnaeYlGsIHbh09Fcpn-IbtgCzMCSaRg</ht:news_item_picture>
-				<ht:news_item_source>USA Today</ht:news_item_source>
+				<ht:news_item_url>https://www.washingtontechnology.com/opinion/2026/12/new-federal-contracting-model-demands-new-operating-model/417965/?oref=wt-homepage-river</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSDWInI45VafxogSlxAxE9u6EMymrWrjlWZBaAH1zMxIEnXbfSfnI7Kq0x26OY</ht:news_item_picture>
+				<ht:news_item_source>Washington Technology</ht:news_item_source>
 			</ht:news_item>
 		</item>
 		<item>
-			<title>tobacco</title>
+			<title>cia</title>
 			<ht:approx_traffic>5000+</ht:approx_traffic>
 			<description/>
 			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Sat, 2 Jan 2027 00:00:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTsA08fVZIwEXzBc21E5L6gyD9NDHaqxcPvJyCriqOqLPGsWIuLnXxTGgFkTA4</ht:picture>
-			<ht:picture_source>CNN</ht:picture_source>
+			<pubDate>Sat, 2 Jan 2027 07:20:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTpCovLpe6kFQilKwtlqChpuqpLxbRArD_NxKEy5wsPF3b1_JbkrYIxlTe7mGY</ht:picture>
+			<ht:picture_source>NPR</ht:picture_source>
 			<ht:news_item>
-				<ht:news_item_title>Turning 18 in the UK this year? You’ll never be able to buy cigarettes</ht:news_item_title>
+				<ht:news_item_title>Cuba shows strike damage as U.S. intelligence offers cautious assessment</ht:news_item_title>
 				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.cnn.com/2027/01/01/uk/uk-generational-smoking-ban-intl</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTsA08fVZIwEXzBc21E5L6gyD9NDHaqxcPvJyCriqOqLPGsWIuLnXxTGgFkTA4</ht:news_item_picture>
-				<ht:news_item_source>CNN</ht:news_item_source>
+				<ht:news_item_url>https://www.npr.org/sections/the-picture-show/2027/01/01/nx-s1-6098709/cuba-drones-strikes-havana</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTpCovLpe6kFQilKwtlqChpuqpLxbRArD_NxKEy5wsPF3b1_JbkrYIxlTe7mGY</ht:news_item_picture>
+				<ht:news_item_source>NPR</ht:news_item_source>
 			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Britain becomes first in Europe to enforce generational tobacco sales ban</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.reuters.com/business/healthcare-pharmaceuticals/britain-becomes-first-europe-enforce-generational-tobacco-sales-ban-2027-01-01/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR0YRHMzEAL7mItKn4QJWnYNzg9jNzBY6J60ueVs_fTZO6rTUdTEOTiqbfHuto</ht:news_item_picture>
-				<ht:news_item_source>Reuters</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>What to Know About the UK’s New Smoking Ban, And Who It Affects</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.nytimes.com/2027/01/01/world/europe/uk-smoking-ban-tobacco.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwYLvGhp_uRLTzurpbvCIp3djMBJHvT-CneyQ2AK6Pi21TN8ovqkQ99x1XU9Y</ht:news_item_picture>
-				<ht:news_item_source>The New York Times</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>gofundme</title>
-			<ht:approx_traffic>100+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Fri, 1 Jan 2027 23:40:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRMnmP94-1t1FFh_ddWs2VXAQL6ZkyOmwjAcxXkdGHLUTP0stPPCtVBChXYNF0</ht:picture>
-			<ht:picture_source>Yahoo</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>A GoFundMe to go to Disney World, Venmo requests for wedding guests: We&apos;re in the GOTPit (get other people to pay for it) era</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.yahoo.com/lifestyle/article/a-gofundme-to-go-to-disney-world-venmo-requests-for-wedding-guests-were-in-the-gotpit-get-other-people-to-pay-for-it-era-221506201.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRMnmP94-1t1FFh_ddWs2VXAQL6ZkyOmwjAcxXkdGHLUTP0stPPCtVBChXYNF0</ht:news_item_picture>
-				<ht:news_item_source>Yahoo</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Fund the next trip plea sparks outrage over $500k debt</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://latination.com/fund-the-next-trip-happiest-place-on-earth-debt</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRok-c_71F4_mrGof9IzulQSvKzdaOUve4ahS-QtB4_Qd-GDiXNzOQAAkvs9V4</ht:news_item_picture>
-				<ht:news_item_source>https://latination.com/</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>3-year-old killed in collision involving semi-truck near Lamont</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.kget.com/news/local-news/3-year-old-killed-in-collision-involving-semi-truck-near-lamont/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSc6DYymx6LNvqbZreJA15YZr3eYSndI73COKTqREYqtQI8dfJI85Nis_Zhzrg</ht:news_item_picture>
-				<ht:news_item_source>KGET.com</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>doomsday leaked in hd</title>
-			<ht:approx_traffic>100+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Fri, 1 Jan 2027 23:30:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRRiwGICYkKxFhztCoHh9_7du6CFxmYrm7uVaWw9QMUP63rPBY2sM_jwJyyuXI</ht:picture>
-			<ht:picture_source>The New York Times</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>Opinion | Why ‘Avengers: Doomsday’ Is So Boring</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.nytimes.com/2026/12/31/opinion/avengers-doomsday-mcu-dads.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRRiwGICYkKxFhztCoHh9_7du6CFxmYrm7uVaWw9QMUP63rPBY2sM_jwJyyuXI</ht:news_item_picture>
-				<ht:news_item_source>The New York Times</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>*WATCH! &quot;Avengers: Doomsday&quot; FullMovie Online Free 4K! Available</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.imdb.com/list/ls4130518466/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSJJ0ZrrNtdDLJ4hFMuffej9N_k_ennvEoAC2U95wYcxGL7jOtACwzivBpxkm8</ht:news_item_picture>
-				<ht:news_item_source>IMDb</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Avengers: Doomsday</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.mediaversityreviews.com/film-reviews/2026/12/28/avengers-doomsday</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTJbzgtMPWm4BsRelPrnwtmeN-t9l-rFoQIEGJM7ns1bNDBT1qwKrnrZnrTZiY</ht:news_item_picture>
-				<ht:news_item_source>Mediaversity Reviews</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>lil durk</title>
-			<ht:approx_traffic>200+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Fri, 1 Jan 2027 23:20:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQnxtEC0OwYC9UL_r84dNJkMEW31IP4nKNp8OqIv2p8bo8Ms9CP5-Q7p2iJnr8</ht:picture>
-			<ht:picture_source>XXL Mag</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>Lil Durk Moves Closer to Potential Release as He Submits Bond Proposal</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.xxlmag.com/lil-durk-jail-release-bond-package/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQnxtEC0OwYC9UL_r84dNJkMEW31IP4nKNp8OqIv2p8bo8Ms9CP5-Q7p2iJnr8</ht:news_item_picture>
-				<ht:news_item_source>XXL Mag</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Lil Durk Now One Step Closer To Being Released On Bond</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.hotnewhiphop.com/1019217-lil-durk-bond-update</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQuBILGgbwZt56RfMXZi0kZa597znuvoprcPZrFKCMSozsXOBF1wqTjUkMeuho</ht:news_item_picture>
-				<ht:news_item_source>HotNewHipHop</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Lil Durk Submits Bond Proposal in Latest Bid for Release From Jail</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.dancehallmag.com/2027/01/01/news/lil-durk-submits-bond-proposal-in-latest-bid-for-release-from-jail.html</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSz4AJva5S_-UQbEjHnAJGLDcRLwfEqMoTzJu5eeHgfzgklQvhROmdylFOS7JM</ht:news_item_picture>
-				<ht:news_item_source>DancehallMag</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>cairns taipans</title>
-			<ht:approx_traffic>200+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Fri, 1 Jan 2027 23:20:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSRiqt06ylyB31ozkz4nxG80p6thPQWBhxwaCprxMpBS729t5HPzuDaLn-_j_U</ht:picture>
-			<ht:picture_source>BBC</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>Basketball coach faces lengthy ban after &apos;impending violence&apos; threat</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.bbc.com/sport/basketball/articles/cm7006wplwjyo</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSRiqt06ylyB31ozkz4nxG80p6thPQWBhxwaCprxMpBS729t5HPzuDaLn-_j_U</ht:news_item_picture>
-				<ht:news_item_source>BBC</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>‘Completely and totally inappropriate’: Taipans NBL coach facing ban after foul-mouthed rant at official</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.theguardian.com/sport/2027/jan/01/completely-and-totally-inappropriate-taipans-nbl-coach-facing-ban-after-foul-mouthed-rant-at-official</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLPFHMEv3gxqS5YrJKmrzFCsSEhJMYk5X7UyGJQp31ULn8ejikN2d0tEbEAEA</ht:news_item_picture>
-				<ht:news_item_source>The Guardian</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Cairns Taipans stand down head coach Adam Forde after verbal assault on ref</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.espn.com.au/nbl/story/_/id/50933920/cairns-taipans-stand-coach-adam-forde</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRuUD_0kNzLFNyWavzh7QP7X3daEvFtPozRKardVsFPAXmjed_XwsioSH5Qbf8</ht:news_item_picture>
-				<ht:news_item_source>ESPN</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>maria timofeeva</title>
-			<ht:approx_traffic>100+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Fri, 1 Jan 2027 23:20:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTFljESHhpQ0tk7yytTT2la7x09A1-I8Cq8YBWq98SmtO3RJN3XaahOwI8V6zY</ht:picture>
-			<ht:picture_source>Robinhood</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>January 2, 2027: Caroline Dolehide vs Oksana Selekhmeteva Tennis Prediction Market</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://robinhood.com/us/en/prediction-markets/tennis/events/5c08389f-92f4-4ae4-bddd-f8c651e6e730/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTFljESHhpQ0tk7yytTT2la7x09A1-I8Cq8YBWq98SmtO3RJN3XaahOwI8V6zY</ht:news_item_picture>
-				<ht:news_item_source>Robinhood</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>January 1, 2027: Casey Hoole vs Ethan Quinn Prediction Market</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://robinhood.com/us/en/prediction-markets/tennis/events/018e5f2e-7642-4d67-8742-41a20111ad36/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXsF4gizzDFcxMD7auTRPxV40YYbDmflCy54d3gp5T-ztlx1yCw_q2Xy6C_-g</ht:news_item_picture>
-				<ht:news_item_source>Robinhood</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>January 2, 2027: Alex De Minaur vs Thiago Agustin Tirante Prediction Market</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://robinhood.com/us/en/prediction-markets/tennis/events/2e476716-5902-46f3-9a84-84fed6e12c5e/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRWB_svyOEWblmz5hP8zFljoTwXDLAesMdGbIK2sH_mOXv59HN__j6Gywvr3FU</ht:news_item_picture>
-				<ht:news_item_source>Robinhood</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>joseph baena</title>
-			<ht:approx_traffic>200+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Fri, 1 Jan 2027 22:40:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQpxrVzSScCNYzV9shZ7lOeVEw6mxmcXF4TjBqvAPaI74iUT_JqxNSU7JCtKeQ</ht:picture>
-			<ht:picture_source>People.com</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>Katherine Schwarzenegger Shares Family Christmas Photos With Parents Maria Shriver and Arnold</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://people.com/katherine-schwarzenegger-shares-family-christmas-photos-with-parents-maria-shriver-arnold-12433033</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQpxrVzSScCNYzV9shZ7lOeVEw6mxmcXF4TjBqvAPaI74iUT_JqxNSU7JCtKeQ</ht:news_item_picture>
-				<ht:news_item_source>People.com</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Katherine Schwarzenegger shares Christmas photos with Arnold Schwarzenegger and Maria Shriver</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://abcnews.com/GMA/Culture/katherine-arnold-schwarzenegger-maria-shriver-christmas-photos/story?id=139283978</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSdOi0ahVP9ononcbxahOJRbiuA3R8stSLdl3K5S9SbbDpNnf-3aGWjV-3Wt_M</ht:news_item_picture>
-				<ht:news_item_source>ABC News - Breaking News, Latest News and Videos</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Arnold Schwarzenegger and ex-wife Maria Shriver reunite for family Christmas celebration</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://ew.com/arnold-schwarzenegger-maria-shriver-reunite-for-family-christmas-photo-12433994</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcS4kT_j_4OTinKWJv4TsSxvFzPVHFXAGnc8l6ce4v4dTxGSvsAVWGJMQgcLtHI</ht:news_item_picture>
-				<ht:news_item_source>Entertainment Weekly</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>mortgage loan rates today</title>
-			<ht:approx_traffic>2000+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Fri, 1 Jan 2027 22:30:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRaOA4YoUD9suF5wOK53p9B3jcmXzuOaphuifdwgeSqnG4vlum1gim_CsG25XU</ht:picture>
-			<ht:picture_source>ABC News - Breaking News, Latest News and Videos</ht:picture_source>
-			<ht:news_item>
-				<ht:news_item_title>Average US 30-year mortgage rate rises to 7.25%, the highest in six weeks</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://abcnews.com/Business/wireStory/average-us-30-year-mortgage-rate-rises-725-139283810</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRaOA4YoUD9suF5wOK53p9B3jcmXzuOaphuifdwgeSqnG4vlum1gim_CsG25XU</ht:news_item_picture>
-				<ht:news_item_source>ABC News - Breaking News, Latest News and Videos</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Highest Rates in Over a Month</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.mortgagenewsdaily.com/markets/mortgage-rates-12312026</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmjtScukkrsD0TAovW7Xi6Xqhu7CXs_heEX5h2W-9jH3aM8NivfHkZgMFK2mY</ht:news_item_picture>
-				<ht:news_item_source>Mortgage News Daily</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Mortgage rates rise to close out 2026</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://thehill.com/newsletters/business-economy/6311030-mortgage-rates-rise-to-close-out-2026/</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTihTTCmZwica0xe9F61YmdAp8IUpNHnI15Jitw0s66K3NXC4AbmHniAswN1Kc</ht:news_item_picture>
-				<ht:news_item_source>The Hill</ht:news_item_source>
-			</ht:news_item>
-		</item>
-		<item>
-			<title>cuban drones</title>
-			<ht:approx_traffic>5000+</ht:approx_traffic>
-			<description/>
-			<link>https://trends.google.com/trending/rss?geo=US</link>
-			<pubDate>Fri, 1 Jan 2027 22:30:00 -0800</pubDate>
-			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSjVqOJETnV-2bszuahExxrFdtPdsgnu9To-JIf9b8-1I30_QKBbNLujdBWTu4</ht:picture>
-			<ht:picture_source>CNN</ht:picture_source>
 			<ht:news_item>
 				<ht:news_item_title>Inside the Cuban military drone facility hit by US airstrikes</ht:news_item_title>
 				<ht:news_item_snippet/>
@@ -291,18 +118,191 @@
 				<ht:news_item_source>CNN</ht:news_item_source>
 			</ht:news_item>
 			<ht:news_item>
-				<ht:news_item_title>Read what intelligence agencies told Congress about Cuba after U.S. strikes</ht:news_item_title>
-				<ht:news_item_snippet/>
-				<ht:news_item_url>https://www.pbs.org/newshour/politics/read-what-intelligence-agencies-told-congress-about-cuba-after-u-s-strikes</ht:news_item_url>
-				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQEffbHBgrFAxrY4zFI5Np_Dvcwt6_luDjwUTkMV-CoLYAIlOlsz1utZxc1BYs</ht:news_item_picture>
-				<ht:news_item_source>PBS</ht:news_item_source>
-			</ht:news_item>
-			<ht:news_item>
-				<ht:news_item_title>Cuba says drones targeted in US strikes were for &apos;defensive&apos; use</ht:news_item_title>
+				<ht:news_item_title>Cuba says drones targeted in US strikes were for defensive use</ht:news_item_title>
 				<ht:news_item_snippet/>
 				<ht:news_item_url>https://www.bbc.com/news/articles/c94ggked2rzjo</ht:news_item_url>
 				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhDwL-SChTyZa8vKr01vXF8O9d2MR3EXwk3ZT01b2cgh878hp6cGUl6Rt3c1s</ht:news_item_picture>
 				<ht:news_item_source>BBC</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>cia director</title>
+			<ht:approx_traffic>200+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=US</link>
+			<pubDate>Sat, 2 Jan 2027 07:20:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpAsE3AuD3-E5NglMkBm6aqDm0mnh3q3jFt7hhcTiZCp02SXz9m6Yj2AatiCM</ht:picture>
+			<ht:picture_source>WSJ</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>CIA Director: Iran Wants to Rebuild Nuclear Program</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/cia-director-iran-wants-to-rebuild-nuclear-program-gbbPJK0gGdBN47EAiszE</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpAsE3AuD3-E5NglMkBm6aqDm0mnh3q3jFt7hhcTiZCp02SXz9m6Yj2AatiCM</ht:news_item_picture>
+				<ht:news_item_source>WSJ</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Massive Strikes and an Unclear End Game</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.nytimes.com/2027/01/01/us/politics/trump-iran-strikes-end-game.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTyRJEFI5-tyLGSePulVUOHM8cgF83FEOftBn3XJZrMSJRUcEdAdLkxRAGKWXk</ht:news_item_picture>
+				<ht:news_item_source>The New York Times</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Lebanese officials say country should avoid new war, in message meant for Hezbollah</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.reuters.com/world/middle-east/lebanese-officials-say-country-should-avoid-new-war-message-meant-hezbollah-2027-01-02/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTQKTI_dzk_w68N4_Z28m9fowdApiiu-3clDlYwH3bGIzTTm0QGJzQrVMUuM9w</ht:news_item_picture>
+				<ht:news_item_source>Reuters</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>lfc</title>
+			<ht:approx_traffic>200+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=US</link>
+			<pubDate>Sat, 2 Jan 2027 07:20:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzbjNi5-ExjjnzYHGrdltiEpcdENY5ZR9FOVNxr2Ela9dZJ9Vuq-atJR3R9Bc</ht:picture>
+			<ht:picture_source>Liverpool FC</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Liverpool hopes of Lamine Camara deal revealed as Monaco confirm transfer latest</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.liverpoolfc.com/news/liverpool-hopes-of-lamine-camara-deal-revealed-as-monaco-confirm-transfer-latest</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzbjNi5-ExjjnzYHGrdltiEpcdENY5ZR9FOVNxr2Ela9dZJ9Vuq-atJR3R9Bc</ht:news_item_picture>
+				<ht:news_item_source>Liverpool FC</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>‘I Firmly Believe’—Liverpool, Chelsea Sent Huge January Transfer Blow by Rival Manager</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.si.com/soccer/liverpool-chelsea-huge-january-transfer-blow-rival-manager</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSNO9YLU7bOX6p9E4QEntFAk9Yaf_I7Romvur_EgZ4I6t59NE8srfmtA_wqS54</ht:news_item_picture>
+				<ht:news_item_source>Sports Illustrated</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Liverpool win Camara battle with Chelsea as ace tells Monaco he wants £47m move</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.thesun.co.uk/sport/41590272/liverpool-win-lamine-camara-transfer-battle-chelsea/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSmHifwrxnwwFlig91YepeYeKtPib6DdU1Pmq-XZORpvhSmOhjpNi_uMYQg5Xs</ht:news_item_picture>
+				<ht:news_item_source>The Sun</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>iowa state basketball</title>
+			<ht:approx_traffic>500+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=US</link>
+			<pubDate>Sat, 2 Jan 2027 07:10:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTei0f1TguuCq_29gF_KF1kmyQItroKNMJAFjIos4VKYDEo8gFwG_iSSdrPUMY</ht:picture>
+			<ht:picture_source>247Sports</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Arizona Men&apos;s Basketball: Iowa State Preview</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://247sports.com/college/arizona/article/arizona-mens-basketball-iowa-state-preview-295147164/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTei0f1TguuCq_29gF_KF1kmyQItroKNMJAFjIos4VKYDEo8gFwG_iSSdrPUMY</ht:news_item_picture>
+				<ht:news_item_source>247Sports</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>ISU seeks to &quot;stick to (its) core&quot; in Big 12 opener against No. 11 Arizona at Hilton</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://cyclonefanatic.com/2027/01/isu-seeks-to-stick-to-its-core-in-big-12-opener-against-no-11-arizona-at-hilton/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSjT6IHPaC9U84EsSma3z_gtL5-CzvY87pyIQBtCZBJz10c2kaDdBGZ39T888g</ht:news_item_picture>
+				<ht:news_item_source>Cyclone Fanatic</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Arizona men’s basketball at Iowa State: Game time, TV schedule, odds, streaming and more</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.azdesertswarm.com/basketball/87679/arizona-wildcats-mens-basketball-iowa-state-cyclones-tv-info-streaming-odds-radio-big12-ames</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY6yY0LtL5YjLpiguS52opoXemqmn8CvqQgYEEolO9wp0KPF98JmetIN4pBqk</ht:news_item_picture>
+				<ht:news_item_source>Arizona Desert Swarm</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>meghan, duchess of sussex</title>
+			<ht:approx_traffic>500+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=US</link>
+			<pubDate>Sat, 2 Jan 2027 07:10:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTcTS4kR-EO6V7VJIhPH-j2bJ7UNbuo67BC_lToDIp9U5Y3cU9yBwiPdEZFip4</ht:picture>
+			<ht:picture_source>Yahoo News UK</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Meghan Markle Reportedly Ready To End Her Feud With Kate Middleton As Prince Harry Fears William Could Interfere</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://uk.news.yahoo.com/meghan-markle-reportedly-ready-end-140000692.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTcTS4kR-EO6V7VJIhPH-j2bJ7UNbuo67BC_lToDIp9U5Y3cU9yBwiPdEZFip4</ht:news_item_picture>
+				<ht:news_item_source>Yahoo News UK</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Meghan Markle Is Willing to ‘Make the First Move’ With Princess Kate: ‘Tired of the Bad Blood’</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://starmagazine.com/meghan-markle-is-willing-to-make-the-first-move-with-princess-kate-tired-of-the-bad-blood/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRFtsl_xBRJyquX6fT0wSfKrFsMcItWE0DR0YPKJNqYITXxTR8cUemArppiKKU</ht:news_item_picture>
+				<ht:news_item_source>starmagazine.com</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Meghan Markle Is Willing to ‘Make the First Move’ With Princess Kate: ‘Tired of the Bad Blood’</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.aol.com/articles/meghan-markle-willing-first-move-120053000.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRFtsl_xBRJyquX6fT0wSfKrFsMcItWE0DR0YPKJNqYITXxTR8cUemArppiKKU</ht:news_item_picture>
+				<ht:news_item_source>AOL.com</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>new netflix shows january 2027</title>
+			<ht:approx_traffic>5000+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=US</link>
+			<pubDate>Sat, 2 Jan 2027 07:10:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0XMb-DeOh74u7hQbNqvyqe3dyXm4Hupa4VK_InWxSoJKnzYHbKIjKgQxQm0E</ht:picture>
+			<ht:picture_source>What&apos;s on Netflix</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>8 Best New Movies on Netflix in January 2027</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.whats-on-netflix.com/what-to-watch/8-best-new-movies-on-netflix-in-january-2027/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0XMb-DeOh74u7hQbNqvyqe3dyXm4Hupa4VK_InWxSoJKnzYHbKIjKgQxQm0E</ht:news_item_picture>
+				<ht:news_item_source>What&apos;s on Netflix</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Everything New on Streaming in January 2027</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.thewrap.com/creative-content/what-to-watch/everything-new-on-streaming-january-2027/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSi0T0uCXMpQazERO5uq1FuHRipOJkcvC0YMZEIK5zM7W4pfo2TyMrI68f9UBM</ht:news_item_picture>
+				<ht:news_item_source>TheWrap</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Monte Cristo, Mark Rober, Poser: What&apos;s New to Watch on Netflix the Week of Jan. 1, 2027</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.pcmag.com/news/whats-new-to-watch-on-netflix-streaming-this-week-january-1-2027</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQhfruukaHOaLxxW828xMw0K1Tc5KEmRQMW-1dCCRF40FLOz7sIoWgKMYsWsIQ</ht:news_item_picture>
+				<ht:news_item_source>PCMag</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>trump age</title>
+			<ht:approx_traffic>200+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=US</link>
+			<pubDate>Sat, 2 Jan 2027 07:10:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcToq-NdguQafceGlyEe6XjPlNcfCSgpwADdhCKrej0322E8S869mPExdQk0Hp0</ht:picture>
+			<ht:picture_source>People.com</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Kai Trump Gushes Over Mom’s Boyfriend Tiger Woods for His 51st Birthday: ‘Love You So Much’</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://people.com/kai-trump-gushes-over-moms-boyfriend-tiger-woods-for-51st-birthday-12434262</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcToq-NdguQafceGlyEe6XjPlNcfCSgpwADdhCKrej0322E8S869mPExdQk0Hp0</ht:news_item_picture>
+				<ht:news_item_source>People.com</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Inspiring story of the day: “Love is in the air and life is better with you by my side!” - How Tiger Wood</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://timesofindia.indiatimes.com/sports/international-sports/inspiring-story-of-the-day-love-is-in-the-air-and-life-is-better-with-you-by-my-side-how-tiger-woods-and-vanessa-trump-turned-a-quiet-friendship-into-an-unbreakable-bond-through-legal-storms-and-cancer-fight/articleshow/137182576.cms</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQ9wfZVi00rM9oomF_wadE42Bb1hwxJmU6CWwTjD6aJgGZTckjWh7vhAJCPXXk</ht:news_item_picture>
+				<ht:news_item_source>The Times of India</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Kai Trump joins mom Vanessa to cheer on boyfriend Tiger Woods at TGL</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.the-sun.com/sport/17504557/kai-trump-tiger-woods-injury/</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQtOZwzL4kD2t8ulTHHGdTyDGZRLb2D1lXdgVr_lTi4f1F1niJBtP2g90jLkto</ht:news_item_picture>
+				<ht:news_item_source>The Sun</ht:news_item_source>
 			</ht:news_item>
 		</item>
 	</channel>
